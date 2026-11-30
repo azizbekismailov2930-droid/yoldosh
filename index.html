@@ -1,0 +1,3517 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yo'ldosh — O'zbekiston Fuqarolari Yo'l-Yo'riq va Davlat Xizmatlari Platformasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Configure Tailwind theme tokens for dark obsidian, crisp white, and warm white-chocolate palettes
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif']
+          },
+          colors: {
+            obsidian: {
+              950: '#07090e',
+              900: '#0c1018',
+              850: '#121824',
+              800: '#192130'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #07090e;
+      --bg-surface: #0c1018;
+      --bg-surface-elevated: #121824;
+      --bg-card-inset: #07090e;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #34d399;
+      --accent-secondary: #fcd34d;
+      --btn-primary-bg: #34d399;
+      --btn-primary-text: #07090e;
+      --btn-primary-hover: #6ee7b7;
+      --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+      --btn-secondary-text: #f8fafc;
+      --btn-secondary-border: rgba(255, 255, 255, 0.14);
+      --header-bg: rgba(7, 9, 14, 0.9);
+      --selection-bg: rgba(52, 211, 153, 0.28);
+      --selection-text: #d1fae5;
+    }
+
+    html[data-theme="white"] {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #f1f5f9;
+      --bg-card-inset: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.14);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #047857;
+      --accent-secondary: #b45309;
+      --btn-primary-bg: #0f172a;
+      --btn-primary-text: #ffffff;
+      --btn-primary-hover: #1e293b;
+      --btn-secondary-bg: #f1f5f9;
+      --btn-secondary-text: #0f172a;
+      --btn-secondary-border: rgba(15, 23, 42, 0.16);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --selection-bg: rgba(4, 120, 87, 0.18);
+      --selection-text: #064e3b;
+    }
+
+    html[data-theme="choco"] {
+      --bg-page: #fbf6ef;
+      --bg-surface: #fffdf9;
+      --bg-surface-elevated: #f4ebe0;
+      --bg-card-inset: #f9f2e9;
+      --border-subtle: rgba(92, 58, 33, 0.17);
+      --text-primary: #2c1810;
+      --text-secondary: #533425;
+      --text-muted: #7c5845;
+      --accent-primary: #6b3e26;
+      --accent-secondary: #b4692b;
+      --btn-primary-bg: #5c341e;
+      --btn-primary-text: #fffaf3;
+      --btn-primary-hover: #422414;
+      --btn-secondary-bg: #f2e6d8;
+      --btn-secondary-text: #3b2012;
+      --btn-secondary-border: rgba(92, 52, 30, 0.22);
+      --header-bg: rgba(251, 246, 239, 0.93);
+      --selection-bg: rgba(180, 105, 43, 0.22);
+      --selection-text: #2c1810;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::selection {
+      background-color: var(--selection-bg);
+      color: var(--selection-text);
+    }
+
+    .script-monogram {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      letter-spacing: -0.02em;
+    }
+
+    /* Theme-aware surfaces and ink helpers */
+    .yd-header {
+      background-color: var(--header-bg);
+      border-color: var(--border-subtle);
+    }
+
+    .yd-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .yd-surface-elevated {
+      background-color: var(--bg-surface-elevated);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .yd-inset {
+      background-color: var(--bg-card-inset);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .yd-text-primary {
+      color: var(--text-primary);
+    }
+
+    .yd-text-secondary {
+      color: var(--text-secondary);
+    }
+
+    .yd-text-muted {
+      color: var(--text-muted);
+    }
+
+    .yd-accent-emerald {
+      color: var(--accent-primary);
+    }
+
+    .yd-accent-amber {
+      color: var(--accent-secondary);
+    }
+
+    .yd-divider {
+      border-color: var(--border-subtle);
+    }
+
+    .yd-btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+
+    .yd-btn-primary:hover:not(:disabled) {
+      background-color: var(--btn-primary-hover);
+    }
+
+    .yd-btn-secondary {
+      background-color: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border-color: var(--btn-secondary-border);
+    }
+
+    .yd-btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+    }
+
+    .yd-input {
+      background-color: var(--bg-card-inset);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .yd-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .yd-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    /* Dedicated 3D perspective stage and 3D tilt/lift strictly for business & life-path cards */
+    .path-3d-stage {
+      perspective: 1400px;
+    }
+
+    .path-card-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease, background-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .path-card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.45), rgba(251, 191, 36, 0.15), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .path-card-3d:hover {
+      transform: translate3d(0, -8px, 28px) rotateX(4.5deg) rotateY(-4deg);
+      box-shadow: 0 26px 44px -14px rgba(0, 0, 0, 0.42), 0 0 24px -6px rgba(52, 211, 153, 0.22);
+    }
+
+    .path-card-3d:hover::before,
+    .path-card-3d-active::before {
+      opacity: 1;
+    }
+
+    .path-card-3d-active {
+      transform: translate3d(0, -6px, 22px) rotateX(2.5deg) rotateY(-2deg);
+      box-shadow: 0 22px 38px -12px rgba(0, 0, 0, 0.36), 0 0 28px -6px rgba(52, 211, 153, 0.32);
+    }
+
+    /* Spectacular Block 1 -> Block 2 Stage Transition */
+    .stage-2-reveal {
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s ease;
+      transform-origin: top center;
+    }
+
+    .stage-2-locked {
+      opacity: 0;
+      transform: translateY(36px) scale(0.975);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+      margin-top: 0 !important;
+    }
+
+    .stage-2-unlocked {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      max-height: none;
+      overflow: visible;
+    }
+
+    @keyframes pulseConnector {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+
+    .connector-arrow-anim {
+      animation: pulseConnector 1.8s ease-in-out infinite;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(128, 128, 128, 0.08);
+      border-radius: 9999px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.32);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="yd-header sticky top-0 z-40 backdrop-blur-md border-b transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="yd-btn-primary w-9 h-9 rounded-xl font-extrabold text-base flex items-center justify-center shadow-sm transition">
+          Y
+        </span>
+        <div class="leading-tight">
+          <div class="yd-text-primary text-sm sm:text-base font-extrabold tracking-tight">Yo'ldosh</div>
+          <div class="yd-accent-emerald text-[10px] font-bold uppercase tracking-wider" data-i18n="brandSubtitle">
+            O'ZBEKISTON YO'L-YO'RIQ TIZIMI
+          </div>
+        </div>
+      </a>
+
+      <!-- Section Anchor Navigation -->
+      <nav class="hidden xl:flex items-center gap-5 text-xs font-bold yd-text-secondary">
+        <a href="#path-workspace" class="hover:opacity-80 transition" data-i18n="navPath">1. Yo'nalish</a>
+        <a href="#career-guide-section" onclick="unlockStageTwo(false)" class="hover:opacity-80 transition" data-i18n="navCareer">Kasb tanlash</a>
+        <a href="#roadmap-section" onclick="unlockStageTwo(false)" class="hover:opacity-80 transition" data-i18n="navRoadmap">2. Yo'l xaritasi</a>
+        <a href="#ai-advisor-section" onclick="unlockStageTwo(false)" class="hover:opacity-80 transition" data-i18n="navAi">3. AI Maslahatchi</a>
+        <a href="#community-qa-section" onclick="unlockStageTwo(false)" class="hover:opacity-80 transition" data-i18n="navQa">4. Savol-Javob</a>
+      </nav>
+
+      <!-- Right Controls: Theme & Button Palette Pill ("Oq" / "Qora" / "Oq Shokolad") + Language Switcher -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="yd-inset inline-flex items-center rounded-xl border p-1 text-[11px] font-extrabold" role="group" aria-label="Theme and button color switcher">
+          <button type="button" id="theme-btn-white" onclick="setThemeMode('white')" class="px-2.5 py-1 rounded-lg transition cursor-pointer" data-i18n="themeWhite">
+            Oq
+          </button>
+          <button type="button" id="theme-btn-dark" onclick="setThemeMode('dark')" class="px-2.5 py-1 rounded-lg transition cursor-pointer" data-i18n="themeDark">
+            Qora
+          </button>
+          <button type="button" id="theme-btn-choco" onclick="setThemeMode('choco')" class="px-2.5 py-1 rounded-lg transition cursor-pointer" data-i18n="themeChoco">
+            Oq Shokolad
+          </button>
+        </div>
+
+        <div class="yd-inset inline-flex items-center rounded-xl border p-1 text-xs font-extrabold" role="group" aria-label="Language selector">
+          <button type="button" id="lang-btn-uz" onclick="setLanguage('uz')" class="yd-btn-primary px-2.5 py-1 rounded-lg transition cursor-pointer">O'Z</button>
+          <button type="button" id="lang-btn-ru" onclick="setLanguage('ru')" class="yd-text-secondary px-2.5 py-1 rounded-lg transition cursor-pointer">RU</button>
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="yd-text-secondary px-2.5 py-1 rounded-lg transition cursor-pointer">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D Scroll-Driven Luminous Dandelion-to-Iris Hero (380vh Height with Sticky 100vh Canvas) -->
+  <section id="top" class="relative h-[380vh] w-full bg-obsidian-950">
+    <div id="dandelion-sticky-frame" class="sticky top-16 h-[calc(100vh-4rem)] w-full overflow-hidden flex items-center justify-center">
+      <canvas id="dandelion-canvas" class="w-full h-full block"></canvas>
+
+      <!-- Subtle Dark Vignette for Editorial Legibility Over Canvas -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian-950/45 via-transparent to-obsidian-950/85"></div>
+
+      <!-- 6 Progressive Scroll-Driven Editorial Screens -->
+      <div class="pointer-events-none absolute inset-0 max-w-5xl mx-auto px-5 sm:px-8 flex flex-col justify-between py-8 sm:py-12">
+        <div class="flex items-center justify-between text-xs font-bold tracking-wider uppercase text-amber-200/85">
+          <span class="script-monogram text-2xl sm:text-3xl normal-case tracking-normal text-amber-300">Yo'ldosh</span>
+          <div class="flex items-center gap-2.5">
+            <span id="hero-bloom-pct" class="px-2.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-[11px]">0%</span>
+            <span id="hero-stage-indicator" class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] text-white">01 / 06</span>
+          </div>
+        </div>
+
+        <div class="my-auto max-w-2xl">
+          <p id="hero-kicker" class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-300 mb-2.5 transition-all duration-300">
+            01 · Kalit Teshigi Va Boshlanish
+          </p>
+          <h1 id="hero-headline" class="script-monogram text-4xl sm:text-6xl lg:text-7xl text-white leading-[1.06] drop-shadow transition-all duration-300">
+            Har bir qadam o'z yo'lini topadi.
+          </h1>
+          <p id="hero-subcopy" class="mt-4 text-sm sm:text-base text-slate-200/90 max-w-xl leading-relaxed transition-all duration-300">
+            380vh sayohat davomida gul ochilib, fuqaro yo'l-yo'riqlari, davlat xizmatlari, subsidiyalar va kasb o'sishini bosqichma-bosqich ochadi.
+          </p>
+
+          <!-- Progressive Stage Insight Card -->
+          <div class="mt-5 rounded-2xl bg-obsidian-950/80 backdrop-blur-md border border-white/15 px-4 py-3 max-w-xl">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+              <span id="hero-detail-label">BOSQICH 1 · FUQARO YO'L-YO'RIG'I</span>
+              <span id="hero-detail-portals" class="text-emerald-300">my.gov.uz · gov.uz</span>
+            </div>
+            <p id="hero-detail-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Avval faoliyat yo'li va 14 hududdan birini tanlaysiz; keyingi bosqichlarda davlat xizmatlari, subsidiyalar va 4 qadamlik reja ochiladi.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5" id="hero-dots">
+            <span class="h-1.5 w-6 rounded-full bg-amber-300 transition-all"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/25 transition-all"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/25 transition-all"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/25 transition-all"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/25 transition-all"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/25 transition-all"></span>
+          </div>
+
+          <a href="#path-workspace" class="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-obsidian-950 text-xs sm:text-sm font-extrabold shadow-lg transition">
+            <span data-i18n="heroJumpBtn">Ish maydoniga o'tish</span>
+            <span>↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main id="path-workspace" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+
+    <!-- Step Progress Stepper Bar (Clearly shows Block 1 -> Block 2 Progression) -->
+    <div class="yd-surface border rounded-2xl px-4 sm:px-6 py-3.5 shadow-lg flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="yd-btn-primary w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center">1</span>
+        <div>
+          <span class="yd-text-primary text-xs sm:text-sm font-extrabold block" data-i18n="stepperBlock1Title">1-Bosqich: Yo'nalish va hududni tanlang</span>
+          <span class="yd-text-muted text-[11px]" data-i18n="stepperBlock1Sub">Avval faoliyat turini belgilang, so'ngra 2-bosqich ochiladi</span>
+        </div>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 yd-text-muted text-xs font-extrabold">
+        <span class="w-8 h-0.5 bg-emerald-400/50 rounded-full"></span>
+        <span>→</span>
+        <span class="w-8 h-0.5 bg-emerald-400/50 rounded-full"></span>
+      </div>
+
+      <div id="stepper-block2-pill" class="yd-inset flex items-center gap-3 px-3.5 py-2 rounded-xl border transition-all">
+        <span id="stepper-block2-num" class="yd-btn-secondary w-7 h-7 rounded-lg border text-xs font-extrabold flex items-center justify-center">2</span>
+        <div>
+          <span class="yd-text-primary text-xs sm:text-sm font-extrabold block" data-i18n="stepperBlock2Title">2-Bosqich: Shaxsiy Yo'l Xaritasi va Vositalar</span>
+          <span id="stepper-block2-status" class="yd-accent-amber text-[11px] font-bold" data-i18n="stepperBlock2Locked">1-bosqich tanlangach ochiladi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 1: Yo'nalish — All 14 Regions + 9 Ways of Life / Business & Citizen Paths (3D Perspective Cards) + Dynamic Goal Pills -->
+    <section id="block-1-selector" class="yd-surface border rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+      <!-- Decorative ambient glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-400/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-300/10 blur-3xl"></div>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full yd-inset border mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="yd-accent-emerald text-[11px] font-extrabold uppercase tracking-widest" data-i18n="step1Tag">
+              1. YO'NALISH · HAYOT YO'LLARI, BIZNES VA 14 HUDUD
+            </span>
+          </div>
+          <h2 class="yd-text-primary text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="step1Title">
+            Siz qaysi yo'lda harakat qilyapsiz?
+          </h2>
+          <p class="yd-text-muted text-xs sm:text-sm mt-1.5 max-w-2xl" data-i18n="step1Desc">
+            9 ta yo'nalish va 14 hududdan birini tanlang — yo'l xaritasi, hujjatlar ro'yxati va maslahatlar avtomatik moslashadi.
+          </p>
+        </div>
+
+        <!-- Region Selector with ALL 14 Regions of Uzbekistan -->
+        <div class="w-full lg:w-80 shrink-0">
+          <label for="region-select" class="yd-accent-amber block text-[11px] font-bold uppercase tracking-wider mb-1.5" data-i18n="regionLabel">
+            Hududni tanlang (14 hudud)
+          </label>
+          <select id="region-select" onchange="handleRegionChange(this.value)" class="yd-input w-full rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-bold outline-none transition">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- 9 Business, Life-Path & Public-Service Cards with Dedicated 3D Perspective -->
+      <div id="occupation-cards-grid" class="relative path-3d-stage grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Dynamic Goal Buttons -->
+      <div class="relative yd-divider pt-5 border-t space-y-4">
+        <div>
+          <p class="yd-accent-amber text-[11px] font-bold uppercase tracking-wider mb-2.5" data-i18n="goalsLabel">
+            Asosiy maqsadingizni tanlang:
+          </p>
+          <div id="goal-pills-container" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Spectacular Stage 1 -> Stage 2 Action Bridge -->
+        <div class="yd-inset rounded-2xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="stage1-selected-icon" class="text-lg">🎓</span>
+              <span id="stage1-selected-summary" class="yd-text-primary text-sm sm:text-base font-extrabold">
+                Talaba va Yoshlar · Samarqand viloyati
+              </span>
+            </div>
+            <p class="yd-text-muted text-xs" data-i18n="stageBridgeHint">
+              Yo'nalish va maqsadni tanlaganingizdan so'ng, 2-bosqichdagi shaxsiy yo'l xaritasi va vositalarni oching.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="unlock-stage2-btn"
+            onclick="unlockStageTwo(true)"
+            class="yd-btn-primary inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold shadow-lg transition cursor-pointer shrink-0"
+          >
+            <span data-i18n="unlockStage2Btn">2-bosqichni ochish (Yo'l xaritasi)</span>
+            <span class="connector-arrow-anim">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2: Spectacularly Revealed Workspace After Block 1 Selection -->
+    <div id="workspace-stage-2" class="stage-2-reveal stage-2-locked space-y-10">
+
+      <!-- Active Context Banner Connecting Block 1 -> Block 2 -->
+      <div class="yd-surface-elevated border ring-1 ring-emerald-400/40 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+        <div class="flex items-center gap-3.5">
+          <span id="stage2-banner-icon" class="yd-btn-primary w-11 h-11 rounded-2xl text-xl flex items-center justify-center shadow-sm shrink-0">🎓</span>
+          <div>
+            <div class="yd-accent-emerald text-[10px] font-extrabold uppercase tracking-widest" data-i18n="stage2ActiveBadge">
+              2-BOSQICH · SHAXSIY YO'L XARITASI OCHILDI
+            </div>
+            <div id="stage2-banner-title" class="yd-text-primary text-sm sm:text-lg font-extrabold">
+              Talaba va Yoshlar — Samarqand viloyati
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="focusBackToBlockOne()"
+          class="yd-btn-secondary inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer shrink-0"
+        >
+          <span>↑</span>
+          <span data-i18n="changePathBtn">1-bosqichga qaytish (Yo'nalishni o'zgartirish)</span>
+        </button>
+      </div>
+
+      <!-- Detailed Work & Path Intelligence Card (Expanded Real-World Work Info for the Selected Path) -->
+      <section id="work-details-section" class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="yd-accent-amber inline-block text-[11px] font-extrabold uppercase tracking-widest mb-1" data-i18n="workDetailTag">
+              SOHA VA ISH BO'YICHA BATAFSIL MA'LUMOT
+            </span>
+            <h2 id="work-detail-heading" class="yd-text-primary text-xl sm:text-2xl font-extrabold tracking-tight">
+              Talaba va Yoshlar — amaliy shartlar va imkoniyatlar
+            </h2>
+          </div>
+          <span id="work-detail-regime-pill" class="yd-btn-secondary px-3 py-1 rounded-full text-xs font-extrabold border">
+            —
+          </span>
+        </div>
+
+        <p id="work-detail-overview" class="yd-text-secondary text-xs sm:text-sm leading-relaxed">
+          —
+        </p>
+
+        <!-- 4 Structured Work Intelligence Blocks -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="yd-inset rounded-2xl border p-4 space-y-1.5">
+            <div class="yd-accent-emerald text-[11px] font-extrabold uppercase tracking-wider" data-i18n="workColWho">
+              Kimlar uchun mos?
+            </div>
+            <p id="work-detail-who" class="yd-text-secondary text-xs leading-relaxed">—</p>
+          </div>
+
+          <div class="yd-inset rounded-2xl border p-4 space-y-1.5">
+            <div class="yd-accent-amber text-[11px] font-extrabold uppercase tracking-wider" data-i18n="workColIncome">
+              Daromad va qo'llab-quvvatlash
+            </div>
+            <p id="work-detail-income" class="yd-text-secondary text-xs leading-relaxed">—</p>
+          </div>
+
+          <div class="yd-inset rounded-2xl border p-4 space-y-1.5">
+            <div class="yd-accent-emerald text-[11px] font-extrabold uppercase tracking-wider" data-i18n="workColRoles">
+              Asosiy ish va faoliyat turlari
+            </div>
+            <p id="work-detail-roles" class="yd-text-secondary text-xs leading-relaxed">—</p>
+          </div>
+
+          <div class="yd-inset rounded-2xl border p-4 space-y-1.5">
+            <div class="yd-accent-amber text-[11px] font-extrabold uppercase tracking-wider" data-i18n="workColCaution">
+              Muhim eslatma va ehtiyot choralari
+            </div>
+            <p id="work-detail-caution" class="yd-text-secondary text-xs leading-relaxed">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plus Section: "Ish va Kasb Tanlash Yo'li" (Career & Job Selection Guide) -->
+      <section id="career-guide-section" class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="yd-accent-emerald inline-block text-[11px] font-extrabold uppercase tracking-widest mb-1" data-i18n="careerTag">
+              QO'SHIMCHA YO'RIQNOMA · ISH VA KASB TANLASH YO'LI
+            </span>
+            <h2 class="yd-text-primary text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="careerTitle">
+              Ish va Kasb Tanlash Yo'li
+            </h2>
+            <p class="yd-text-muted text-xs sm:text-sm mt-1 max-w-2xl" data-i18n="careerDesc">
+              Qaysi kasb, daromad modeli yoki faoliyat yo'lini tanlashni bilmayotgan fuqarolar uchun amaliy yo'riqnoma va tezkor moslash vositasi.
+            </p>
+          </div>
+
+          <!-- Priority Filter Tabs -->
+          <div id="career-priority-tabs" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left (7 cols): Work Style & Practical Career Selection Steps -->
+          <div class="lg:col-span-7 space-y-4">
+            <div id="career-track-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Right (5 cols): Quick 3-Question Self-Check -->
+          <div class="yd-inset lg:col-span-5 rounded-2xl border p-4 sm:p-5 space-y-4">
+            <div>
+              <span class="yd-accent-amber text-[10px] font-extrabold uppercase tracking-wider" data-i18n="selfCheckTag">
+                3 SAVOLLIK TEZKOR YO'RIQ
+              </span>
+              <h3 class="yd-text-primary text-base sm:text-lg font-extrabold mt-0.5" data-i18n="selfCheckTitle">
+                Qaysi yo'nalish sizga yaqinroq?
+              </h3>
+            </div>
+
+            <div>
+              <label for="check-interest-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkInterestLabel">
+                1. Asosiy qiziqishingiz:
+              </label>
+              <select id="check-interest-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
+                <option value="people" data-i18n="optInterestPeople">Odamlar bilan ishlash, xizmat va davlat/mahalla ishlari</option>
+                <option value="tech" data-i18n="optInterestTech">Kompyuter, raqamli ko'nikmalar va onlayn loyihalar</option>
+                <option value="hands" data-i18n="optInterestHands">Amaliy mehnat, hunar, yer/tomorqa yoki ishlab chiqarish</option>
+                <option value="study" data-i18n="optInterestStudy">O'qish, grant/stipendiya va yangi kasb o'rganish</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="check-format-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkFormatLabel">
+                2. Qulay ish formati:
+              </label>
+              <select id="check-format-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
+                <option value="contract" data-i18n="optFormatContract">Rasmiy ish o'rni yoki tashkilotda ishlash</option>
+                <option value="remote" data-i18n="optFormatRemote">Masofaviy / moslashuvchan grafik yoki frilans</option>
+                <option value="own" data-i18n="optFormatOwn">O'z ishini, ustaxonasini yoki biznesini boshlash</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="check-horizon-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkHorizonLabel">
+                3. Maqsad muddati:
+              </label>
+              <select id="check-horizon-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
+                <option value="fast" data-i18n="optHorizonFast">Tezroq (1–2 oy ichida daromad yoki ish)</option>
+                <option value="medium" data-i18n="optHorizonMedium">O'rta muddat (3–6 oy: kasb, hujjat, start)</option>
+                <option value="long" data-i18n="optHorizonLong">Uzoq muddat (6–12+ oy: biznes, o'qish yoki dastur)</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="applyCareerRecommendation()" class="yd-btn-primary w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition shadow-sm cursor-pointer" data-i18n="recommendBtn">
+              Menga mos yo'nalishni ko'rsat
+            </button>
+
+            <div id="career-recommendation-box" class="hidden rounded-xl border yd-divider p-3.5 text-xs leading-relaxed space-y-1.5">
+              <div class="yd-accent-emerald font-extrabold" id="career-rec-title"></div>
+              <p class="yd-text-secondary" id="career-rec-reason"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Workspace Grid: Left ("2. Yo'l xaritasi" + Documents + Hotlines) | Right ("3. AI Maslahatchi" + Salary Calculator) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- 2. Yo'l xaritasi: 4 Clickable Steps + Completion Result Button & Modal + Official Portals -->
+          <section id="roadmap-section" class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl">
+            <div class="yd-divider flex flex-wrap items-start justify-between gap-4 pb-5 border-b">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 id="active-roadmap-title" class="yd-text-primary text-xl sm:text-2xl font-extrabold">—</h2>
+                  <span id="active-roadmap-badge" class="yd-btn-secondary px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border">—</span>
+                </div>
+                <p id="active-roadmap-region" class="yd-accent-amber text-xs font-bold mt-1.5">—</p>
+              </div>
+
+              <div class="text-right shrink-0">
+                <div id="roadmap-progress-pct" class="yd-accent-emerald text-2xl font-extrabold leading-none">0%</div>
+                <div id="roadmap-progress-count" class="yd-text-muted text-[11px] font-bold mt-1">0 / 4 qadam</div>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="yd-inset w-full h-2.5 rounded-full overflow-hidden mt-4 mb-5 border">
+              <div id="roadmap-progress-bar" class="h-full w-0 bg-gradient-to-r from-emerald-400 to-amber-300 transition-all duration-300"></div>
+            </div>
+
+            <!-- 4 Interactive Step Buttons -->
+            <div id="roadmap-steps-container" class="space-y-3.5">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Completion Result Bar (Unlocks When All 4 Steps Are Completed) -->
+            <div id="completion-result-bar" class="yd-inset mt-5 rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all">
+              <div class="flex items-start sm:items-center gap-3">
+                <span id="completion-status-icon" class="yd-btn-secondary w-9 h-9 rounded-xl border flex items-center justify-center text-base font-extrabold shrink-0">🎯</span>
+                <div>
+                  <p id="completion-status-title" class="yd-text-primary text-xs sm:text-sm font-extrabold" data-i18n="resultBarLockedTitle">
+                    4 qadamni yakunlang va natijani oching
+                  </p>
+                  <p id="completion-status-sub" class="yd-text-muted text-[11px] sm:text-xs mt-0.5" data-i18n="resultBarLockedSub">
+                    Barcha 4 qadam belgilangach, yakuniy natija va keyingi amaliy rejani ko'rishingiz mumkin.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                id="view-completion-result-btn"
+                onclick="openCompletionModal()"
+                disabled
+                aria-disabled="true"
+                class="yd-btn-secondary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition shrink-0 opacity-50 cursor-not-allowed"
+              >
+                <span id="view-completion-result-label" data-i18n="viewResultBtn">Natijani ko'rish</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <!-- Official State & Citizen Portals Bar -->
+            <div class="yd-divider mt-6 pt-5 border-t">
+              <p class="yd-accent-amber text-[11px] font-bold uppercase tracking-wider mb-3" data-i18n="officialPortalsLabel">
+                Rasmiy davlat va xizmat portallari (vositachisiz):
+              </p>
+              <div id="official-portals-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </section>
+
+          <!-- Required Documents Checklist with Working Checkboxes -->
+          <section class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="yd-text-primary text-lg sm:text-xl font-extrabold" data-i18n="docsCardTitle">
+                  Kerakli hujjatlar ro'yxati
+                </h3>
+                <p class="yd-text-muted text-xs mt-0.5" data-i18n="docsCardSub">
+                  Tayyor bo'lgan hujjatlarni belgilab boring:
+                </p>
+              </div>
+              <span id="docs-counter-badge" class="yd-btn-secondary px-3 py-1 rounded-full text-xs font-extrabold border">
+                0 / 4
+              </span>
+            </div>
+
+            <div id="docs-checklist-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated via JS -->
+            </div>
+          </section>
+
+          <!-- Official Free Hotlines (1148, 1198, 1093, 1176) -->
+          <section class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl">
+            <h3 class="yd-text-primary text-lg font-extrabold mb-1" data-i18n="hotlinesTitle">
+              Bepul rasmiy ishonch raqamlari
+            </h3>
+            <p class="yd-text-muted text-xs mb-4" data-i18n="hotlinesSub">
+              Davlat xizmatlari, soliq, mehnat va yoshlar/fuqaro masalalari bo'yicha bevosita aloqa liniyalari:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="yd-inset p-3.5 rounded-2xl border flex items-center justify-between gap-3">
+                <div>
+                  <div class="yd-accent-emerald text-sm font-extrabold">1148</div>
+                  <div class="yd-text-secondary text-xs font-semibold" data-i18n="hotline1148">Soliq qo'mitasi Call-markazi</div>
+                </div>
+                <a href="tel:1148" class="yd-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold border transition">1148</a>
+              </div>
+              <div class="yd-inset p-3.5 rounded-2xl border flex items-center justify-between gap-3">
+                <div>
+                  <div class="yd-accent-emerald text-sm font-extrabold">1198</div>
+                  <div class="yd-text-secondary text-xs font-semibold" data-i18n="hotline1198">Yagona davlat xizmatlari markazi</div>
+                </div>
+                <a href="tel:1198" class="yd-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold border transition">1198</a>
+              </div>
+              <div class="yd-inset p-3.5 rounded-2xl border flex items-center justify-between gap-3">
+                <div>
+                  <div class="yd-accent-amber text-sm font-extrabold">1093</div>
+                  <div class="yd-text-secondary text-xs font-semibold" data-i18n="hotline1093">Yoshlar ishlari / ko'mak liniyasi</div>
+                </div>
+                <a href="tel:1093" class="yd-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold border transition">1093</a>
+              </div>
+              <div class="yd-inset p-3.5 rounded-2xl border flex items-center justify-between gap-3">
+                <div>
+                  <div class="yd-accent-amber text-sm font-extrabold">1176</div>
+                  <div class="yd-text-secondary text-xs font-semibold" data-i18n="hotline1176">Mehnat huquqi va bandlik masalalari</div>
+                </div>
+                <a href="tel:1176" class="yd-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold border transition">1176</a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- 3. AI Maslahatchi: Local Trilingual Yo'ldosh AI Advisor -->
+          <section id="ai-advisor-section" class="yd-surface border rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col">
+            <div class="yd-divider flex items-center justify-between gap-2 pb-4 border-b">
+              <div class="flex items-center gap-3">
+                <span class="yd-btn-secondary w-10 h-10 rounded-2xl border font-extrabold text-sm flex items-center justify-center">
+                  AI
+                </span>
+                <div>
+                  <h3 class="yd-text-primary text-base sm:text-lg font-extrabold" data-i18n="aiTitle">
+                    Yo'ldosh AI Maslahatchi
+                  </h3>
+                  <p class="yd-accent-emerald text-[11px] font-bold" data-i18n="aiStatus">
+                    Tayyor · O'zbekiston qonunchiligi va davlat xizmatlari
+                  </p>
+                </div>
+              </div>
+
+              <button type="button" onclick="resetAiChat()" class="yd-btn-secondary text-xs font-bold px-2.5 py-1.5 rounded-xl border transition cursor-pointer" data-i18n="aiClearBtn">
+                Tozalash
+              </button>
+            </div>
+
+            <!-- Chat History Container -->
+            <div id="ai-chat-messages" class="my-4 space-y-3 max-h-80 overflow-y-auto pr-1 custom-scroll">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="mb-3">
+              <p class="yd-accent-amber text-[10px] font-bold uppercase tracking-wider mb-2" data-i18n="quickPromptsLabel">
+                TEZKOR SAVOLLAR:
+              </p>
+              <div id="ai-quick-prompts" class="flex flex-wrap gap-1.5">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <!-- Input Row -->
+            <form id="ai-chat-form" onsubmit="handleAiSubmit(event)" class="flex items-center gap-2">
+              <input
+                type="text"
+                id="ai-chat-input"
+                required
+                class="yd-input flex-1 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm outline-none transition"
+                data-i18n-placeholder="aiInputPlaceholder"
+                placeholder="Savolingizni yozing..."
+              />
+              <button type="submit" aria-label="Send question" class="yd-btn-primary w-10 h-10 rounded-xl font-extrabold text-base flex items-center justify-center shrink-0 transition shadow-sm cursor-pointer">
+                →
+              </button>
+            </form>
+          </section>
+
+          <!-- 2026 Uzbekistan Net Salary & Tax Calculator -->
+          <section class="yd-surface border rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="yd-accent-amber text-[10px] font-extrabold uppercase tracking-widest" data-i18n="calcTag">
+                  MOLIYAVIY VOSITA
+                </span>
+                <h3 class="yd-text-primary text-base sm:text-lg font-extrabold" data-i18n="calcTitle">
+                  Maosh va Soliq Kalkulyatori (2026)
+                </h3>
+              </div>
+              <span class="text-xl">🧮</span>
+            </div>
+
+            <div>
+              <label for="calc-gross-input" class="yd-text-secondary block text-xs font-bold mb-1.5" data-i18n="calcGrossLabel">
+                Oylik maosh yoki daromad (so'm):
+              </label>
+              <input
+                type="number"
+                id="calc-gross-input"
+                min="0"
+                step="50000"
+                value="6100000"
+                oninput="calculateTaxAndNet()"
+                class="yd-input w-full rounded-xl border px-3.5 py-2.5 text-sm font-extrabold outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="calc-regime-select" class="yd-text-secondary block text-xs font-bold mb-1.5" data-i18n="calcRegimeLabel">
+                Soliq va faoliyat rejimi:
+              </label>
+              <select id="calc-regime-select" onchange="calculateTaxAndNet()" class="yd-input w-full rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-bold outline-none transition">
+                <option value="standard12" data-i18n="regimeStandard12">Oddiy mehnat shartnomasi (12% JShODS)</option>
+                <option value="itpark75" data-i18n="regimeItPark75">IT Park rezidenti xodimi (7.5% JShODS)</option>
+                <option value="self0" data-i18n="regimeSelf0">O'zini o'zi band (0% daromad solig'i)</option>
+                <option value="yatt4" data-i18n="regimeYatt4">YaTT (4% aylanmadan soliq)</option>
+              </select>
+            </div>
+
+            <div class="yd-inset rounded-2xl border p-4 space-y-2.5 text-xs sm:text-sm">
+              <div class="yd-text-secondary flex items-center justify-between">
+                <span data-i18n="calcWithheldLabel">Ushlab qolinadigan soliq:</span>
+                <span id="calc-tax-out" class="font-extrabold text-rose-500">732 000 so'm</span>
+              </div>
+              <div class="yd-text-secondary flex items-center justify-between">
+                <span data-i18n="calcInpsLabel">Jamg'arma / Ijtimoiy to'lov:</span>
+                <span id="calc-inps-out" class="yd-accent-amber font-extrabold">6 100 so'm (0.1% INPS)</span>
+              </div>
+              <div class="yd-divider pt-2.5 border-t flex items-center justify-between">
+                <span class="yd-text-primary font-extrabold" data-i18n="calcNetLabel">Qo'lga tegadigan sof mablag':</span>
+                <span id="calc-net-out" class="yd-accent-emerald text-base sm:text-lg font-extrabold">5 368 000 so'm</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4. Savol-Javob: Real-Users-Only Community Q&A Board (Starts Empty, Zero Fake People or Dummy Posts) -->
+      <section id="community-qa-section" class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl space-y-6">
+        <div>
+          <span class="yd-accent-emerald inline-block text-[11px] font-extrabold uppercase tracking-widest mb-1" data-i18n="qaTag">
+            4. SAVOL-JAVOB · XALQONA MAYDON
+          </span>
+          <h2 class="yd-text-primary text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="qaTitle">
+            Savol va javoblar maydoni
+          </h2>
+          <p class="yd-text-muted text-xs sm:text-sm mt-1" data-i18n="qaSubtitle">
+            Bu bo'limda oldindan yozilgan soxta savol yoki javoblar yo'q — faqat haqiqiy foydalanuvchilar yozgan savol va javoblar ko'rinadi.
+          </p>
+        </div>
+
+        <!-- Real User Post Form -->
+        <form id="qa-post-form" onsubmit="handleQaPostSubmit(event)" class="yd-inset rounded-2xl border p-4 sm:p-5 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="qa-author-input" class="yd-text-muted block text-[11px] font-bold uppercase tracking-wider mb-1" data-i18n="qaNameLabel">
+                Ismingiz (ixtiyoriy)
+              </label>
+              <input
+                type="text"
+                id="qa-author-input"
+                maxlength="60"
+                class="yd-surface w-full rounded-xl border px-3.5 py-2 text-xs sm:text-sm outline-none transition"
+                data-i18n-placeholder="qaNamePlaceholder"
+                placeholder="Masalan: Jasur"
+              />
+            </div>
+            <div>
+              <label for="qa-type-select" class="yd-text-muted block text-[11px] font-bold uppercase tracking-wider mb-1" data-i18n="qaTypeLabel">
+                Yozuv turi
+              </label>
+              <select id="qa-type-select" class="yd-surface w-full rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold outline-none transition">
+                <option value="question" data-i18n="qaTypeQuestion">Savol</option>
+                <option value="answer" data-i18n="qaTypeAnswer">Javob / Tajriba</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="qa-body-input" class="yd-text-muted block text-[11px] font-bold uppercase tracking-wider mb-1" data-i18n="qaBodyLabel">
+              Savol yoki javob
+            </label>
+            <textarea
+              id="qa-body-input"
+              rows="3"
+              required
+              maxlength="1200"
+              class="yd-surface w-full rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm outline-none transition resize-y"
+              data-i18n-placeholder="qaWritePrompt"
+              placeholder="Savol yoki savolga javobni shu yerga yozing"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="yd-text-muted text-[11px]" data-i18n="qaLocalNotice">
+              Yozuvlaringiz brauzeringizda saqlanadi.
+            </span>
+            <button type="submit" class="yd-btn-primary px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition shadow-sm cursor-pointer" data-i18n="qaPublishBtn">
+              Joylashtirish
+            </button>
+          </div>
+        </form>
+
+        <!-- Real User Posts Feed (Empty Initially Until Real Visitor Submits) -->
+        <div id="qa-posts-list" class="space-y-3">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="yd-surface yd-divider border-t py-8 px-4 sm:px-6 text-center text-xs yd-text-muted">
+    <p data-i18n="footerNote">Yo'ldosh — O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi.</p>
+  </footer>
+
+  <!-- Completion Result Modal -->
+  <div id="completion-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="completion-modal-title">
+    <div class="yd-surface border rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="yd-btn-secondary inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold border mb-2">
+            <span>✓ 4 / 4</span>
+            <span data-i18n="resultBadge">Yo'l xaritasi yakunlandi</span>
+          </span>
+          <h3 id="completion-modal-title" class="yd-text-primary text-xl sm:text-2xl font-extrabold" data-i18n="resultModalTitle">
+            Yakuniy Natija va Keyingi Qadamlar
+          </h3>
+        </div>
+        <button type="button" onclick="closeCompletionModal()" class="yd-text-muted hover:opacity-80 text-lg leading-none p-1 cursor-pointer" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Summary Grid -->
+      <div class="yd-inset grid grid-cols-1 sm:grid-cols-3 gap-3 border rounded-2xl p-4">
+        <div>
+          <span class="yd-text-muted block text-[10px] font-bold uppercase tracking-wider" data-i18n="resultSummaryPath">Yo'nalish</span>
+          <span id="res-path-val" class="yd-accent-emerald text-xs sm:text-sm font-extrabold mt-0.5 block">—</span>
+        </div>
+        <div>
+          <span class="yd-text-muted block text-[10px] font-bold uppercase tracking-wider" data-i18n="resultSummaryRegion">Hudud</span>
+          <span id="res-region-val" class="yd-text-primary text-xs sm:text-sm font-extrabold mt-0.5 block">—</span>
+        </div>
+        <div>
+          <span class="yd-text-muted block text-[10px] font-bold uppercase tracking-wider" data-i18n="resultSummaryDocs">Hujjatlar tayyorligi</span>
+          <span id="res-docs-val" class="yd-accent-amber text-xs sm:text-sm font-extrabold mt-0.5 block">—</span>
+        </div>
+      </div>
+
+      <!-- Goal & Next Practical Actions -->
+      <div class="space-y-2.5">
+        <p class="yd-accent-amber text-xs font-bold uppercase tracking-wider" data-i18n="resultGoalLabel">Tanlangan asosiy maqsad:</p>
+        <p id="res-goal-val" class="yd-inset yd-text-primary text-sm font-bold border rounded-xl px-3.5 py-2.5">—</p>
+
+        <p class="yd-accent-emerald text-xs font-bold uppercase tracking-wider pt-1" data-i18n="resultNextStepsTitle">
+          4 qadamdan keyin nima qilish kerak?
+        </p>
+        <ul id="res-next-steps-list" class="yd-text-secondary space-y-2 text-xs sm:text-sm leading-relaxed list-disc pl-5">
+          <!-- Populated via JS -->
+        </ul>
+      </div>
+
+      <!-- Official Portals inside Result Modal -->
+      <div>
+        <p class="yd-text-muted text-xs font-bold uppercase tracking-wider mb-2" data-i18n="officialPortalsLabel">
+          Rasmiy davlat va xizmat portallari (vositachisiz):
+        </p>
+        <div id="res-portals-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Copy Status Feedback & Actions -->
+      <div id="res-copy-feedback" class="yd-inset yd-accent-emerald hidden rounded-xl border px-3.5 py-2 text-xs font-extrabold"></div>
+
+      <div class="yd-divider flex flex-col sm:flex-row gap-2.5 pt-3 border-t">
+        <button type="button" onclick="copyCompletionSummary()" class="yd-btn-primary flex-1 py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer" data-i18n="copySummaryBtn">
+          Rejani nusxalash
+        </button>
+        <button type="button" onclick="closeCompletionModal()" class="yd-btn-secondary py-2.5 px-5 rounded-xl border font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="closeBtn">
+          Yopish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reply Modal for Real Community Posts -->
+  <div id="reply-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reply-modal-title">
+    <div class="yd-surface border rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="reply-modal-title" class="yd-text-primary text-lg font-extrabold" data-i18n="replyModalTitle">Javob yozish</h3>
+        <button type="button" onclick="closeReplyModal()" class="yd-text-muted hover:opacity-80 text-lg leading-none cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <p id="reply-target-preview" class="yd-inset yd-text-secondary text-xs border rounded-xl p-3"></p>
+      <form id="reply-submit-form" onsubmit="handleReplySubmit(event)" class="space-y-3">
+        <input
+          type="text"
+          id="reply-author-input"
+          maxlength="60"
+          class="yd-input w-full rounded-xl border px-3.5 py-2 text-xs sm:text-sm outline-none"
+          data-i18n-placeholder="qaNamePlaceholder"
+          placeholder="Ismingiz (ixtiyoriy)"
+        />
+        <textarea
+          id="reply-body-input"
+          rows="3"
+          required
+          maxlength="1000"
+          class="yd-input w-full rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm outline-none"
+          data-i18n-placeholder="replyPlaceholder"
+          placeholder="Savol yoki savolga javobni shu yerga yozing"
+        ></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeReplyModal()" class="yd-btn-secondary px-4 py-2 rounded-xl border text-xs font-bold transition cursor-pointer" data-i18n="closeBtn">Yopish</button>
+          <button type="submit" class="yd-btn-primary px-4 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer" data-i18n="replySendBtn">Javobni yuborish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Safe top-level state initialization
+    let currentTheme = 'dark';
+    let currentLang = 'uz';
+    let selectedOccupation = 'student';
+    let selectedRegion = 'samarqand';
+    let selectedGoalIdx = 0;
+    let selectedCareerPriority = 'fast';
+    let isStageTwoUnlocked = false;
+    let completedSteps = new Set();
+    let completedDocs = new Set();
+    let aiMessages = [];
+    let qaPosts = [];
+    let activeReplyPostId = null;
+    let scrollProgress = 0;
+
+    // All 14 Regions of Uzbekistan
+    const allRegions = [
+      { id: 'toshkent_sh', label: { uz: "Toshkent shahri", ru: "Город Ташкент", en: "Tashkent City" } },
+      { id: 'toshkent_vil', label: { uz: "Toshkent viloyati", ru: "Ташкентская область", en: "Tashkent Region" } },
+      { id: 'samarqand', label: { uz: "Samarqand viloyati", ru: "Самаркандская область", en: "Samarkand Region" } },
+      { id: 'buxoro', label: { uz: "Buxoro viloyati", ru: "Бухарская область", en: "Bukhara Region" } },
+      { id: 'xorazm', label: { uz: "Xorazm viloyati", ru: "Хорезмская область", en: "Khorezm Region" } },
+      { id: 'andijon', label: { uz: "Andijon viloyati", ru: "Андижанская область", en: "Andijan Region" } },
+      { id: 'fargona', label: { uz: "Farg'ona viloyati", ru: "Ферганская область", en: "Fergana Region" } },
+      { id: 'namangan', label: { uz: "Namangan viloyati", ru: "Наманганская область", en: "Namangan Region" } },
+      { id: 'qashqadaryo', label: { uz: "Qashqadaryo viloyati", ru: "Кашкадарьинская область", en: "Kashkadarya Region" } },
+      { id: 'surxondaryo', label: { uz: "Surxondaryo viloyati", ru: "Сурхандарьинская область", en: "Surkhandarya Region" } },
+      { id: 'jizzax', label: { uz: "Jizzax viloyati", ru: "Джизакская область", en: "Jizzakh Region" } },
+      { id: 'sirdaryo', label: { uz: "Sirdaryo viloyati", ru: "Сырдарьинская область", en: "Syrdarya Region" } },
+      { id: 'navoiy', label: { uz: "Navoiy viloyati", ru: "Навоийская область", en: "Navoiy Region" } },
+      { id: 'qoraqalpogiston', label: { uz: "Qoraqalpog'iston Respublikasi", ru: "Республика Каракалпакстан", en: "Republic of Karakalpakstan" } }
+    ];
+
+    // 9 Business, Life-Path & Public-Service Paths (with expanded real-world work intelligence)
+    const occupations = [
+      {
+        id: 'student',
+        icon: '🎓',
+        title: { uz: "Talaba va Yoshlar", ru: "Студенты и Молодёжь", en: "Students & Youth" },
+        tag: { uz: "Grant · Stajirovka", ru: "Гранты · Стажировки", en: "Grants · Internships" },
+        desc: {
+          uz: "Grantlar, stipendiyalar, yoshlar dasturlari va kasbiy rivojlanish yo'llari.",
+          ru: "Гранты, стипендии, молодёжные программы и старт карьеры.",
+          en: "Grants, scholarships, youth support programs, and career launch."
+        },
+        workInfo: {
+          regime: { uz: "Moslashuvchan · 0.5–1 stavka / Grant", ru: "Гибкий график · 0.5–1 ставка / Грант", en: "Flexible · Part/Full-Time / Grant" },
+          overview: {
+            uz: "Talabalar va 14–30 yoshdagi yoshlar o'qish bilan birga yarim stavka rasmiy ish, haq to'lanadigan stajirovka, xalqaro sertifikat xarajati kompensatsiyasi hamda yoshlar tadbirkorligi dasturlaridan foydalanishlari mumkin.",
+            ru: "Студенты и молодёжь 14–30 лет могут совмещать учёбу с официальной занятостью на 0.5 ставки, оплачиваемыми стажировками, компенсацией расходов на международные сертификаты и молодёжными программами.",
+            en: "Students and youth aged 14–30 can combine studies with formal part-time roles, paid internships, international exam fee reimbursements, and youth startup grants."
+          },
+          who: {
+            uz: "OTM, texnikum, kollej talabalari hamda ilk kasb va tajriba qidirayotgan 14–30 yoshdagi fuqarolar.",
+            ru: "Студенты вузов, техникумов, колледжей и молодые граждане 14–30 лет, начинающие карьеру.",
+            en: "University/college students and young citizens aged 14–30 starting their career."
+          },
+          income: {
+            uz: "Stipendiya + yarim stavka maosh, stajirovka to'lovi, IT/til sertifikat xarajatlarini qoplash va yoshlar subsidiyalari.",
+            ru: "Стипендия + зарплата по совместительству, оплата стажировок, компенсация IT/языковых сертификатов и молодёжные субсидии.",
+            en: "Stipends + part-time wages, internship pay, IT/language exam reimbursements, and youth subsidies."
+          },
+          roles: {
+            uz: "Stajyor-mutaxassis, repetitor/mentor, IT va dizayn yordamchisi, call-markaz operatori, yoshlar yetakchisi loyihalari.",
+            ru: "Стажёр-специалист, репетитор/ментор, ассистент в IT/дизайне, оператор колл-центра, молодёжные проекты.",
+            en: "Junior intern, tutor/mentor, IT & design assistant, support specialist, and youth project coordinator."
+          },
+          caution: {
+            uz: "Sinov muddati yoki stajirovkada ham rasmiy shartnoma talab qiling; noma'lum vositachilarga oldindan pul to'lamang.",
+            ru: "Даже на стажировке оформляйте официальный договор; не платите посредникам за трудоустройство.",
+            en: "Always request a written contract even during internships; never pay third-party job brokers."
+          }
+        }
+      },
+      {
+        id: 'entrepreneur',
+        icon: '🏪',
+        title: { uz: "Tadbirkor va Biznes", ru: "Предприниматели и Бизнес", en: "Entrepreneurs & Business" },
+        tag: { uz: "YaTT/MChJ · Subsidiya", ru: "ИП/ООО · Субсидии", en: "Sole Prop/LLC · Subsidies" },
+        desc: {
+          uz: "YaTT/MChJ ochish, litsenziya, biznes-subsidiyalar va e-auksion.uz imkoniyatlari.",
+          ru: "Регистрация ИП/ООО, разрешения, бизнес-субсидии и e-auksion.uz.",
+          en: "Sole prop/LLC setup, permits, business subsidies, and e-auksion.uz."
+        },
+        workInfo: {
+          regime: { uz: "YaTT (4% aylanma) · MChJ (4% yoki QQS)", ru: "ИП (4% с оборота) · ООО (4% или НДС)", en: "Sole Prop (4% turnover) · LLC" },
+          overview: {
+            uz: "Kichik va o'rta biznes uchun O'zbekistonda YaTT (yakka tartibdagi tadbirkor) yoki MChJ shaklini onlayn 30 daqiqada ochish, aylanmadan 4% soliq rejimini tanlash va e-auksion.uz orqali bino/yer ijarasini rasmiylashtirish mumkin.",
+            ru: "Для малого и среднего бизнеса доступна онлайн-регистрация ИП или ООО за 30 минут, выбор налога с оборота 4% и аренда/покупка объектов через e-auksion.uz.",
+            en: "Small and medium businesses can register a sole proprietorship or LLC online in 30 minutes, opt into the 4% turnover tax regime, and lease or acquire spaces via e-auksion.uz."
+          },
+          who: {
+            uz: "Savdo, umumiy ovqatlanish, servis, kichik ishlab chiqarish va xizmat ko'rsatish biznesini boshlayotganlar.",
+            ru: "Начинающие и действующие владельцы торговли, общепита, сервиса и малого производства.",
+            en: "Founders launching retail, food service, local services, or small-scale production."
+          },
+          income: {
+            uz: "Sof foyda aylanmadan kelib chiqadi; 1 mlrd so'mgacha yillik aylanmada 4% soliq, imtiyozli kredit va uskuna subsidiyalari mavjud.",
+            ru: "Чистая прибыль зависит от оборота; при обороте до 1 млрд сум действует налог 4%, доступны льготные кредиты и субсидии на оборудование.",
+            en: "Net profit scales with turnover; up to 1B UZS annual turnover qualifies for 4% turnover tax plus equipment subsidies."
+          },
+          roles: {
+            uz: "Do'kon va savdo nuqtasi, kafe/novvoyxona, avtoservis, o'quv markazi, logistika va B2B xizmatlar.",
+            ru: "Магазин и торговая точка, кафе/пекарня, автосервис, учебный центр, логистика и B2B-услуги.",
+            en: "Retail shop, bakery/cafe, auto repair, training center, logistics, and B2B services."
+          },
+          caution: {
+            uz: "Onlayn-NKM (kassa apparati) va ijara shartnomasini E-ijara tizimida ro'yxatdan o'tkazishni unutmang.",
+            ru: "Обязательно подключите онлайн-ККМ и зарегистрируйте договор аренды в системе E-ijara.",
+            en: "Be sure to register your online cash register (NKM) and lease agreement in E-ijara."
+          }
+        }
+      },
+      {
+        id: 'it',
+        icon: '💻',
+        title: { uz: "IT va Raqamli Xizmatlar", ru: "IT и Цифровые Услуги", en: "IT & Digital Services" },
+        tag: { uz: "IT Park · Masofaviy", ru: "IT Park · Удалёнка", en: "IT Park · Remote" },
+        desc: {
+          uz: "IT Park rezidentligi, frilans, raqamli xizmatlar va masofaviy daromad yo'llari.",
+          ru: "Резидентство IT Park, фриланс, цифровые сервисы и удалённый доход.",
+          en: "IT Park residency, freelance, digital services, and remote income."
+        },
+        workInfo: {
+          regime: { uz: "IT Park 7.5% JShODS · Frilans 0%", ru: "IT Park 7.5% НДФЛ · Фриланс 0%", en: "IT Park 7.5% PIT · Freelance 0%" },
+          overview: {
+            uz: "IT va raqamli mutaxassislar yakka tartibda o'zini o'zi band qilib (0% daromad solig'i) xorijiy va mahalliy mijozlar bilan ishlashlari yoki IT Park rezidenti kompaniyasida 7.5% imtiyozli soliq stavkasida faoliyat yuritishlari mumkin.",
+            ru: "IT-специалисты могут работать как самозанятые (0% подоходного налога) с локальными и зарубежными заказчиками либо в компаниях-резидентах IT Park по льготной ставке 7.5%.",
+            en: "IT professionals can operate as self-employed freelancers (0% income tax) for local or global clients, or work at IT Park resident companies at a reduced 7.5% income tax rate."
+          },
+          who: {
+            uz: "Dasturchilar, UI/UX dizaynerlar, QA muhandislar, SMM/targetologlar, ma'lumotlar tahlilchilari va raqamli kontent yaratuvchilar.",
+            ru: "Разработчики, UI/UX-дизайнеры, QA-инженеры, маркетологи, аналитики данных и создатели цифрового контента.",
+            en: "Developers, UI/UX designers, QA engineers, digital marketers, data analysts, and content creators."
+          },
+          income: {
+            uz: "Yuqori eksport salohiyati (USD/EUR invoice), IT Park rezidentlari uchun soliq imtiyozlari va masofaviy global bozor.",
+            ru: "Высокий экспортный потенциал (инвойсы в USD/EUR), налоговые льготы IT Park и доступ к мировому рынку.",
+            en: "Strong export earning potential (USD/EUR invoicing), IT Park tax incentives, and global remote access."
+          },
+          roles: {
+            uz: "Frontend/Backend dasturchi, mobil ilova ishlab chiquvchi, grafik/veb-dizayner, kiberxavfsizlik va AI mutaxassisi.",
+            ru: "Frontend/Backend-разработчик, мобильный разработчик, веб-дизайнер, специалист по кибербезопасности и ИИ.",
+            en: "Frontend/Backend engineer, mobile developer, web/graphic designer, cybersecurity, and AI specialist."
+          },
+          caution: {
+            uz: "Xorijiy buyurtmachilar bilan ishlaganda shartnoma va invoice hujjatlarini tartibli saqlang; valyuta tushumi qoidalarini bank bilan aniqlashtiring.",
+            ru: "При работе с зарубежными клиентами сохраняйте договоры и инвойсы; уточняйте правила валютных поступлений в банке.",
+            en: "Keep signed contracts and invoices for foreign clients and confirm currency receipt rules with your bank."
+          }
+        }
+      },
+      {
+        id: 'agriculture',
+        icon: '🌱',
+        title: { uz: "Dehqonchilik va Tomorqa", ru: "Агро и Приусадебный Участок", en: "Agriculture & Household Plots" },
+        tag: { uz: "Tomorqa · Agro-ko'mak", ru: "Участок · Агроподдержка", en: "Plots · Agro-Support" },
+        desc: {
+          uz: "Tomorqa va yer xo'jaligi, issiqxona/sug'orish va agro-subsidiya tartiblari.",
+          ru: "Приусадебные и земельные хозяйства, теплицы/полив и агросубсидии.",
+          en: "Household plots & farming, greenhouses/irrigation, and agro-subsidies."
+        },
+        workInfo: {
+          regime: { uz: "Tomorqa 0% soliq · E-auksion yer ijarasi", ru: "Приусадебный участок 0% · Аренда земли", en: "Household Plot 0% · Land Lease" },
+          overview: {
+            uz: "Shaxsiy tomorqa xo'jaligida yetishtirilgan mahsulotlarni sotishdan olingan daromadlar daromad solig'idan ozod qilingan. Shuningdek, tomchilatib sug'orish, ixcham issiqxona va ko'chatlar uchun davlat subsidiyalari ajratiladi.",
+            ru: "Доходы от реализации продукции с личного приусадебного участка освобождены от подоходного налога. Также доступны субсидии на капельное орошение, теплицы и саженцы.",
+            en: "Income from selling produce grown on personal household plots is exempt from income tax, and state subsidies support drip irrigation, compact greenhouses, and seedlings."
+          },
+          who: {
+            uz: "Tomorqa egalari, dehqon xo'jaliklari, bog'bonlar, asalarichilar va e-auksion orqali yer olmoqchi bo'lgan fuqarolar.",
+            ru: "Владельцы приусадебных участков, дехканские хозяйства, садоводы, пчеловоды и арендаторы земли через e-auksion.",
+            en: "Household plot owners, smallholder farmers, orchardists, beekeepers, and e-auksion land lessees."
+          },
+          income: {
+            uz: "Mavsumiy va yillik issiqxona daromadi (0% JShODS), suv tejovchi texnologiyalar va uskuna xarajatlari uchun subsidiyalar.",
+            ru: "Сезонный и круглогодичный доход с теплиц (0% НДФЛ), субсидии на водосберегающие технологии и инвентарь.",
+            en: "Seasonal & year-round greenhouse yields (0% PIT), plus subsidies for water-saving tech and tools."
+          },
+          roles: {
+            uz: "Issiqxona sabzavotchiligi, ko'chatchilik, bog'dorchilik, asalarichilik, parrandachilik va qayta ishlash.",
+            ru: "Тепличное овощеводство, выращивание саженцев, садоводство, пчеловодство, птицеводство и переработка.",
+            en: "Greenhouse vegetables, seedling nurseries, orchards, beekeeping, poultry, and agro-processing."
+          },
+          caution: {
+            uz: "Yer uchastkasidan maqsadli foydalanish va suv resurslari limitlarini mahalliy agronom hamda hokim yordamchisi bilan oldindan kelishing.",
+            ru: "Заранее согласуйте целевое использование земли и лимиты поливной воды с местным агрономом и помощником хокима.",
+            en: "Verify zoning rules and irrigation allocations with local agronomists and mahalla coordinators beforehand."
+          }
+        }
+      },
+      {
+        id: 'craftsman',
+        icon: '🛠️',
+        title: { uz: "Hunarmand va O'zini O'zi Band", ru: "Ремесленники и Самозанятые", en: "Craftsmen & Self-Employed" },
+        tag: { uz: "Hunarmand · soliq.uz", ru: "Ремесло · soliq.uz", en: "Crafts · soliq.uz" },
+        desc: {
+          uz: "soliq.uz orqali o'zini o'zi band qilish, hunarmandchilik va xizmat ko'rsatish.",
+          ru: "Самозанятость через soliq.uz, ремесленные дела и услуги населению.",
+          en: "Self-employment via soliq.uz, craft workshops, and service trades."
+        },
+        workInfo: {
+          regime: { uz: "0% daromad solig'i · Ixtiyoriy 1 BHM staj", ru: "0% налог на доход · Стаж 1 БРВ в год", en: "0% Income Tax · Optional 1 BCV Pension" },
+          overview: {
+            uz: "100 dan ortiq faoliyat turlari bo'yicha fuqarolar Soliq mobil ilovasi yoki my.gov.uz orqali 5 daqiqada bepul ro'yxatdan o'tib, 0% daromad solig'i bilan qonuniy ishlashlari mumkin. Yiliga kamida 1 BHM ijtimoiy soliq to'lansa, 1 yillik mehnat staji hisoblanadi.",
+            ru: "Более чем по 100 видам деятельности можно бесплатно зарегистрироваться через приложение Soliq или my.gov.uz за 5 минут и работать легально с 0% налога. Уплата минимум 1 БРВ в год засчитывает 1 год трудового стажа.",
+            en: "Across 100+ approved trades, citizens can register free in 5 minutes via the Soliq app or my.gov.uz and work legally at 0% income tax. Paying at least 1 BCV per year credits a full year of pension service."
+          },
+          who: {
+            uz: "Ustalar, tikuvchilar, sartaroshlar, repetitorlar, haydovchilar, ta'mirlovchilar, oshpazlar va an'anaviy hunarmandlar.",
+            ru: "Мастера, швеи, парикмахеры, репетиторы, водители, ремонтники, кондитеры и народные ремесленники.",
+            en: "Tradespeople, tailors, barbers, tutors, drivers, repair technicians, bakers, and traditional artisans."
+          },
+          income: {
+            uz: "To'g'ridan-to'g'ri buyurtma daromadi (0% JShODS), «Hunarmand» uyushmasi a'zolari uchun qo'shimcha imtiyozlar va ko'rgazmalar.",
+            ru: "Прямой доход от заказов (0% НДФЛ), дополнительные льготы и выставки для членов ассоциации «Хунарманд».",
+            en: "Direct client earnings (0% PIT), plus extra exemptions and trade fairs for Hunarmand association members."
+          },
+          roles: {
+            uz: "Mebel va yog'och o'ymakorligi, tikuvchilik, maishiy texnika ta'miri, santexnika/elektrika, go'zallik va kulinariya.",
+            ru: "Мебель и резьба по дереву, пошив одежды, ремонт техники, сантехника/электрика, бьюти-услуги и кулинария.",
+            en: "Woodworking & furniture, tailoring, appliance repair, plumbing/electrical, beauty services, and catering."
+          },
+          caution: {
+            uz: "O'zini o'zi band qilgan shaxs yollanma ishchi olishi mumkin emas; jamoa kengaysa YaTT yoki MChJga o'ting.",
+            ru: "Самозанятый не вправе нанимать работников; при расширении команды перейдите в статус ИП или ООО.",
+            en: "Self-employed individuals cannot hire employees; switch to a Sole Proprietorship or LLC when hiring staff."
+          }
+        }
+      },
+      {
+        id: 'jobseeker',
+        icon: '🧭',
+        title: { uz: "Ish Izlovchi va Kasb O'rganuvchi", ru: "Поиск Работы и Обучение", en: "Job Seekers & Vocational Training" },
+        tag: { uz: "Monomarkaz · Ish o'rni", ru: "Моноцентры · Работа", en: "Vocational · Jobs" },
+        desc: {
+          uz: "Monomarkaz kurslari, kasb tanlash, vakansiyalar va rasmiy mehnat shartnomasi.",
+          ru: "Курсы моноцентров, выбор профессии, вакансии и трудовой договор.",
+          en: "Vocational centers, career matching, job openings, and formal contracts."
+        },
+        workInfo: {
+          regime: { uz: "Rasmiy mehnat shartnomasi · 12% JShODS", ru: "Официальный трудовой договор · 12% НДФЛ", en: "Formal Employment Contract · 12% PIT" },
+          overview: {
+            uz: "Ish izlayotgan fuqarolar «Ishga marhamat» monomarkazlarida talab yuqori bo'lgan kasblar va xorijiy tillarni bepul o'rganishlari, ishga joylashish yo'llanmasi hamda rasmiy mehnat daftarchasi (my.mehnat.uz) orqali himoyalangan ish o'rniga ega bo'lishlari mumkin.",
+            ru: "Соискатели могут бесплатно освоить востребованные профессии и языки в моноцентрах «Ишга мархамат», получить направление на работу и официальный стаж в системе my.mehnat.uz.",
+            en: "Job seekers can learn high-demand trades and languages free at Ishga Marhamat vocational centers, obtain job placements, and build verified service records in my.mehnat.uz."
+          },
+          who: {
+            uz: "Vaqtincha ishsiz fuqarolar, kasbini o'zgartirmoqchi bo'lganlar, maktab/kollej bitiruvchilari va rasmiy ish qidiruvchilar.",
+            ru: "Временно безработные граждане, желающие сменить профессию, выпускники школ/колледжей и соискатели.",
+            en: "Unemployed citizens, career switchers, school/college graduates, and active job applicants."
+          },
+          income: {
+            uz: "Barqaror oylik maosh, mehnat ta'tili, kasallik varaqasi to'lovlari va rasmiy pensiya jamg'armasi (INPS).",
+            ru: "Стабильный оклад, оплачиваемый отпуск, больничные выплаты и официальные пенсионные отчисления (ИНПС).",
+            en: "Predictable monthly salary, paid annual leave, sick leave benefits, and formal pension accruals."
+          },
+          roles: {
+            uz: "Ishlab chiqarish operatori, savdo va logistika mutaxassisi, buxgalter yordamchisi, qurilish, xizmat va servis xodimi.",
+            ru: "Оператор производства, специалист продаж и логистики, помощник бухгалтера, строитель, персонал сервиса.",
+            en: "Production operator, sales/logistics coordinator, junior accountant, construction, and hospitality staff."
+          },
+          caution: {
+            uz: "Ishga kirgan kuningizdan boshlab Yagona milliy mehnat tizimida (my.mehnat.uz) shartnomangiz ro'yxatdan o'tganini tekshiring.",
+            ru: "С первого дня работы проверьте регистрацию вашего трудового договора в системе my.mehnat.uz.",
+            en: "Verify that your employment contract is registered in my.mehnat.uz starting from your first day."
+          }
+        }
+      },
+      {
+        id: 'govservice',
+        icon: '🏛️',
+        title: { uz: "Davlat Xizmatchisi va Fuqaro Murojaatlari", ru: "Госслужба и Обращения Граждан", en: "Civil Service & Citizen Appeals" },
+        tag: { uz: "my.gov.uz · Reglament", ru: "my.gov.uz · Регламенты", en: "my.gov.uz · Standards" },
+        desc: {
+          uz: "Davlat xizmatlari reglamenti, murojaatlar tartibi va idoralararo hujjat almashinuvi.",
+          ru: "Регламенты госуслуг, работа с обращениями граждан и межведомственный порядок.",
+          en: "Public service standards, citizen appeals, and inter-agency workflows."
+        },
+        workInfo: {
+          regime: { uz: "Davlat xizmati · ARGOS ochiq tanlov", ru: "Госслужба · Открытый конкурс ARGOS", en: "Civil Service · ARGOS Open Merit" },
+          overview: {
+            uz: "Davlat fuqarolik xizmatiga kirish vacancy.argos.uz portali orqali ochiq tanlov (test va suhbat) asosida amalga oshiriladi. Fuqaro murojaatlari esa «Jismoniy va yuridik shaxslarning murojaatlari to'g'risida»gi Qonun asosida 15–30 kun ichida ko'rib chiqiladi.",
+            ru: "Поступление на государственную гражданскую службу проходит по открытому конкурсу на vacancy.argos.uz. Обращения граждан рассматриваются в срок 15–30 дней по закону об обращениях.",
+            en: "Entry into Uzbekistan's civil service is conducted via open merit competition on vacancy.argos.uz, while citizen appeals are processed within statutory 15–30 day timelines."
+          },
+          who: {
+            uz: "Davlat organlari xodimlari, DXM mutaxassislari, mahalla beshligi vakillari hamda rasmiy murojaat yo'llovchi fuqarolar.",
+            ru: "Сотрудники госорганов, специалисты ЦГУ, представители махаллинской пятёрки и граждане, подающие обращения.",
+            en: "Civil servants, public service center staff, mahalla officials, and citizens filing formal appeals."
+          },
+          income: {
+            uz: "Lavozim razryadi bo'yicha oylik maosh, martaba darajalari, ustamalar va ijtimoiy kafolatlar paketlari.",
+            ru: "Должностной оклад по разряду, классные чины, надбавки и полный пакет социальных гарантий.",
+            en: "Grade-based civil salary, rank allowances, performance bonuses, and full social protections."
+          },
+          roles: {
+            uz: "Davlat xizmatlari markazi mutaxassisi, hokimlik va vazirlik bosh mutaxassisi, yurist, kadrlar va murojaatlar bo'limi.",
+            ru: "Специалист ЦГУ, главный специалист хокимията и министерства, юрист, отдел кадров и обращений.",
+            en: "Public Service Center specialist, ministry/municipal officer, legal counsel, HR & citizen appeals officer."
+          },
+          caution: {
+            uz: "Barcha hujjatlar va murojaatlarni faqat rasmiy raqamli tizimlar (my.gov.uz / ijro.gov.uz) orqali qayd eting.",
+            ru: "Регистрируйте все документы и обращения исключительно через официальные электронные системы (my.gov.uz / ijro.gov.uz).",
+            en: "Log all documents and appeals strictly through official digital systems (my.gov.uz / ijro.gov.uz)."
+          }
+        }
+      },
+      {
+        id: 'healthcare',
+        icon: '🩺',
+        title: { uz: "Sog'liqni Saqlash va Ijtimoiy Himoya", ru: "Здравоохранение и Соцзащита", en: "Healthcare & Social Protection" },
+        tag: { uz: "Tibbiy · Ijtimoiy ko'mak", ru: "Медпомощь · Соцзащита", en: "Health · Social Support" },
+        desc: {
+          uz: "Tibbiy yo'llanmalar, ijtimoiy himoya reyestri, nafaqalar va qo'llab-quvvatlash.",
+          ru: "Медицинские направления, социальный реестр, пособия и поддержка семей.",
+          en: "Medical referrals, social registry, allowances, and family support."
+        },
+        workInfo: {
+          regime: { uz: "Tibbiyot / «Inson» ijtimoiy xizmatlari", ru: "Медицина / Соцслужбы «Инсон»", en: "Healthcare / Inson Social Services" },
+          overview: {
+            uz: "Fuqarolar «Inson» ijtimoiy xizmatlar markazlari va my.gov.uz orqali Yagona ijtimoiy himoya reyestriga ariza topshirishlari, imtiyozli tibbiy order (yo'llanma) olishlari hamda tibbiyot va ijtimoiy sohada rasmiy faoliyat yuritishlari mumkin.",
+            ru: "Граждане могут подать заявку в Единый реестр соцзащиты через центры «Инсон» и my.gov.uz, получить льготный медицинский ордер или работать в сфере медицины и соцподдержки.",
+            en: "Citizens can apply to the Unified Social Protection Registry via Inson centers and my.gov.uz, obtain subsidized medical referrals, or pursue formal roles in healthcare and social care."
+          },
+          who: {
+            uz: "Tibbiyot va ijtimoiy soha xodimlari, kam ta'minlangan oilalar, nogironligi bo'lgan shaxslar va tibbiy yo'llanma oluvchilar.",
+            ru: "Медработники и соцработники, малообеспеченные семьи, лица с инвалидностью и получатели медпомощи.",
+            en: "Medical and social care workers, low-income families, persons with disabilities, and medical referral applicants."
+          },
+          income: {
+            uz: "Tibbiyot xodimlari uchun malaka toifasi ustamalari; ehtiyojmand oilalar uchun bolalar nafaqasi va moddiy yordam.",
+            ru: "Надбавки за квалификационную категорию для медиков; детские пособия и матпомощь для нуждающихся семей.",
+            en: "Qualification grade bonuses for health workers; child allowances and targeted aid for eligible families."
+          },
+          roles: {
+            uz: "Shifokor, hamshira, farmatsevt, «Inson» markazi ijtimoiy xodimi, reabilitatsiya va parvarish mutaxassisi.",
+            ru: "Врач, медсестра, фармацевт, социальный работник центра «Инсон», специалист по реабилитации и уходу.",
+            en: "Physician, nurse, pharmacist, Inson center social worker, rehabilitation, and care specialist."
+          },
+          caution: {
+            uz: "Davlat tomonidan kafolatlangan bepul tibbiy yordam va orderlar faqat elektron navbat hamda rasmiy yo'llanma asosida beriladi.",
+            ru: "Гарантированная государством бесплатная медпомощь и ордера выдаются строго по электронной очереди и направлению.",
+            en: "State-guaranteed free medical care and treatment vouchers are issued strictly via electronic queue and referral."
+          }
+        }
+      },
+      {
+        id: 'mahalla',
+        icon: '🏘️',
+        title: { uz: "Ta'lim va Mahalla Tashabbuslari", ru: "Образование и Махаллинские Инициативы", en: "Education & Mahalla Initiatives" },
+        tag: { uz: "Open Budget · Mahalla", ru: "Open Budget · Махалля", en: "Open Budget · Mahalla" },
+        desc: {
+          uz: "Tashabbusli budjet (Open Budget), maktab/ta'lim va mahalla infratuzilmasi loyihalari.",
+          ru: "Инициативный бюджет (Open Budget), школьные и махаллинские проекты.",
+          en: "Open Budget initiatives, school projects, and local mahalla improvements."
+        },
+        workInfo: {
+          regime: { uz: "Ta'lim tizimi · Open Budget loyihalari", ru: "Сфера образования · Проекты Open Budget", en: "Education Sector · Open Budget Projects" },
+          overview: {
+            uz: "Pedagoglar uchun xalqaro va milliy sertifikat ustamalari (50% gacha), mahalla faollari va fuqarolar uchun esa openbudget.uz orqali maktab, bog'cha, yo'l va ichimlik suvi loyihalarini moliyalashtirish imkoniyati mavjud.",
+            ru: "Для педагогов действуют надбавки за международные и национальные сертификаты (до 50%), а жители через openbudget.uz могут финансировать проекты школ, детсадов, дорог и водоснабжения.",
+            en: "Educators earn up to 50% salary bonuses for national/international certificates, while residents can fund school, kindergarten, road, and water projects via openbudget.uz."
+          },
+          who: {
+            uz: "O'qituvchilar, tarbiyachilar, ta'lim menejerlari, mahalla faollari va hudud obodonchiligi tashabbuskorlari.",
+            ru: "Учителя, воспитатели, менеджеры образования, активисты махалли и инициаторы благоустройства.",
+            en: "Teachers, educators, school leaders, mahalla activists, and community project initiators."
+          },
+          income: {
+            uz: "Pedagogik toifa + sertifikat ustamalari; Open Budget g'olib loyihalari uchun davlat budjetidan to'liq moliyalashtirish.",
+            ru: "Педагогическая категория + надбавки за сертификаты; полное бюджетное финансирование победивших проектов Open Budget.",
+            en: "Teaching grade + certificate bonuses; full public budget funding for winning Open Budget proposals."
+          },
+          roles: {
+            uz: "Maktab va OTM o'qituvchisi, xususiy ta'lim o'qituvchisi, mahalla raisi/yetakchisi, jamoatchilik nazorati vakili.",
+            ru: "Учитель школы и преподаватель вуза, педагог учебного центра, лидер махалли, представитель общественного контроля.",
+            en: "School/university teacher, private center instructor, mahalla leader, and community project monitor."
+          },
+          caution: {
+            uz: "Open Budget loyihasini kiritishda aniq manzil, rasm/asos va taxminiy hajmni to'liq yozing — bu moderatsiyadan o'tishni tezlashtiradi.",
+            ru: "При подаче проекта в Open Budget укажите точный адрес, фото/обоснование и объём работ для быстрого прохождения модерации.",
+            en: "Include exact location, photos/rationale, and scope when submitting to Open Budget to pass moderation smoothly."
+          }
+        }
+      }
+    ];
+
+    // Detailed Roadmaps for All 9 Paths
+    const roadmaps = {
+      student: {
+        goals: [
+          { uz: "Grant, stipendiya yoki yoshlar dasturini aniqlash", ru: "Найти грант, стипендию или молодёжную программу", en: "Find Grants, Scholarships & Youth Programs" },
+          { uz: "Stajirovka yoki birinchi amaliy tajriba topish", ru: "Найти стажировку или первый практический опыт", en: "Land an Internship or First Practical Role" },
+          { uz: "O'qish va kasbiy ko'nikmalarni birga rivojlantirish", ru: "Совмещать учёбу и развитие практических навыков", en: "Combine Study With Practical Skill Growth" }
+        ],
+        steps: [
+          {
+            title: { uz: "OneID va my.gov.uz profilini tekshiring", ru: "Проверьте профиль OneID и my.gov.uz", en: "Verify Your OneID & my.gov.uz Profile" },
+            desc: { uz: "Shaxsiy ma'lumotlar, PINFL va hududiy qayd to'g'ri kiritilganiga ishonch hosil qiling.", ru: "Убедитесь, что личные данные, ПИНФЛ и адрес в системе указаны верно.", en: "Confirm your personal details, PINFL, and regional info are accurate." }
+          },
+          {
+            title: { uz: "Dastur yoki stajirovka talablarini solishtiring", ru: "Сверьте условия программ и стажировок", en: "Compare Program & Internship Criteria" },
+            desc: { uz: "Muddatlar, talab etiladigan hujjatlar va tanlov shartlarini oldindan o'rganing.", ru: "Заранее проверьте сроки подачи, перечень документов и критерии отбора.", en: "Check application windows, required documents, and eligibility rules." }
+          },
+          {
+            title: { uz: "Onlayn ariza yuboring va ID raqamini saqlang", ru: "Подайте заявку онлайн и сохраните номер", en: "Submit Online & Save Tracking ID" },
+            desc: { uz: "Arizani rasmiy portal orqali topshiring va ko'rib chiqish holatini kuzatib boring.", ru: "Отправьте заявку через официальный сервис и отслеживайте статус.", en: "Submit through the official service and monitor review status." }
+          },
+          {
+            title: { uz: "Natija bo'yicha keyingi bosqichni boshlang", ru: "Переходите к следующему этапу по итогам", en: "Proceed to Your Next Milestone Upon Confirmation" },
+            desc: { uz: "Yo'llanma, stipendiya yoki stajirovka tasdiqlangach, rejadagi keyingi amallarni bajaring.", ru: "После подтверждения перейдите к следующему этапу обучения или практики.", en: "Once confirmed, move forward with your next training or placement step." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va PINFL", ru: "ID-карта / Паспорт и ПИНФЛ", en: "ID Card / Passport & PINFL" },
+          { uz: "O'qish / ta'lim yoki sertifikat ma'lumotnomasi", ru: "Справка об учёбе или сертификат", en: "Enrollment Proof or Certificate" },
+          { uz: "Rezyume (CV) yoki loyiha qisqacha tavsifi", ru: "Резюме (CV) или краткое описание проекта", en: "Resume (CV) or Short Project Summary" },
+          { uz: "Bank karta / hisob rekvizitlari", ru: "Банковская карта / реквизиты счёта", en: "Bank Card / Account Details" }
+        ],
+        portals: [
+          { name: "my.gov.uz", url: "https://my.gov.uz", desc: { uz: "Yoshlar va ta'lim davlat xizmatlari", ru: "Госуслуги для молодёжи и образования", en: "Youth & education public services" } },
+          { name: "gov.uz", url: "https://gov.uz", desc: { uz: "Davlat idoralari va rasmiy axborot", ru: "Государственные органы и порталы", en: "Government bodies & official portal" } }
+        ]
+      },
+      entrepreneur: {
+        goals: [
+          { uz: "YaTT yoki MChJni rasmiy ro'yxatdan o'tkazish", ru: "Официально зарегистрировать ИП или ООО", en: "Register a Sole Proprietorship or LLC" },
+          { uz: "Subsidiya, ruxsatnoma yoki moliyaviy dasturni tekshirish", ru: "Проверить субсидии, разрешения или финансирование", en: "Check Subsidies, Permits & Finance Options" },
+          { uz: "e-auksion.uz orqali joy yoki mulk imkoniyatini ko'rish", ru: "Изучить лоты земли или имущества на e-auksion.uz", en: "Explore Premises or Asset Lots on e-auksion.uz" }
+        ],
+        steps: [
+          {
+            title: { uz: "Faoliyat yo'nalishi, shakl va soliq rejimini tanlang", ru: "Выберите направление, форму и налоговый режим", en: "Select Business Line, Legal Form & Tax Regime" },
+            desc: { uz: "Rejadagi ishga mos faoliyat kodi, YaTT/MChJ shakli va soliq tartibini solishtiring.", ru: "Подберите вид деятельности, форму ИП/ООО и подходящий режим налогообложения.", en: "Match your business line, sole prop or LLC form, and tax regime." }
+          },
+          {
+            title: { uz: "Onlayn ro'yxatdan o'ting va bank hisobi oching", ru: "Пройдите онлайн-регистрацию и откройте счёт", en: "Register Online & Open a Business Account" },
+            desc: { uz: "Ro'yxatdan o'tish guvohnomasini oling, elektron imzo tayyorlang va bank hisobini oching.", ru: "Оформите регистрацию, подготовьте электронную подпись и откройте расчётный счёт.", en: "Complete online registration, prepare e-signature, and open an account." }
+          },
+          {
+            title: { uz: "Ruxsatnoma, subsidiya yoki auksion shartlarini tekshiring", ru: "Проверьте условия разрешений, субсидий или аукциона", en: "Verify Permit, Subsidy, or Auction Rules" },
+            desc: { uz: "Faoliyat turi bo'yicha ruxsat/xabarnoma talablarini, dasturlarni yoki e-auksion.uz shartlarini ko'ring.", ru: "Сверьте требования по разрешениям/уведомлениям, программам поддержки или лотам e-auksion.uz.", en: "Review permit/notification rules, support programs, or e-auksion.uz lot terms." }
+          },
+          {
+            title: { uz: "Soliq hisobi va kundalik nazoratni yo'lga qo'ying", ru: "Настройте налоговый учёт и учёт расходов", en: "Set Up Tax Filing & Expense Tracking" },
+            desc: { uz: "Hisobot sanalari, tushum-xarajat hisobi va aylanma mablag' zaxirasini muntazam yuriting.", ru: "Следите за сроками отчётности, доходами-расходами и оборотными средствами.", en: "Track filing dates, income/expenses, and working capital reserves." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va elektron imzo kaliti", ru: "ID-карта / Паспорт и ключ ЭЦП", en: "ID Card / Passport & Digital Signature" },
+          { uz: "Biznes-reja yoki xarajat-daromad hisobi", ru: "Бизнес-план или расчёт затрат и доходов", en: "Business Plan or Cost-Income Estimate" },
+          { uz: "Joy / ijara yoki lot bo'yicha ma'lumotlar", ru: "Данные по помещению, аренде или лоту", en: "Premises, Lease, or Auction Lot Info" },
+          { uz: "Bank rekvizitlari va ro'yxatdan o'tish hujjati", ru: "Банковские реквизиты и документ о регистрации", en: "Bank Details & Registration Document" }
+        ],
+        portals: [
+          { name: "soliq.uz", url: "https://soliq.uz", desc: { uz: "Soliq kabineti va tadbirkorlik xizmatlari", ru: "Налоговый кабинет и сервисы бизнеса", en: "Tax cabinet & business services" } },
+          { name: "e-auksion.uz", url: "https://e-auksion.uz", desc: { uz: "Elektron onlayn auksionlar portali", ru: "Площадка электронных онлайн-аукционов", en: "Electronic online auctions platform" } }
+        ]
+      },
+      it: {
+        goals: [
+          { uz: "IT Park rezidentligi yoki rasmiy IT faoliyatni boshlash", ru: "Оформить резидентство IT Park или статус IT-специалиста", en: "Set Up IT Park Residency or Formal IT Work" },
+          { uz: "Masofaviy buyurtmalar va eksport hisob-kitobini tartiblash", ru: "Наладить удалённые заказы и расчёты по экспорту", en: "Organize Remote Orders & Export Billing" },
+          { uz: "Raqamli ko'nikma va portfolioni kuchaytirish", ru: "Усилить цифровые навыки и портфолио", en: "Build Digital Skills & Portfolio" }
+        ],
+        steps: [
+          {
+            title: { uz: "IT yo'nalishi va ish formatini aniqlang", ru: "Определите IT-направление и формат работы", en: "Define Your IT Track & Work Format" },
+            desc: { uz: "Dasturlash, dizayn, QA, tahlil yoki raqamli xizmat turini va mijozlar segmentini belgilang.", ru: "Выберите профиль (разработка, дизайн, QA, аналитика, сервисы) и формат работы.", en: "Pick your software, design, QA, analytics, or digital service focus." }
+          },
+          {
+            title: { uz: "Huquqiy shakl va bank hisoblarini tayyorlang", ru: "Подготовьте правовую форму и банковские счета", en: "Prepare Legal Form & Bank Accounts" },
+            desc: { uz: "O'zini o'zi band qilish, tadbirkorlik yoki IT Park rezidentligi shartlarini solishtiring.", ru: "Сравните самозанятость, бизнес-форму и IT Park, откройте нужные счета.", en: "Compare self-employed, business entity, and IT Park options and open accounts." }
+          },
+          {
+            title: { uz: "Shartnoma, invoice va to'lov tartibini kelishib oling", ru: "Согласуйте договоры, инвойсы и порядок оплат", en: "Align Contracts, Invoices & Payment Rules" },
+            desc: { uz: "Xizmat ko'rsatish shartlari, hisob-kitob valyutasi va hujjatlar arxivini tartibga keltiring.", ru: "Оформите условия оказания услуг, валюту расчётов и учёт документов.", en: "Set service terms, billing currency, and invoice record-keeping." }
+          },
+          {
+            title: { uz: "Hisobot, soliq va rivojlanish rejasini nazorat qiling", ru: "Контролируйте отчётность, налоги и рост", en: "Track Filings, Taxes & Skill Growth" },
+            desc: { uz: "Tushumlar hisobi, soliq majburiyatlari va yangi texnologiyalar/sertifikat rejasini yuriting.", ru: "Следите за учётом поступлений, налоговыми правилами и ростом навыков.", en: "Maintain income tracking, tax compliance, and skill/certification goals." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va PINFL", ru: "ID-карта / Паспорт и ПИНФЛ", en: "ID Card / Passport & PINFL" },
+          { uz: "Bank hisob raqamlari (so'm va valyuta)", ru: "Банковские счета (сумовые и валютные)", en: "Bank Accounts (UZS & Currency)" },
+          { uz: "Shartnoma, oferta yoki invoice namunasi", ru: "Договор, оферта или образец инвойса", en: "Contract, Offer, or Invoice Template" },
+          { uz: "Portfolio, GitHub/ishlar yoki sertifikatlar", ru: "Портфолио, примеры работ или сертификаты", en: "Portfolio, Work Samples, or Certificates" }
+        ],
+        portals: [
+          { name: "it-park.uz", url: "https://it-park.uz", desc: { uz: "IT Park rezidentligi va dasturlari", ru: "Резидентство и программы IT Park", en: "IT Park residency & programs" } },
+          { name: "my.gov.uz", url: "https://my.gov.uz", desc: { uz: "Raqamli davlat xizmatlari portali", ru: "Портал цифровых государственных услуг", en: "Digital public services portal" } }
+        ]
+      },
+      agriculture: {
+        goals: [
+          { uz: "Tomorqa yoki yer uchastkasidan samarali foydalanish", ru: "Эффективно использовать участок или землю", en: "Use Household Plot or Land Effectively" },
+          { uz: "Agro-subsidiya, issiqxona va sug'orish tartibini aniqlash", ru: "Уточнить агросубсидии, теплицы и полив", en: "Check Agro-Subsidies, Greenhouses & Irrigation" },
+          { uz: "Yer va kadastr hujjatlarini tartibga keltirish", ru: "Привести в порядок земельные и кадастровые данные", en: "Verify Land & Cadastre Records" }
+        ],
+        steps: [
+          {
+            title: { uz: "Hudud, suv va mavsumga mos ekin/yo'nalish tanlang", ru: "Выберите направление под климат, воду и сезон", en: "Pick Crops or Line for Climate, Water & Season" },
+            desc: { uz: "Iqlim, suv manbai va mahalliy bozor talabiga mos ekin yoki xo'jalik turini aniqlang.", ru: "Подберите культуру или направление с учётом полива, климата и спроса.", en: "Select crops or farming suited to water supply, climate, and local demand." }
+          },
+          {
+            title: { uz: "Yer va kadastr ma'lumotlarini tekshiring", ru: "Проверьте данные по земле и кадастру", en: "Check Land & Cadastre Information" },
+            desc: { uz: "Uchastka maydoni, toifasi va hujjatlari rasmiy bazalarda aniq ko'rsatilganini tekshiring.", ru: "Убедитесь, что площадь, категория участка и документы корректны.", en: "Confirm plot area, land category, and records are accurate." }
+          },
+          {
+            title: { uz: "Xarajat, urug'/ko'chat va subsidiya shartlarini ko'ring", ru: "Оцените затраты, посадочный материал и субсидии", en: "Review Input Costs, Seedlings & Subsidy Rules" },
+            desc: { uz: "Boshlang'ich xarajatlar, mavsumiy ishlar va tegishli subsidiya/dastur talablarini hisoblang.", ru: "Рассчитайте затраты на запуск, сезонные работы и условия субсидий.", en: "Estimate startup costs, seasonal work, and relevant subsidy rules." }
+          },
+          {
+            title: { uz: "Saqlash va sotuv yo'nalishini oldindan tuzing", ru: "Заранее организуйте хранение и сбыт", en: "Arrange Storage & Sales Channels Early" },
+            desc: { uz: "Hosilni yig'ishdan avval saqlash sharoiti, xaridorlar yoki kooperatsiyani aniqlang.", ru: "Заранее определите условия хранения, покупателей или кооперацию.", en: "Plan storage conditions, buyers, or cooperatives before harvest." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va PINFL", ru: "ID-карта / Паспорт и ПИНФЛ", en: "ID Card / Passport & PINFL" },
+          { uz: "Yer uchastkasi / kadastr ma'lumotnomasi", ru: "Справка по земельному участку / кадастру", en: "Land Plot / Cadastre Statement" },
+          { uz: "Agro-reja va xarajatlar smetasi", ru: "Агроплан и смета расходов", en: "Farm Plan & Cost Estimate" },
+          { uz: "Bank karta / hisob rekvizitlari", ru: "Банковская карта / реквизиты счёта", en: "Bank Card / Account Details" }
+        ],
+        portals: [
+          { name: "my.gov.uz", url: "https://my.gov.uz", desc: { uz: "Kadastr va qishloq xo'jaligi xizmatlari", ru: "Кадастровые и аграрные услуги", en: "Cadastre & agriculture services" } },
+          { name: "lex.uz", url: "https://lex.uz", desc: { uz: "Yer va agro qonunchiligi", ru: "Земельное и аграрное законодательство", en: "Land & agriculture legislation" } }
+        ]
+      },
+      craftsman: {
+        goals: [
+          { uz: "soliq.uz orqali o'zini o'zi band qilib ro'yxatdan o'tish", ru: "Оформить самозанятость через soliq.uz", en: "Register Self-Employed via soliq.uz" },
+          { uz: "Hunarmandchilik yoki xizmat ishini yo'lga qo'yish", ru: "Наладить ремесленное дело или услуги", en: "Launch Craft or Service Work" },
+          { uz: "Mijozlar va buyurtmalar oqimini ko'paytirish", ru: "Увеличить поток клиентов и заказов", en: "Grow Client Base & Orders" }
+        ],
+        steps: [
+          {
+            title: { uz: "Faoliyat turini ro'yxatdan tekshiring", ru: "Проверьте вид деятельности в перечне", en: "Check Activity Against Approved List" },
+            desc: { uz: "Hunar yoki xizmat yo'nalishingiz o'zini o'zi band qilish ro'yxatida borligini ko'ring.", ru: "Убедитесь, что ваше ремесло или услуга входят в перечень самозанятости.", en: "Confirm your craft or service is on the approved self-employment list." }
+          },
+          {
+            title: { uz: "Onlayn ro'yxatdan o'ting va ma'lumotnomani saqlang", ru: "Пройдите регистрацию онлайн и сохраните справку", en: "Register Online & Save Certificate" },
+            desc: { uz: "soliq.uz yoki my.gov.uz orqali rasmiylashing va tasdiq ma'lumotnomasini saqlang.", ru: "Оформите статус через soliq.uz или my.gov.uz и сохраните справку.", en: "Register via soliq.uz or my.gov.uz and keep your confirmation." }
+          },
+          {
+            title: { uz: "Xomashyo, asbob va ish joyini tayyorlang", ru: "Подготовьте материалы, инструмент и рабочее место", en: "Prepare Materials, Tools & Workspace" },
+            desc: { uz: "Kerakli materiallar, asbob-uskunalar va xavfsizlik qoidalarini ko'rib chiqing.", ru: "Проверьте наличие материалов, инструмента и соблюдение безопасности.", en: "Check material supply, tools, and workspace safety." }
+          },
+          {
+            title: { uz: "Narx, muddat va to'lov shartlarini aniq belgilang", ru: "Чётко согласуйте цены, сроки и оплату", en: "Set Clear Pricing, Timelines & Payment Terms" },
+            desc: { uz: "Har bir buyurtma bo'yicha narx, tayyorlash muddati va to'lovni oldindan kelishing.", ru: "Заранее согласовывайте стоимость, сроки и порядок оплаты с клиентом.", en: "Agree on price, turnaround time, and payment upfront with clients." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va PINFL", ru: "ID-карта / Паспорт и ПИНФЛ", en: "ID Card / Passport & PINFL" },
+          { uz: "O'zini o'zi bandlik ma'lumotnomasi", ru: "Справка о самозанятости", en: "Self-Employment Certificate" },
+          { uz: "Xomashyo / asbob-uskuna ma'lumotlari", ru: "Данные по материалам / оборудованию", en: "Material / Equipment Records" },
+          { uz: "Bank karta / to'lov vositasi", ru: "Банковская карта / платёжное средство", en: "Bank Card / Payment Method" }
+        ],
+        portals: [
+          { name: "soliq.uz", url: "https://soliq.uz", desc: { uz: "O'zini o'zi band qilish va soliq xizmatlari", ru: "Самозанятость и налоговые сервисы", en: "Self-employment & tax portal" } },
+          { name: "my.gov.uz", url: "https://my.gov.uz", desc: { uz: "Davlat xizmatlari va ma'lumotnomalar", ru: "Госуслуги и справки", en: "Public services & certificates" } }
+        ]
+      },
+      jobseeker: {
+        goals: [
+          { uz: "Rasmiy ish o'rni va mehnat shartnomasiga ega bo'lish", ru: "Найти официальную работу по договору", en: "Find Formal Work With Contract" },
+          { uz: "Monomarkaz yoki kasb kursida yangi kasb o'rganish", ru: "Освоить профессию в моноцентре или на курсах", en: "Learn a Trade in Vocational Training" },
+          { uz: "Rezyume, suhbat va ish shartlarini puxta tayyorlash", ru: "Подготовить резюме, собеседование и условия", en: "Prepare Resume, Interviews & Terms" }
+        ],
+        steps: [
+          {
+            title: { uz: "Qiziqish va bozor talabiga mos kasb tanlang", ru: "Выберите профессию по интересам и спросу", en: "Pick a Role Suited to Interests & Demand" },
+            desc: { uz: "Qaysi sohada ishlashni xohlashingizni va qaysi ko'nikma kerakligini aniqlang.", ru: "Определите подходящую сферу, должность и необходимые навыки.", en: "Clarify your target field, role type, and needed skills." }
+          },
+          {
+            title: { uz: "Rezyume va asosiy hujjatlarni tayyorlang", ru: "Подготовьте резюме и основные документы", en: "Prepare Resume & Core Documents" },
+            desc: { uz: "Tajriba, o'qish, sertifikat va aloqa ma'lumotlaringizni aniq jamlang.", ru: "Соберите резюме с опытом, образованием, навыками и контактами.", en: "Put together a clear resume with experience, education, and contacts." }
+          },
+          {
+            title: { uz: "Arizalar yuboring va suhbatga tayyorlaning", ru: "Откликайтесь на вакансии и готовьтесь к собеседованию", en: "Apply to Openings & Prep for Interviews" },
+            desc: { uz: "Ish beruvchilarga murojaat qiling, ish grafigi va shartlarini aniqlang.", ru: "Откликайтесь на вакансии, уточняйте график и условия работы.", en: "Apply to roles, verify schedule and pay terms, and practice interviews." }
+          },
+          {
+            title: { uz: "Mehnat shartnomasi shartlarini tekshiring", ru: "Проверьте условия трудового договора", en: "Verify Employment Contract Terms" },
+            desc: { uz: "Shartnoma imzolashdan oldin lavozim, ish haqi va majburiyatlarni tekshiring.", ru: "Перед подписанием проверьте должность, оплату и условия договора.", en: "Check role title, pay, and terms carefully before signing." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va PINFL", ru: "ID-карта / Паспорт и ПИНФЛ", en: "ID Card / Passport & PINFL" },
+          { uz: "Rezyume (CV) va ish namunalari", ru: "Резюме (CV) и примеры работ", en: "Resume (CV) & Work Samples" },
+          { uz: "Diplom, attestat yoki sertifikatlar", ru: "Диплом, аттестат или сертификаты", en: "Degree, Certificate, or Credentials" },
+          { uz: "Mehnat daftarchasi / rasmiy ma'lumotlar", ru: "Трудовая книжка / официальные данные", en: "Employment Record / Official Info" }
+        ],
+        portals: [
+          { name: "my.gov.uz", url: "https://my.gov.uz", desc: { uz: "Mehnat va bandlik davlat xizmatlari", ru: "Трудовые и кадровые госуслуги", en: "Labor & employment services" } },
+          { name: "lex.uz", url: "https://lex.uz", desc: { uz: "Mehnat qonunchiligi ma'lumotlari", ru: "Трудовое законодательство", en: "Labor legislation reference" } }
+        ]
+      },
+      govservice: {
+        goals: [
+          { uz: "Davlat xizmati reglamenti va muddatlariga aniq amal qilish", ru: "Соблюдать регламенты и сроки госуслуг", en: "Follow Public Service Rules & Deadlines" },
+          { uz: "Fuqaro murojaatlari va idoralararo hujjatlarni tartiblash", ru: "Упорядочить обращения и межведомственные запросы", en: "Organize Appeals & Inter-Agency Requests" },
+          { uz: "my.gov.uz va rasmiy hujjatlar asosida ishlash", ru: "Работать на основе my.gov.uz и норм права", en: "Work From my.gov.uz & Official Rules" }
+        ],
+        steps: [
+          {
+            title: { uz: "Xizmat yoki murojaat reglamentini aniqlang", ru: "Определите регламент услуги или обращения", en: "Identify Service Standard or Appeal Rule" },
+            desc: { uz: "Vakolatli organ, ko'rib chiqish muddati va asosiy talablarni tekshiring.", ru: "Проверьте подведомственность, сроки рассмотрения и требования.", en: "Check responsible agency, review timeline, and requirements." }
+          },
+          {
+            title: { uz: "Hujjatlar va asoslarni to'liq tekshiring", ru: "Проверьте полноту документов и оснований", en: "Verify Document Completeness & Basis" },
+            desc: { uz: "Ilova qilinadigan hujjatlar va ma'lumotlar aniqligiga ishonch hosil qiling.", ru: "Убедитесь в полноте и корректности прилагаемых сведений.", en: "Confirm attached documents and details are complete." }
+          },
+          {
+            title: { uz: "Rasmiy tizimda qayd eting va nazorat qiling", ru: "Зарегистрируйте в системе и контролируйте", en: "Register Officially & Track Status" },
+            desc: { uz: "Ro'yxat raqamini saqlang va belgilangan muddat ichida ijroni kuzating.", ru: "Сохраните регистрационный номер и следите за сроками.", en: "Save the reference number and track review deadlines." }
+          },
+          {
+            title: { uz: "Qaror yoki javob natijasini rasmiylashtiring", ru: "Оформите итог ответа или решения", en: "Record Response or Decision Outcome" },
+            desc: { uz: "Berilgan javob yoki natijani qayd eting va keyingi amalni belgilang.", ru: "Зафиксируйте результат рассмотрения и дальнейшие действия.", en: "Document the response or outcome and next steps." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va PINFL / xizmat ma'lumoti", ru: "ID-карта / Паспорт, ПИНФЛ или служебные данные", en: "ID Card / Passport, PINFL, or Role Info" },
+          { uz: "Reglament yoki murojaat asoslari hujjatlari", ru: "Документы по регламенту или обращению", en: "Regulation or Appeal Documents" },
+          { uz: "Ro'yxatga olish / nazorat raqami", ru: "Регистрационный / контрольный номер", en: "Registration / Reference ID" },
+          { uz: "Normativ-huquqiy asos (lex.uz)", ru: "Нормативно-правовое основание (lex.uz)", en: "Legal Reference (lex.uz)" }
+        ],
+        portals: [
+          { name: "my.gov.uz", url: "https://my.gov.uz", desc: { uz: "Yagona interaktiv davlat xizmatlari portali", ru: "Единый портал интерактивных госуслуг", en: "Unified public services portal" } },
+          { name: "lex.uz", url: "https://lex.uz", desc: { uz: "Qonunchilik ma'lumotlari milliy bazasi", ru: "Национальная база законодательства", en: "National legislation database" } }
+        ]
+      },
+      healthcare: {
+        goals: [
+          { uz: "Tibbiy yo'llanma yoki ko'rik tartibini aniqlash", ru: "Уточнить порядок медпомощи или направления", en: "Clarify Medical Care or Referral Steps" },
+          { uz: "Ijtimoiy himoya reyestri va nafaqa tartibini tekshirish", ru: "Проверить соцреестр и порядок пособий", en: "Check Social Registry & Allowance Rules" },
+          { uz: "Kerakli tibbiy va ijtimoiy hujjatlarni tayyorlash", ru: "Подготовить медицинские и социальные документы", en: "Prepare Medical & Social Support Docs" }
+        ],
+        steps: [
+          {
+            title: { uz: "Kerakli tibbiy yoki ijtimoiy yordam turini aniqlang", ru: "Определите нужную медицинскую или соцпомощь", en: "Identify Needed Health or Social Support" },
+            desc: { uz: "Tibbiy ko'rik/yo'llanma yoki ijtimoiy himoya yo'nalishini aniq ajrating.", ru: "Определите направление: медпомощь, направление или соцзащита.", en: "Clarify whether you need medical care/referral or social support." }
+          },
+          {
+            title: { uz: "Asosiy hujjat va ma'lumotnomalarni jamlang", ru: "Соберите основные документы и справки", en: "Gather Core ID & Supporting Records" },
+            desc: { uz: "ID-karta/pasport, PINFL hamda tibbiy yoki ijtimoiy ma'lumotlarni tayyorlang.", ru: "Подготовьте документ удостоверения личности, ПИНФЛ и нужные справки.", en: "Prepare your ID/passport, PINFL, and relevant records." }
+          },
+          {
+            title: { uz: "Rasmiy muassasa yoki portal orqali murojaat qiling", ru: "Обратитесь через учреждение или портал", en: "Apply Through Official Facility or Portal" },
+            desc: { uz: "Belgilangan tartibda ro'yxatdan o'ting va navbat/murojaat raqamini saqlang.", ru: "Подайте обращение в установленном порядке и сохраните номер.", en: "Submit through the official process and save your reference ID." }
+          },
+          {
+            title: { uz: "Xulosa, yo'llanma yoki ko'mak natijasini tekshiring", ru: "Проверьте заключение, направление или выплату", en: "Verify Referral, Findings, or Support" },
+            desc: { uz: "Qabul sanasi, berilgan xulosa yoki ijtimoiy ko'mak holatini kuzatib boring.", ru: "Проконтролируйте дату приёма, заключение или статус выплаты.", en: "Track appointment dates, findings, or support status." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va PINFL", ru: "ID-карта / Паспорт и ПИНФЛ", en: "ID Card / Passport & PINFL" },
+          { uz: "Tibbiy xulosa, yo'llanma yoki ma'lumotnoma", ru: "Медицинское заключение или направление", en: "Medical Report or Referral" },
+          { uz: "Oila / ijtimoiy holat ma'lumotlari", ru: "Сведения о семье или соцстатусе", en: "Family or Social Status Records" },
+          { uz: "Bank karta / hisob rekvizitlari", ru: "Банковская карта / реквизиты счёта", en: "Bank Card / Account Details" }
+        ],
+        portals: [
+          { name: "my.gov.uz", url: "https://my.gov.uz", desc: { uz: "Ijtimoiy va tibbiy davlat xizmatlari", ru: "Социальные и медицинские госуслуги", en: "Social & health public services" } },
+          { name: "gov.uz", url: "https://gov.uz", desc: { uz: "Rasmiy davlat idoralari portali", ru: "Портал государственных органов", en: "Official government portal" } }
+        ]
+      },
+      mahalla: {
+        goals: [
+          { uz: "Tashabbusli budjet (Open Budget) loyihasini tayyorlash", ru: "Подготовить проект для Open Budget", en: "Prepare an Open Budget Initiative" },
+          { uz: "Maktab yoki ta'lim loyihasini ilgari surish", ru: "Продвинуть школьный или образовательный проект", en: "Advance a School or Education Project" },
+          { uz: "Mahalla infratuzilmasi va hududiy masalani hal etish", ru: "Решить задачу по благоустройству махалли", en: "Address a Local Mahalla Need" }
+        ],
+        steps: [
+          {
+            title: { uz: "Mahalla yoki maktab muammosini aniq belgilang", ru: "Чётко сформулируйте задачу махалли или школы", en: "Define the Mahalla or School Need" },
+            desc: { uz: "Qaysi obyekt, ko'cha yoki ta'lim ehtiyoji bo'yicha tashabbus qilinishini aniqlang.", ru: "Определите конкретный объект, участок или школьную задачу.", en: "Identify the specific site, street, or school need." }
+          },
+          {
+            title: { uz: "Tashabbus tavsifi va foydasini yozing", ru: "Опишите инициативу и ожидаемую пользу", en: "Write Project Summary & Expected Benefit" },
+            desc: { uz: "Maqsad, qamrov va kutilayotgan natijani sodda hamda aniq ifodalang.", ru: "Кратко и ясно опишите цель, охват и ожидаемый результат.", en: "State the goal, reach, and expected outcome clearly." }
+          },
+          {
+            title: { uz: "Rasmiy portalda joylashtiring va kuzating", ru: "Разместите на портале и следите за ходом", en: "Submit on Official Portal & Track" },
+            desc: { uz: "Belgilangan bosqichda arizani kiriting va ko'rib chiqish jarayonini kuzating.", ru: "Подайте заявку в нужный этап и отслеживайте этапы.", en: "Submit during the active window and track progress." }
+          },
+          {
+            title: { uz: "Natija va ijroni jamoatchilik bilan tekshiring", ru: "Проверьте итог и реализацию проекта", en: "Check Implementation & Community Result" },
+            desc: { uz: "Loyiha bajarilishini kuzating va yakuniy natija haqida ma'lumot ulashing.", ru: "Следите за реализацией и делитесь фактическим итогом.", en: "Follow execution and share real outcomes." }
+          }
+        ],
+        docs: [
+          { uz: "ID-karta / Pasport va PINFL", ru: "ID-карта / Паспорт и ПИНФЛ", en: "ID Card / Passport & PINFL" },
+          { uz: "Tashabbus tavsifi, manzil va ma'lumotlar", ru: "Описание инициативы, адрес и данные", en: "Initiative Summary, Location & Details" },
+          { uz: "Taxminiy ehtiyoj yoki loyiha ma'lumoti", ru: "Предварительные данные по проекту", en: "Preliminary Scope or Project Info" },
+          { uz: "Aloqa ma'lumoti / ariza raqami", ru: "Контакты / номер заявки", en: "Contact Info / Submission ID" }
+        ],
+        portals: [
+          { name: "openbudget.uz", url: "https://openbudget.uz", desc: { uz: "Tashabbusli budjet portali", ru: "Портал инициативного бюджета", en: "Open Budget initiatives portal" } },
+          { name: "my.gov.uz", url: "https://my.gov.uz", desc: { uz: "Mahalla va ta'lim davlat xizmatlari", ru: "Госуслуги махалли и образования", en: "Mahalla & education services" } }
+        ]
+      }
+    };
+
+    // Career & Job Selection Tracks ("Ish va Kasb Tanlash Yo'li")
+    const careerTracks = [
+      {
+        id: 'fast_job',
+        priority: 'fast',
+        occupationId: 'jobseeker',
+        badge: { uz: "Tez start", ru: "Быстрый старт", en: "Fast start" },
+        title: { uz: "Rasmiy ish yoki kasb kursiga kirish", ru: "Официальная работа или курсы", en: "Formal Job or Vocational Course" },
+        desc: {
+          uz: "Rezyume tayyorlash, suhbatga kirish, mehnat shartnomasini tekshirish yoki monomarkazda kasb o'rganish.",
+          ru: "Резюме, собеседование, проверка трудового договора или обучение в моноцентре.",
+          en: "Resume prep, interviews, contract checks, or vocational training."
+        }
+      },
+      {
+        id: 'remote_it',
+        priority: 'remote',
+        occupationId: 'it',
+        badge: { uz: "IT va raqamli", ru: "IT и удалёнка", en: "IT & remote" },
+        title: { uz: "Masofaviy ish, frilans yoki IT Park", ru: "Удалённая работа, фриланс или IT Park", en: "Remote Work, Freelance or IT Park" },
+        desc: {
+          uz: "Dasturlash, dizayn, QA yoki raqamli xizmatlar orqali moslashuvchan grafikda ishlash.",
+          ru: "Разработка, дизайн, QA или цифровые услуги с гибким графиком.",
+          en: "Development, design, QA, or digital services with flexible hours."
+        }
+      },
+      {
+        id: 'own_business',
+        priority: 'business',
+        occupationId: 'entrepreneur',
+        badge: { uz: "O'z ishi", ru: "Своё дело", en: "Own business" },
+        title: { uz: "Tadbirkorlik yoki o'zini o'zi band qilish", ru: "Бизнес или самозанятость", en: "Business or Self-Employment" },
+        desc: {
+          uz: "Kichik biznes, ustaxona, xizmat ko'rsatish yoki soliq.uz orqali rasmiy mustaqil faoliyat.",
+          ru: "Малый бизнес, мастерская, услуги или официальная самозанятость через soliq.uz.",
+          en: "Small business, workshop, services, or formal self-employment via soliq.uz."
+        }
+      },
+      {
+        id: 'public_social',
+        priority: 'stable',
+        occupationId: 'govservice',
+        badge: { uz: "Barqaror yo'l", ru: "Стабильный путь", en: "Steady track" },
+        title: { uz: "Davlat xizmati, ta'lim yoki ijtimoiy soha", ru: "Госслужба, образование или соцсфера", en: "Civil Service, Education or Social" },
+        desc: {
+          uz: "Aniq reglament, ijtimoiy ahamiyat va barqaror tartibda ishlashni xohlovchilar uchun yo'nalish.",
+          ru: "Для тех, кому важны чёткие регламенты, общественная польза и стабильность.",
+          en: "For those valuing clear rules, public impact, and structured stability."
+        }
+      }
+    ];
+
+    const careerPriorityTabs = [
+      { id: 'fast', label: { uz: "Tez daromad va amaliyot", ru: "Быстрый доход и практика", en: "Fast income & practice" } },
+      { id: 'remote', label: { uz: "Masofaviy / IT va raqamli", ru: "Удалённо / IT и цифровое", en: "Remote / IT & digital" } },
+      { id: 'business', label: { uz: "O'z ishini boshlash / Biznes", ru: "Своё дело / Бизнес", en: "Start own work / Business" } },
+      { id: 'stable', label: { uz: "Barqarorlik va davlat/ijtimoiy soha", ru: "Стабильность и госсектор/соцсфера", en: "Stability & public/social" } }
+    ];
+
+    // Trilingual Dictionary
+    const i18n = {
+      uz: {
+        brandSubtitle: "O'ZBEKISTON YO'L-YO'RIQ TIZIMI",
+        themeWhite: "Oq",
+        themeDark: "Qora",
+        themeChoco: "Oq Shokolad",
+        navPath: "1. Yo'nalish",
+        navCareer: "Kasb tanlash",
+        navRoadmap: "2. Yo'l xaritasi",
+        navAi: "3. AI Maslahatchi",
+        navQa: "4. Savol-Javob",
+        heroJumpBtn: "Ish maydoniga o'tish",
+        stepperBlock1Title: "1-Bosqich: Yo'nalish va hududni tanlang",
+        stepperBlock1Sub: "Avval faoliyat turini belgilang, so'ngra 2-bosqich ochiladi",
+        stepperBlock2Title: "2-Bosqich: Shaxsiy Yo'l Xaritasi va Vositalar",
+        stepperBlock2Locked: "1-bosqich tanlangach ochiladi",
+        stepperBlock2Ready: "Ochilgan · Tayyor",
+        stageBridgeHint: "Yo'nalish va maqsadni tanlaganingizdan so'ng, 2-bosqichdagi shaxsiy yo'l xaritasi va vositalarni oching.",
+        unlockStage2Btn: "2-bosqichni ochish (Yo'l xaritasi)",
+        stage2ActiveBadge: "2-BOSQICH · SHAXSIY YO'L XARITASI OCHILDI",
+        changePathBtn: "1-bosqichga qaytish (Yo'nalishni o'zgartirish)",
+        workDetailTag: "SOHA VA ISH BO'YICHA BATAFSIL MA'LUMOT",
+        workColWho: "Kimlar uchun mos?",
+        workColIncome: "Daromad va qo'llab-quvvatlash",
+        workColRoles: "Asosiy ish va faoliyat turlari",
+        workColCaution: "Muhim eslatma va ehtiyot choralari",
+        step1Tag: "1. YO'NALISH · HAYOT YO'LLARI, BIZNES VA 14 HUDUD",
+        step1Title: "Siz qaysi yo'lda harakat qilyapsiz?",
+        step1Desc: "9 ta yo'nalish va 14 hududdan birini tanlang — yo'l xaritasi, hujjatlar ro'yxati va maslahatlar avtomatik moslashadi.",
+        regionLabel: "Hududni tanlang (14 hudud)",
+        goalsLabel: "Asosiy maqsadingizni tanlang:",
+        careerTag: "QO'SHIMCHA YO'RIQNOMA · ISH VA KASB TANLASH YO'LI",
+        careerTitle: "Ish va Kasb Tanlash Yo'li",
+        careerDesc: "Qaysi kasb, daromad modeli yoki faoliyat yo'lini tanlashni bilmayotgan fuqarolar uchun amaliy yo'riqnoma va tezkor moslash vositasi.",
+        selfCheckTag: "3 SAVOLLIK TEZKOR YO'RIQ",
+        selfCheckTitle: "Qaysi yo'nalish sizga yaqinroq?",
+        checkInterestLabel: "1. Asosiy qiziqishingiz:",
+        optInterestPeople: "Odamlar bilan ishlash, xizmat va davlat/mahalla ishlari",
+        optInterestTech: "Kompyuter, raqamli ko'nikmalar va onlayn loyihalar",
+        optInterestHands: "Amaliy mehnat, hunar, yer/tomorqa yoki ishlab chiqarish",
+        optInterestStudy: "O'qish, grant/stipendiya va yangi kasb o'rganish",
+        checkFormatLabel: "2. Qulay ish formati:",
+        optFormatContract: "Rasmiy ish o'rni yoki tashkilotda ishlash",
+        optFormatRemote: "Masofaviy / moslashuvchan grafik yoki frilans",
+        optFormatOwn: "O'z ishini, ustaxonasini yoki biznesini boshlash",
+        checkHorizonLabel: "3. Maqsad muddati:",
+        optHorizonFast: "Tezroq (1–2 oy ichida daromad yoki ish)",
+        optHorizonMedium: "O'rta muddat (3–6 oy: kasb, hujjat, start)",
+        optHorizonLong: "Uzoq muddat (6–12+ oy: biznes, o'qish yoki dastur)",
+        recommendBtn: "Menga mos yo'nalishni ko'rsat",
+        officialPortalsLabel: "Rasmiy davlat va xizmat portallari (vositachisiz):",
+        resultBarLockedTitle: "4 qadamni yakunlang va natijani oching",
+        resultBarLockedSub: "Barcha 4 qadam belgilangach, yakuniy natija va keyingi amaliy rejani ko'rishingiz mumkin.",
+        resultBarReadyTitle: "Barcha 4 qadam bajarildi — natija tayyor",
+        resultBarReadySub: "Tanlangan yo'nalish va hudud bo'yicha yakuniy xulosa hamda keyingi qadamlar ochildi.",
+        viewResultBtn: "Natijani ko'rish",
+        resultBadge: "Yo'l xaritasi yakunlandi",
+        resultModalTitle: "Yakuniy Natija va Keyingi Qadamlar",
+        resultSummaryPath: "Yo'nalish",
+        resultSummaryRegion: "Hudud",
+        resultSummaryDocs: "Hujjatlar tayyorligi",
+        resultGoalLabel: "Tanlangan asosiy maqsad:",
+        resultNextStepsTitle: "4 qadamdan keyin nima qilish kerak?",
+        copySummaryBtn: "Rejani nusxalash",
+        closeBtn: "Yopish",
+        copiedSuccess: "Xulosa va keyingi qadamlar buferga nusxalandi!",
+        docsCardTitle: "Kerakli hujjatlar ro'yxati",
+        docsCardSub: "Tayyor bo'lgan hujjatlarni belgilab boring:",
+        hotlinesTitle: "Bepul rasmiy ishonch raqamlari",
+        hotlinesSub: "Davlat xizmatlari, soliq, mehnat va yoshlar/fuqaro masalalari bo'yicha bevosita aloqa liniyalari:",
+        hotline1148: "Soliq qo'mitasi Call-markazi",
+        hotline1198: "Yagona davlat xizmatlari markazi",
+        hotline1093: "Yoshlar ishlari / ko'mak liniyasi",
+        hotline1176: "Mehnat huquqi va bandlik masalalari",
+        aiTitle: "Yo'ldosh AI Maslahatchi",
+        aiStatus: "Tayyor · O'zbekiston qonunchiligi va davlat xizmatlari",
+        aiClearBtn: "Tozalash",
+        quickPromptsLabel: "TEZKOR SAVOLLAR:",
+        aiInputPlaceholder: "Savolingizni yozing...",
+        calcTag: "MOLIYAVIY VOSITA",
+        calcTitle: "Maosh va Soliq Kalkulyatori (2026)",
+        calcGrossLabel: "Oylik maosh yoki daromad (so'm):",
+        calcRegimeLabel: "Soliq va faoliyat rejimi:",
+        regimeStandard12: "Oddiy mehnat shartnomasi (12% JShODS)",
+        regimeItPark75: "IT Park rezidenti xodimi (7.5% JShODS)",
+        regimeSelf0: "O'zini o'zi band (0% daromad solig'i)",
+        regimeYatt4: "YaTT (4% aylanmadan soliq)",
+        calcWithheldLabel: "Ushlab qolinadigan soliq:",
+        calcInpsLabel: "Jamg'arma / Ijtimoiy to'lov:",
+        calcNetLabel: "Qo'lga tegadigan sof mablag':",
+        qaTag: "4. SAVOL-JAVOB · XALQONA MAYDON",
+        qaTitle: "Savol va javoblar maydoni",
+        qaSubtitle: "Bu bo'limda oldindan yozilgan soxta savol yoki javoblar yo'q — faqat haqiqiy foydalanuvchilar yozgan savol va javoblar ko'rinadi.",
+        qaNameLabel: "Ismingiz (ixtiyoriy)",
+        qaNamePlaceholder: "Masalan: Jasur",
+        qaTypeLabel: "Yozuv turi",
+        qaTypeQuestion: "Savol",
+        qaTypeAnswer: "Javob / Tajriba",
+        qaBodyLabel: "Savol yoki javob",
+        qaWritePrompt: "Savol yoki savolga javobni shu yerga yozing",
+        qaLocalNotice: "Yozuvlaringiz brauzeringizda saqlanadi.",
+        qaPublishBtn: "Joylashtirish",
+        replyModalTitle: "Javob yozish",
+        replyPlaceholder: "Savol yoki savolga javobni shu yerga yozing",
+        replySendBtn: "Javobni yuborish",
+        footerNote: "Yo'ldosh — O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi."
+      },
+      ru: {
+        brandSubtitle: "СИСТЕМА НАВИГАЦИИ УЗБЕКИСТАНА",
+        themeWhite: "Oq",
+        themeDark: "Qora",
+        themeChoco: "Oq Shokolad",
+        navPath: "1. Направление",
+        navCareer: "Выбор дела",
+        navRoadmap: "2. Дорожная карта",
+        navAi: "3. ИИ-Советник",
+        navQa: "4. Вопрос-Ответ",
+        heroJumpBtn: "К рабочему разделу",
+        stepperBlock1Title: "Этап 1: Выберите направление и регион",
+        stepperBlock1Sub: "Сначала выберите сферу деятельности, затем откроется 2-й этап",
+        stepperBlock2Title: "Этап 2: Персональная дорожная карта и сервисы",
+        stepperBlock2Locked: "Откроется после выбора 1-го этапа",
+        stepperBlock2Ready: "Открыто · Готово",
+        stageBridgeHint: "После выбора направления и цели откройте 2-й этап с персональной дорожной картой и инструментами.",
+        unlockStage2Btn: "Открыть 2-й этап (Дорожная карта)",
+        stage2ActiveBadge: "ЭТАП 2 · ПЕРСОНАЛЬНАЯ ДОРОЖНАЯ КАРТА ОТКРЫТА",
+        changePathBtn: "Вернуться к 1-му этапу (Сменить направление)",
+        workDetailTag: "ПОДРОБНАЯ ИНФОРМАЦИЯ О РАБОТЕ И СФЕРЕ",
+        workColWho: "Кому подходит?",
+        workColIncome: "Доход и гос. поддержка",
+        workColRoles: "Основные виды работ и занятий",
+        workColCaution: "Важные условия и меры предосторожности",
+        step1Tag: "1. НАПРАВЛЕНИЕ · ПУТИ ЖИЗНИ, БИЗНЕС И 14 РЕГИОНОВ",
+        step1Title: "По какому пути вы идёте?",
+        step1Desc: "Выберите одно из 9 направлений и один из 14 регионов — дорожная карта, документы и советы подстроятся автоматически.",
+        regionLabel: "Выберите регион (14 регионов)",
+        goalsLabel: "Выберите вашу главную цель:",
+        careerTag: "ДОПОЛНИТЕЛЬНЫЙ РАЗДЕЛ · ВЫБОР РАБОТЫ И ПРОФЕССИИ",
+        careerTitle: "Ish va Kasb Tanlash Yo'li",
+        careerDesc: "Практический ориентир и быстрый подбор направления для тех, кто выбирает работу, профессию или формат дохода в Узбекистане.",
+        selfCheckTag: "БЫСТРЫЙ ОРИЕНТИР ИЗ 3 ВОПРОСОВ",
+        selfCheckTitle: "Какой путь вам ближе?",
+        checkInterestLabel: "1. Главный интерес:",
+        optInterestPeople: "Работа с людьми, услуги и дела госсектора/махалли",
+        optInterestTech: "Компьютер, цифровые навыки и онлайн-проекты",
+        optInterestHands: "Практический труд, ремесло, участок или производство",
+        optInterestStudy: "Учёба, гранты/стипендии и освоение профессии",
+        checkFormatLabel: "2. Удобный формат работы:",
+        optFormatContract: "Официальное место или работа в организации",
+        optFormatRemote: "Удалённый / гибкий график или фриланс",
+        optFormatOwn: "Своё дело, мастерская или запуск бизнеса",
+        checkHorizonLabel: "3. Срок цели:",
+        optHorizonFast: "Быстро (доход или работа за 1–2 месяца)",
+        optHorizonMedium: "Средний срок (3–6 месяцев: профессия, документы, старт)",
+        optHorizonLong: "Долгий срок (6–12+ месяцев: бизнес, учёба или программа)",
+        recommendBtn: "Показать подходящий путь",
+        officialPortalsLabel: "Официальные государственные и сервисные порталы (без посредников):",
+        resultBarLockedTitle: "Завершите 4 шага, чтобы открыть результат",
+        resultBarLockedSub: "После отметки всех 4 шагов откроется итоговый результат и дальнейший план действий.",
+        resultBarReadyTitle: "Все 4 шага выполнены — результат готов",
+        resultBarReadySub: "Итоговая сводка и следующие шаги по выбранному пути и региону открыты.",
+        viewResultBtn: "Natijani ko'rish",
+        resultBadge: "Дорожная карта выполнена",
+        resultModalTitle: "Итоговый Результат и Следующие Шаги",
+        resultSummaryPath: "Направление",
+        resultSummaryRegion: "Регион",
+        resultSummaryDocs: "Готовность документов",
+        resultGoalLabel: "Выбранная основная цель:",
+        resultNextStepsTitle: "Что делать после выполнения 4 шагов?",
+        copySummaryBtn: "Скопировать план",
+        closeBtn: "Закрыть",
+        copiedSuccess: "Сводка и следующие шаги скопированы в буфер обмена!",
+        docsCardTitle: "Список необходимых документов",
+        docsCardSub: "Отмечайте готовые документы по мере подготовки:",
+        hotlinesTitle: "Бесплатные официальные горячие линии",
+        hotlinesSub: "Прямые линии по госуслугам, налогам, труду и поддержке молодёжи/граждан:",
+        hotline1148: "Колл-центр Налогового комитета",
+        hotline1198: "Единый центр государственных услуг",
+        hotline1093: "Линия молодёжной поддержки",
+        hotline1176: "Трудовое право и занятость",
+        aiTitle: "ИИ-Советник Yo'ldosh",
+        aiStatus: "Готов · Законодательство и госуслуги Узбекистана",
+        aiClearBtn: "Очистить",
+        quickPromptsLabel: "БЫСТРЫЕ ВОПРОСЫ:",
+        aiInputPlaceholder: "Savol yoki savolga javobni shu yerga yozing",
+        calcTag: "ФИНАНСОВЫЙ ИНСТРУМЕНТ",
+        calcTitle: "Maosh va Soliq Kalkulyatori (2026)",
+        calcGrossLabel: "Ежемесячный доход или оклад (сум):",
+        calcRegimeLabel: "Налоговый режим:",
+        regimeStandard12: "Oddiy mehnat shartnomasi (12% JShODS)",
+        regimeItPark75: "IT Park rezidenti xodimi (7.5% JShODS)",
+        regimeSelf0: "O'zini o'zi band (0% daromad solig'i)",
+        regimeYatt4: "YaTT (4% aylanmadan soliq)",
+        calcWithheldLabel: "Удерживаемый налог:",
+        calcInpsLabel: "Накопительный / Социальный взнос:",
+        calcNetLabel: "Чистая сумма на руки:",
+        qaTag: "4. SAVOL-JAVOB · НАРОДНАЯ ПЛОЩАДКА",
+        qaTitle: "Savol va javoblar maydoni",
+        qaSubtitle: "Здесь нет заранее написанных фейковых вопросов или ответов — отображаются только записи реальных пользователей.",
+        qaNameLabel: "Ваше имя (необязательно)",
+        qaNamePlaceholder: "Например: Джасур",
+        qaTypeLabel: "Тип записи",
+        qaTypeQuestion: "Вопрос",
+        qaTypeAnswer: "Ответ / Опыт",
+        qaBodyLabel: "Вопрос или ответ",
+        qaWritePrompt: "Savol yoki savolga javobni shu yerga yozing",
+        qaLocalNotice: "Ваши записи сохраняются в вашем браузере.",
+        qaPublishBtn: "Опубликовать",
+        replyModalTitle: "Написать ответ",
+        replyPlaceholder: "Savol yoki savolga javobni shu yerga yozing",
+        replySendBtn: "Отправить ответ",
+        footerNote: "Yo'ldosh — платформа поддержки граждан и государственных услуг Узбекистана."
+      },
+      en: {
+        brandSubtitle: "UZBEKISTAN GUIDANCE SYSTEM",
+        themeWhite: "Oq",
+        themeDark: "Qora",
+        themeChoco: "Oq Shokolad",
+        navPath: "1. Path",
+        navCareer: "Career Guide",
+        navRoadmap: "2. Roadmap",
+        navAi: "3. AI Advisor",
+        navQa: "4. Q&A Board",
+        heroJumpBtn: "Jump to workspace",
+        stepperBlock1Title: "Stage 1: Choose Path & Region",
+        stepperBlock1Sub: "Select your activity first to reveal Stage 2",
+        stepperBlock2Title: "Stage 2: Personal Roadmap & Tools",
+        stepperBlock2Locked: "Unlocks after Stage 1 selection",
+        stepperBlock2Ready: "Unlocked · Ready",
+        stageBridgeHint: "Once you pick your path and goal, reveal Stage 2 with your tailored roadmap and tools.",
+        unlockStage2Btn: "Reveal Stage 2 (Roadmap & Tools)",
+        stage2ActiveBadge: "STAGE 2 · PERSONAL ROADMAP UNLOCKED",
+        changePathBtn: "Back to Stage 1 (Change Path)",
+        workDetailTag: "DETAILED WORK & SECTOR INTELLIGENCE",
+        workColWho: "Who is it for?",
+        workColIncome: "Income & State Support",
+        workColRoles: "Common Roles & Activities",
+        workColCaution: "Key Rules & Precautions",
+        step1Tag: "1. PATH · WAYS OF LIFE, BUSINESS & 14 REGIONS",
+        step1Title: "Which way of life or work are you on?",
+        step1Desc: "Pick from 9 paths and all 14 regions — your roadmap, checklist, and guidance adapt automatically.",
+        regionLabel: "Select Region (14 Regions)",
+        goalsLabel: "Choose your primary goal:",
+        careerTag: "PLUS SECTION · CAREER & JOB SELECTION GUIDE",
+        careerTitle: "Ish va Kasb Tanlash Yo'li",
+        careerDesc: "Practical guidance and quick matching for people choosing a job, trade, or income path in Uzbekistan.",
+        selfCheckTag: "3-QUESTION QUICK MATCH",
+        selfCheckTitle: "Which direction fits you best?",
+        checkInterestLabel: "1. Primary interest:",
+        optInterestPeople: "Working with people, services & public/mahalla work",
+        optInterestTech: "Computers, digital skills & online projects",
+        optInterestHands: "Hands-on work, crafts, plot/farming or production",
+        optInterestStudy: "Study, grants/scholarships & learning a trade",
+        checkFormatLabel: "2. Preferred work format:",
+        optFormatContract: "Formal job or organization role",
+        optFormatRemote: "Remote / flexible schedule or freelance",
+        optFormatOwn: "Starting own work, workshop, or business",
+        checkHorizonLabel: "3. Goal timeframe:",
+        optHorizonFast: "Fast (income or job within 1–2 months)",
+        optHorizonMedium: "Medium (3–6 months: trade, docs, launch)",
+        optHorizonLong: "Long-term (6–12+ months: business, study, program)",
+        recommendBtn: "Show matching path",
+        officialPortalsLabel: "Official government & service portals (zero middlemen):",
+        resultBarLockedTitle: "Complete all 4 steps to unlock your result",
+        resultBarLockedSub: "Once all 4 steps are checked off, open your completion summary and next real-world steps.",
+        resultBarReadyTitle: "All 4 steps completed — result ready",
+        resultBarReadySub: "Your completion summary and next steps for this path and region are unlocked.",
+        viewResultBtn: "Natijani ko'rish",
+        resultBadge: "Roadmap Completed",
+        resultModalTitle: "Completion Result & Next Steps",
+        resultSummaryPath: "Selected Path",
+        resultSummaryRegion: "Region",
+        resultSummaryDocs: "Documents Ready",
+        resultGoalLabel: "Selected Primary Goal:",
+        resultNextStepsTitle: "What to do after completing all 4 steps?",
+        copySummaryBtn: "Copy Plan",
+        closeBtn: "Close",
+        copiedSuccess: "Summary and next steps copied to clipboard!",
+        docsCardTitle: "Required Documents Checklist",
+        docsCardSub: "Check off documents as you prepare them:",
+        hotlinesTitle: "Free Official Hotlines",
+        hotlinesSub: "Direct lines for public services, taxes, labor, and youth/citizen support:",
+        hotline1148: "Tax Committee Call Center",
+        hotline1198: "Unified Public Services Center",
+        hotline1093: "Youth Support Line",
+        hotline1176: "Labor Rights & Employment Line",
+        aiTitle: "Yo'ldosh AI Advisor",
+        aiStatus: "Ready · Uzbekistan Rules & Public Services",
+        aiClearBtn: "Clear",
+        quickPromptsLabel: "QUICK QUESTIONS:",
+        aiInputPlaceholder: "Savol yoki savolga javobni shu yerga yozing",
+        calcTag: "FINANCIAL TOOL",
+        calcTitle: "Maosh va Soliq Kalkulyatori (2026)",
+        calcGrossLabel: "Monthly salary or income (UZS):",
+        calcRegimeLabel: "Tax & activity regime:",
+        regimeStandard12: "Oddiy mehnat shartnomasi (12% JShODS)",
+        regimeItPark75: "IT Park rezidenti xodimi (7.5% JShODS)",
+        regimeSelf0: "O'zini o'zi band (0% daromad solig'i)",
+        regimeYatt4: "YaTT (4% aylanmadan soliq)",
+        calcWithheldLabel: "Withheld tax:",
+        calcInpsLabel: "Pension / Social contribution:",
+        calcNetLabel: "Net take-home pay:",
+        qaTag: "4. SAVOL-JAVOB · OPEN CITIZEN BOARD",
+        qaTitle: "Savol va javoblar maydoni",
+        qaSubtitle: "No pre-written fake questions or answers exist here — only real user questions and answers appear.",
+        qaNameLabel: "Your name (optional)",
+        qaNamePlaceholder: "e.g., Jasur",
+        qaTypeLabel: "Entry type",
+        qaTypeQuestion: "Question",
+        qaTypeAnswer: "Answer / Experience",
+        qaBodyLabel: "Question or answer",
+        qaWritePrompt: "Savol yoki savolga javobni shu yerga yozing",
+        qaLocalNotice: "Your entries are saved locally in your browser.",
+        qaPublishBtn: "Joylashtirish",
+        replyModalTitle: "Write a Reply",
+        replyPlaceholder: "Savol yoki savolga javobni shu yerga yozing",
+        replySendBtn: "Send Reply",
+        footerNote: "Yo'ldosh — Uzbekistan citizen guidance and public services platform."
+      }
+    };
+
+    // 6 Progressive Scroll-Driven Hero Screens
+    const heroScreens = {
+      uz: [
+        {
+          kicker: "01 · Kalit Teshigi Va Boshlanish",
+          headline: "Har bir qadam o'z yo'lini topadi.",
+          sub: "380vh sayohat davomida gul ochilib, fuqaro yo'l-yo'riqlari, davlat xizmatlari, subsidiyalar va kasb o'sishini bosqichma-bosqich ochadi.",
+          detailLabel: "BOSQICH 1 · FUQARO YO'L-YO'RIG'I",
+          detailPortals: "my.gov.uz · gov.uz",
+          detail: "Avval faoliyat yo'li va 14 hududdan birini tanlaysiz; keyingi bosqichlarda davlat xizmatlari, subsidiyalar va 4 qadamlik reja ochiladi."
+        },
+        {
+          kicker: "02 · Tebranayotgan Qoqio't",
+          headline: "9 ta hayot va biznes yo'li.",
+          sub: "Talaba, tadbirkor, IT, dehqon, hunarmand, ish izlovchi, davlat xizmatchisi, sog'liqni saqlash/ijtimoiy himoya va mahalla.",
+          detailLabel: "BOSQICH 2 · 9 YO'NALISH VA 14 HUDUD",
+          detailPortals: "9 yo'nalish · 14 hudud",
+          detail: "Har bir fuqaro o'z holati va hududiga mos yo'nalishni tanlab, ortiqcha chalkashliksiz amaliy tartibni ko'radi."
+        },
+        {
+          kicker: "03 · Urug'larning Tarqalishi",
+          headline: "Subsidiyalar va rasmiy portallar.",
+          sub: "Qaysi hujjat tayyorlanishi va qaysi rasmiy davlat portaliga murojaat qilish tartibi aniq ko'rinadi.",
+          detailLabel: "BOSQICH 3 · SUBSIDIYALAR VA PORTALLAR",
+          detailPortals: "soliq.uz · e-auksion.uz",
+          detail: "Davlat xizmatlari, subsidiya/dastur shartlari va hujjatlar ro'yxati bitta sahifada jamlangan."
+        },
+        {
+          kicker: "04 · Iris Gulining Ochilishi",
+          headline: "Kasb tanlash va daromad hisobi.",
+          sub: "Kasb tanlash yo'riqnomasi, AI Maslahatchi va 2026-yil maosh-soliq kalkulyatori birgalikda ishlaydi.",
+          detailLabel: "BOSQICH 4 · KASB VA MOLIYAVIY HISOB",
+          detailPortals: "1148 · 1198 · 1093 · 1176",
+          detail: "Qiziqish, format va muddatga qarab mos yo'nalishni topish hamda soliq rejimlarini solishtirish mumkin."
+        },
+        {
+          kicker: "05 · Davlat Xizmatlari Ko'prigi",
+          headline: "Aniq 4 qadamlik harakat rejasi.",
+          sub: "Har bir qadamni bosqichma-bosqich belgilab, tayyorgarlik darajasini 0% dan 100% gacha kuzatasiz.",
+          detailLabel: "BOSQICH 5 · 4 QADAMLIK YO'L XARITASI",
+          detailPortals: "openbudget.uz · lex.uz",
+          detail: "4 ta qadam bajarilgach, yakuniy natija oynasi ochiladi va keyingi amaliy harakatlar ko'rsatiladi."
+        },
+        {
+          kicker: "06 · Umumiy Tajriba Va Natija",
+          headline: "4 qadamdan keyin yakuniy natija.",
+          sub: "Natijani ko'rib, rejani nusxalang yoki haqiqiy foydalanuvchilarning Savol-Javob maydonida tajriba ulashing.",
+          detailLabel: "BOSQICH 6 · NATIJA VA SAVOL-JAVOB",
+          detailPortals: "4/4 Natija · Savol-Javob",
+          detail: "Xulosani oling, rasmiy portalga o'ting va boshqalarga foydali savol yoki javob yozing."
+        }
+      ],
+      ru: [
+        {
+          kicker: "01 · Замочная Скважина и Старт",
+          headline: "Каждый шаг находит свой путь.",
+          sub: "На дистанции 380vh цветок раскрывается, показывая ориентиры граждан, госуслуги, субсидии и рост в профессии.",
+          detailLabel: "ЭТАП 1 · ОРИЕНТИРЫ ГРАЖДАН",
+          detailPortals: "my.gov.uz · gov.uz",
+          detail: "Сначала выберите сферу и один из 14 регионов — далее откроются госуслуги, субсидии и 4-шаговый план."
+        },
+        {
+          kicker: "02 · Колыхание Одуванчика",
+          headline: "9 путей жизни и бизнеса.",
+          sub: "Молодёжь, бизнес, IT, агро, ремесленники, поиск работы, госслужба, соцзащита и здравоохранение, махалля.",
+          detailLabel: "ЭТАП 2 · 9 ПУТЕЙ И 14 РЕГИОНОВ",
+          detailPortals: "9 путей · 14 регионов",
+          detail: "Выберите направление под вашу задачу и регион, чтобы видеть чёткий порядок действий."
+        },
+        {
+          kicker: "03 · Полёт Семян",
+          headline: "Субсидии и официальные порталы.",
+          sub: "Сразу видно, какие документы подготовить и какие официальные порталы использовать напрямую.",
+          detailLabel: "ЭТАП 3 · СУБСИДИИ И ПОРТАЛЫ",
+          detailPortals: "soliq.uz · e-auksion.uz",
+          detail: "Порядок действий, чек-лист документов и официальные порталы собраны в одном месте."
+        },
+        {
+          kicker: "04 · Раскрытие Ириса",
+          headline: "Выбор профессии и расчёт дохода.",
+          sub: "Раздел выбора профессии, ИИ-Советник и калькулятор зарплаты и налогов 2026 работают вместе.",
+          detailLabel: "ЭТАП 4 · КАРЬЕРА И РАСЧЁТЫ",
+          detailPortals: "1148 · 1198 · 1093 · 1176",
+          detail: "Подберите направление по интересам, формату и срокам и проверьте расчёт удержаний."
+        },
+        {
+          kicker: "05 · Мост Государственных Сервисов",
+          headline: "Чёткий план из 4 шагов.",
+          sub: "Отмечайте шаги по мере выполнения, отслеживая прогресс от 0% до 100%.",
+          detailLabel: "ЭТАП 5 · ДОРОЖНАЯ КАРТА 4 ШАГА",
+          detailPortals: "openbudget.uz · lex.uz",
+          detail: "После выполнения всех 4 шагов открывается итоговый результат и следующие шаги."
+        },
+        {
+          kicker: "06 · Итог и Открытая Площадка",
+          headline: "Итоговый результат после 4 шагов.",
+          sub: "Откройте результат, скопируйте план или напишите вопрос/ответ на площадке реальных участников.",
+          detailLabel: "ЭТАП 6 · ИТОГ И ВОПРОС-ОТВЕТ",
+          detailPortals: "4/4 Итог · Вопрос-Ответ",
+          detail: "Заберите сводку, перейдите на официальный портал и делитесь практическим опытом."
+        }
+      ],
+      en: [
+        {
+          kicker: "01 · Keyhole Entry & Opening",
+          headline: "Every step finds its clear path.",
+          sub: "Across 380vh scroll, the flower blooms gradually to reveal citizen guidance, public services, subsidies, and career growth.",
+          detailLabel: "STAGE 1 · CITIZEN GUIDANCE",
+          detailPortals: "my.gov.uz · gov.uz",
+          detail: "Pick your path and one of 14 regions first, then unlock public services, subsidies, and a 4-step plan."
+        },
+        {
+          kicker: "02 · Swaying Dandelion",
+          headline: "9 ways of life & business tracks.",
+          sub: "Youth, business, IT, agriculture, crafts, job seekers, civil service, health/social protection, and mahalla.",
+          detailLabel: "STAGE 2 · 9 PATHS & 14 REGIONS",
+          detailPortals: "9 paths · 14 regions",
+          detail: "Choose the track matching your situation and region for clear, structured steps."
+        },
+        {
+          kicker: "03 · Seed Release",
+          headline: "Subsidies & official portals.",
+          sub: "See which documents to prepare and which official state portals to use directly.",
+          detailLabel: "STAGE 3 · SUBSIDIES & PORTALS",
+          detailPortals: "soliq.uz · e-auksion.uz",
+          detail: "Action steps, document checklists, and official portals are organized in one workspace."
+        },
+        {
+          kicker: "04 · Iris Bloom",
+          headline: "Career matching & tax calculation.",
+          sub: "The career selection guide, AI Advisor, and 2026 salary & tax calculator work side by side.",
+          detailLabel: "STAGE 4 · CAREER & CALCULATOR",
+          detailPortals: "1148 · 1198 · 1093 · 1176",
+          detail: "Match a path by interest, format, and timeframe and calculate net take-home pay."
+        },
+        {
+          kicker: "05 · Public Service Bridge",
+          headline: "Focused 4-step action roadmap.",
+          sub: "Check off each step as you go, watching progress move from 0% to 100%.",
+          detailLabel: "STAGE 5 · 4-STEP ROADMAP",
+          detailPortals: "openbudget.uz · lex.uz",
+          detail: "Completing all 4 steps unlocks your completion result and practical next actions."
+        },
+        {
+          kicker: "06 · Completion & Open Board",
+          headline: "Your outcome after all 4 steps.",
+          sub: "View your result, copy your plan, or share questions and answers on the real-user Q&A board.",
+          detailLabel: "STAGE 6 · RESULT & Q&A BOARD",
+          detailPortals: "4/4 Result · Q&A Board",
+          detail: "Copy your summary, open official portals, and post real questions or answers."
+        }
+      ]
+    };
+
+    // Quick Prompts for AI Advisor
+    const quickPrompts = {
+      uz: [
+        "4 qadamni tugatgach nima qilaman?",
+        "Qaysi yo'nalishda subsidiya va soliq imtiyozlari bor?",
+        "1148, 1198, 1093 va 1176 raqamlari nima uchun?"
+      ],
+      ru: [
+        "Что делать после выполнения 4 шагов?",
+        "Где смотреть субсидии и налоговые режимы?",
+        "Для чего нужны номера 1148, 1198, 1093 и 1176?"
+      ],
+      en: [
+        "What should I do after finishing all 4 steps?",
+        "How do subsidies and tax regimes work here?",
+        "What are hotlines 1148, 1198, 1093, and 1176 for?"
+      ]
+    };
+
+    // Local Trilingual AI Knowledge Engine
+    function generateLocalAiAnswer(queryText) {
+      const q = String(queryText || '').toLowerCase();
+      const occ = occupations.find(o => o.id === selectedOccupation);
+      const reg = allRegions.find(r => r.id === selectedRegion);
+      const occName = occ ? occ.title[currentLang] : '';
+      const regName = reg ? reg.label[currentLang] : '';
+
+      if (q.includes('4 qadam') || q.includes('yakun') || q.includes('4 шаг') || q.includes('after') || q.includes('step') || q.includes('natija')) {
+        if (currentLang === 'ru') {
+          return `После отметки всех 4 шагов нажмите «Natijani ko'rish», чтобы открыть сводку по направлению (${occName}) и региону (${regName}), скопировать план, перейти на официальные порталы и при необходимости написать в «Savol va javoblar maydoni».`;
+        }
+        if (currentLang === 'en') {
+          return `Once all 4 steps are checked off, click "Natijani ko'rish" to open your completion summary for ${occName} in ${regName}, copy your plan, visit official portals directly, and share in the Q&A board.`;
+        }
+        return `Barcha 4 qadam belgilangach, "Natijani ko'rish" tugmasini bosing: unda ${occName} (${regName}) bo'yicha xulosa, keyingi amaliy qadamlar va rasmiy portallar ochiladi.`;
+      }
+
+      if (q.includes('subsid') || q.includes('soliq') || q.includes('maosh') || q.includes('налог') || q.includes('зарплат') || q.includes('tax') || q.includes('salary')) {
+        if (currentLang === 'ru') {
+          return `Сравнивайте ставки удержаний в «Maosh va Soliq Kalkulyatori (2026)» (12%, 7.5% IT Park, 0% самозанятость, 4% ИП), а условия программ и субсидий сверяйте на официальных порталах и по номеру 1148.`;
+        }
+        if (currentLang === 'en') {
+          return `Compare withholding rates in "Maosh va Soliq Kalkulyatori (2026)" (12%, 7.5% IT Park, 0% self-employed, 4% sole prop turnover) and verify program/subsidy rules on official portals or hotline 1148.`;
+        }
+        return `"Maosh va Soliq Kalkulyatori (2026)" orqali 12%, 7.5% IT Park, 0% o'zini o'zi band yoki 4% YaTT stavkalarini solishtiring; subsidiya va soliq tartibini rasmiy portal hamda 1148 raqami orqali tekshiring.`;
+      }
+
+      if (q.includes('1148') || q.includes('1198') || q.includes('1093') || q.includes('1176') || q.includes('raqam') || q.includes('номер') || q.includes('hotline')) {
+        if (currentLang === 'ru') {
+          return `Бесплатные линии: 1148 (Налоговый комитет), 1198 (госуслуги), 1093 (молодёжная поддержка) и 1176 (труд и занятость).`;
+        }
+        if (currentLang === 'en') {
+          return `Free hotlines: 1148 (Tax Committee), 1198 (Public Services), 1093 (Youth Support), and 1176 (Labor & Employment).`;
+        }
+        return `Bepul rasmiy raqamlar: 1148 (Soliq qo'mitasi), 1198 (Davlat xizmatlari markazi), 1093 (Yoshlar ko'mak liniyasi) va 1176 (Mehnat va bandlik).`;
+      }
+
+      if (occ && occ.workInfo) {
+        if (currentLang === 'ru') {
+          return `По направлению «${occName}» (${occ.workInfo.regime.ru}): ${occ.workInfo.overview.ru}`;
+        }
+        if (currentLang === 'en') {
+          return `For "${occName}" (${occ.workInfo.regime.en}): ${occ.workInfo.overview.en}`;
+        }
+        return `"${occName}" (${occ.workInfo.regime.uz}) bo'yicha: ${occ.workInfo.overview.uz}`;
+      }
+
+      if (currentLang === 'ru') {
+        return `По направлению «${occName}» в регионе «${regName}»: проверьте чек-лист документов слева, отметьте все 4 шага дорожной карты и воспользуйтесь официальными порталами без посредников.`;
+      }
+      if (currentLang === 'en') {
+        return `For "${occName}" in "${regName}": check your document checklist on the left, complete all 4 roadmap steps, and use the listed official portals directly.`;
+      }
+      return `"${occName}" yo'nalishi va "${regName}" hududi bo'yicha: chapdagi hujjatlar ro'yxatini tekshiring, 4 ta qadamni ketma-ket bajaring va vositachisiz rasmiy portallarga murojaat qiling.`;
+    }
+
+    // Apply Theme Mode ("white" = Oq, "dark" = Qora, "choco" = Oq Shokolad)
+    function setThemeMode(mode) {
+      if (!['white', 'dark', 'choco'].includes(mode)) return;
+      currentTheme = mode;
+      document.documentElement.setAttribute('data-theme', mode);
+
+      const modes = ['white', 'dark', 'choco'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`theme-btn-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = "yd-btn-primary px-2.5 py-1 rounded-lg transition cursor-pointer";
+        } else {
+          btn.className = "yd-text-secondary hover:opacity-80 px-2.5 py-1 rounded-lg transition cursor-pointer";
+        }
+      });
+
+      try {
+        localStorage.setItem('yoldosh_theme_mode_v1', mode);
+      } catch (err) {
+        // Ignore storage errors safely
+      }
+    }
+
+    // Stage 1 -> Stage 2 Spectacular Reveal Controller
+    function unlockStageTwo(shouldScroll = true) {
+      isStageTwoUnlocked = true;
+      const stage2 = document.getElementById('workspace-stage-2');
+      const stepperPill = document.getElementById('stepper-block2-pill');
+      const stepperNum = document.getElementById('stepper-block2-num');
+      const stepperStatus = document.getElementById('stepper-block2-status');
+
+      if (stage2) {
+        stage2.classList.remove('stage-2-locked');
+        stage2.classList.add('stage-2-unlocked');
+      }
+
+      if (stepperPill && stepperNum && stepperStatus) {
+        stepperPill.className = "yd-surface-elevated flex items-center gap-3 px-3.5 py-2 rounded-xl border ring-1 ring-emerald-400/50 transition-all";
+        stepperNum.className = "yd-btn-primary w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center";
+        stepperStatus.className = "yd-accent-emerald text-[11px] font-bold";
+        stepperStatus.textContent = i18n[currentLang].stepperBlock2Ready;
+      }
+
+      updateStageSummaryBanners();
+
+      if (shouldScroll && stage2) {
+        setTimeout(() => {
+          stage2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 90);
+      }
+    }
+
+    function focusBackToBlockOne() {
+      const block1 = document.getElementById('block-1-selector');
+      if (block1) {
+        block1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updateStageSummaryBanners() {
+      const occ = occupations.find(o => o.id === selectedOccupation);
+      const reg = allRegions.find(r => r.id === selectedRegion);
+      if (!occ || !reg) return;
+
+      const s1Icon = document.getElementById('stage1-selected-icon');
+      const s1Text = document.getElementById('stage1-selected-summary');
+      const s2Icon = document.getElementById('stage2-banner-icon');
+      const s2Title = document.getElementById('stage2-banner-title');
+
+      if (s1Icon) s1Icon.textContent = occ.icon;
+      if (s1Text) s1Text.textContent = `${occ.title[currentLang]} · ${reg.label[currentLang]}`;
+      if (s2Icon) s2Icon.textContent = occ.icon;
+      if (s2Title) s2Title.textContent = `${occ.title[currentLang]} — ${reg.label[currentLang]}`;
+
+      renderWorkDetailsPanel(occ);
+    }
+
+    function renderWorkDetailsPanel(occ) {
+      if (!occ || !occ.workInfo) return;
+      const info = occ.workInfo;
+      const suffix = currentLang === 'ru'
+        ? '— практические условия и возможности'
+        : currentLang === 'en'
+          ? '— practical rules & opportunities'
+          : '— amaliy shartlar va imkoniyatlar';
+
+      const headingEl = document.getElementById('work-detail-heading');
+      const regimeEl = document.getElementById('work-detail-regime-pill');
+      const overviewEl = document.getElementById('work-detail-overview');
+      const whoEl = document.getElementById('work-detail-who');
+      const incomeEl = document.getElementById('work-detail-income');
+      const rolesEl = document.getElementById('work-detail-roles');
+      const cautionEl = document.getElementById('work-detail-caution');
+
+      if (headingEl) headingEl.textContent = `${occ.title[currentLang]} ${suffix}`;
+      if (regimeEl) regimeEl.textContent = info.regime[currentLang];
+      if (overviewEl) overviewEl.textContent = info.overview[currentLang];
+      if (whoEl) whoEl.textContent = info.who[currentLang];
+      if (incomeEl) incomeEl.textContent = info.income[currentLang];
+      if (rolesEl) rolesEl.textContent = info.roles[currentLang];
+      if (cautionEl) cautionEl.textContent = info.caution[currentLang];
+    }
+
+    // Initialize Application Safely
+    function initApp() {
+      try {
+        const savedTheme = localStorage.getItem('yoldosh_theme_mode_v1');
+        if (savedTheme && ['white', 'dark', 'choco'].includes(savedTheme)) {
+          currentTheme = savedTheme;
+        }
+      } catch (err) {
+        currentTheme = 'dark';
+      }
+
+      setThemeMode(currentTheme);
+      populateRegionSelect();
+      renderOccupationCards();
+      renderGoalPills();
+      renderCareerPriorityTabs();
+      renderCareerTrackCards();
+      renderRoadmapAndDocs();
+      updateStageSummaryBanners();
+      resetAiChat();
+      calculateTaxAndNet();
+      loadQaPosts();
+      renderQaPosts();
+      setup3dDandelionHero();
+      updateHeroCopyByScroll(0);
+    }
+
+    // Switch Language (O'Z / RU / EN)
+    function setLanguage(lang) {
+      if (!i18n[lang]) return;
+      currentLang = lang;
+
+      ['uz', 'ru', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (!btn) return;
+        if (code === lang) {
+          btn.className = "yd-btn-primary px-2.5 py-1 rounded-lg transition cursor-pointer";
+        } else {
+          btn.className = "yd-text-secondary hover:opacity-80 px-2.5 py-1 rounded-lg transition cursor-pointer";
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (i18n[lang][key]) el.setAttribute('placeholder', i18n[lang][key]);
+      });
+
+      const prevRegion = selectedRegion;
+      populateRegionSelect();
+      selectedRegion = prevRegion;
+      const regSelect = document.getElementById('region-select');
+      if (regSelect) regSelect.value = selectedRegion;
+
+      renderOccupationCards();
+      renderGoalPills();
+      renderCareerPriorityTabs();
+      renderCareerTrackCards();
+      renderRoadmapAndDocs();
+      updateStageSummaryBanners();
+      renderQuickPrompts();
+      calculateTaxAndNet();
+      renderQaPosts();
+      updateHeroCopyByScroll(scrollProgress);
+
+      if (isStageTwoUnlocked) {
+        const stepperStatus = document.getElementById('stepper-block2-status');
+        if (stepperStatus) stepperStatus.textContent = i18n[lang].stepperBlock2Ready;
+      }
+
+      const recBox = document.getElementById('career-recommendation-box');
+      if (recBox && !recBox.classList.contains('hidden')) {
+        applyCareerRecommendation(false);
+      }
+
+      const completionModal = document.getElementById('completion-modal');
+      if (completionModal && !completionModal.classList.contains('hidden')) {
+        openCompletionModal();
+      }
+    }
+
+    // Populate All 14 Regions
+    function populateRegionSelect() {
+      const select = document.getElementById('region-select');
+      if (!select) return;
+      select.innerHTML = allRegions.map(reg => `
+        <option value="${reg.id}" ${reg.id === selectedRegion ? 'selected' : ''}>${reg.label[currentLang]}</option>
+      `).join('');
+    }
+
+    function handleRegionChange(regId) {
+      selectedRegion = regId;
+      renderRoadmapAndDocs();
+      updateStageSummaryBanners();
+    }
+
+    // Render 9 Path Cards with 3D Perspective Depth
+    function renderOccupationCards() {
+      const grid = document.getElementById('occupation-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = occupations.map(occ => {
+        const active = occ.id === selectedOccupation;
+        const regimePreview = occ.workInfo ? occ.workInfo.regime[currentLang] : '';
+        return `
+          <button
+            type="button"
+            onclick="selectOccupation('${occ.id}', true)"
+            class="path-card-3d ${active ? 'path-card-3d-active yd-surface-elevated ring-2 ring-emerald-400/70' : 'yd-inset'} text-left rounded-2xl p-4 sm:p-5 border flex flex-col justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="yd-surface w-11 h-11 rounded-xl border flex items-center justify-center text-xl shadow-xs">${occ.icon}</span>
+              <span class="${active ? 'yd-btn-primary' : 'yd-btn-secondary'} px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border">
+                ${occ.tag[currentLang]}
+              </span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="yd-text-primary text-sm sm:text-base font-extrabold flex items-center justify-between gap-2">
+                <span>${occ.title[currentLang]}</span>
+                ${active ? '<span class="yd-accent-emerald text-xs font-extrabold">✓</span>' : ''}
+              </div>
+              <p class="yd-text-muted text-xs leading-relaxed">${occ.desc[currentLang]}</p>
+              <div class="yd-accent-amber text-[11px] font-bold pt-1 border-t yd-divider">
+                ${regimePreview}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectOccupation(occId, revealAndScroll = false) {
+      if (!roadmaps[occId]) return;
+      selectedOccupation = occId;
+      selectedGoalIdx = 0;
+      completedSteps = new Set();
+      completedDocs = new Set();
+      renderOccupationCards();
+      renderGoalPills();
+      renderRoadmapAndDocs();
+      updateStageSummaryBanners();
+
+      if (revealAndScroll) {
+        unlockStageTwo(true);
+      }
+    }
+
+    function renderGoalPills() {
+      const container = document.getElementById('goal-pills-container');
+      if (!container) return;
+      const goals = roadmaps[selectedOccupation].goals;
+      container.innerHTML = goals.map((g, idx) => {
+        const active = idx === selectedGoalIdx;
+        return `
+          <button
+            type="button"
+            onclick="selectGoal(${idx})"
+            class="${active ? 'yd-btn-primary' : 'yd-btn-secondary'} px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer"
+          >
+            ${g[currentLang]}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGoal(idx) {
+      selectedGoalIdx = idx;
+      renderGoalPills();
+      unlockStageTwo(true);
+    }
+
+    // Career & Job Selection Guide ("Ish va Kasb Tanlash Yo'li")
+    function renderCareerPriorityTabs() {
+      const wrap = document.getElementById('career-priority-tabs');
+      if (!wrap) return;
+      wrap.innerHTML = careerPriorityTabs.map(tab => {
+        const active = tab.id === selectedCareerPriority;
+        return `
+          <button
+            type="button"
+            onclick="selectCareerPriority('${tab.id}')"
+            class="${active ? 'yd-btn-primary' : 'yd-btn-secondary'} px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer"
+          >
+            ${tab.label[currentLang]}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCareerPriority(priorityId) {
+      selectedCareerPriority = priorityId;
+      renderCareerPriorityTabs();
+      renderCareerTrackCards();
+    }
+
+    function renderCareerTrackCards() {
+      const wrap = document.getElementById('career-track-cards');
+      if (!wrap) return;
+      const selectLabel = currentLang === 'ru'
+        ? "Открыть этот путь →"
+        : currentLang === 'en'
+          ? "Open this path →"
+          : "Shu yo'nalishni ochish →";
+
+      wrap.innerHTML = careerTracks.map(track => {
+        const highlighted = track.priority === selectedCareerPriority;
+        return `
+          <div class="${highlighted ? 'yd-surface-elevated ring-1 ring-emerald-400/50' : 'yd-inset'} rounded-2xl border p-4 flex flex-col justify-between gap-3 transition">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="yd-btn-secondary px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border">${track.badge[currentLang]}</span>
+              </div>
+              <h4 class="yd-text-primary text-sm font-extrabold">${track.title[currentLang]}</h4>
+              <p class="yd-text-muted text-xs leading-relaxed">${track.desc[currentLang]}</p>
+            </div>
+            <button
+              type="button"
+              onclick="selectOccupation('${track.occupationId}', true)"
+              class="yd-btn-secondary w-full py-2 px-3 rounded-xl border text-xs font-extrabold transition cursor-pointer text-center"
+            >
+              ${selectLabel}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyCareerRecommendation(shouldSelect = true) {
+      const interest = document.getElementById('check-interest-select').value;
+      const format = document.getElementById('check-format-select').value;
+      const horizon = document.getElementById('check-horizon-select').value;
+
+      let recOccId = 'jobseeker';
+      if (interest === 'tech' || format === 'remote') {
+        recOccId = 'it';
+      } else if (format === 'own') {
+        recOccId = interest === 'hands' ? 'craftsman' : 'entrepreneur';
+      } else if (interest === 'study' && horizon === 'long') {
+        recOccId = 'student';
+      } else if (interest === 'people') {
+        recOccId = horizon === 'long' ? 'mahalla' : 'govservice';
+      } else if (interest === 'hands') {
+        recOccId = horizon === 'fast' ? 'craftsman' : 'agriculture';
+      }
+
+      if (shouldSelect) {
+        selectOccupation(recOccId, false);
+      }
+
+      const occ = occupations.find(o => o.id === recOccId);
+      const box = document.getElementById('career-recommendation-box');
+      const titleEl = document.getElementById('career-rec-title');
+      const reasonEl = document.getElementById('career-rec-reason');
+
+      if (occ && box && titleEl && reasonEl) {
+        titleEl.textContent = occ.title[currentLang];
+        reasonEl.textContent = currentLang === 'ru'
+          ? `Выбранное направление «${occ.title.ru}» активировано в дорожной карте ниже.`
+          : currentLang === 'en'
+            ? `"${occ.title.en}" has been selected in your roadmap below.`
+            : `"${occ.title.uz}" yo'nalishi tanlandi va pastdagi yo'l xaritasi yangilandi.`;
+        box.classList.remove('hidden');
+      }
+    }
+
+    // Render 4 Clickable Roadmap Step Buttons, Completion Result Bar, Portals & Document Checklist
+    function renderRoadmapAndDocs() {
+      const occ = occupations.find(o => o.id === selectedOccupation);
+      const reg = allRegions.find(r => r.id === selectedRegion);
+      const data = roadmaps[selectedOccupation];
+
+      document.getElementById('active-roadmap-title').textContent = occ.title[currentLang];
+      document.getElementById('active-roadmap-badge').textContent = occ.tag[currentLang];
+
+      const regPrefix = currentLang === 'uz' ? 'Hudud:' : currentLang === 'ru' ? 'Регион:' : 'Region:';
+      document.getElementById('active-roadmap-region').textContent = `${regPrefix} ${reg.label[currentLang]}`;
+
+      const stepsContainer = document.getElementById('roadmap-steps-container');
+      stepsContainer.innerHTML = '';
+
+      data.steps.forEach((step, idx) => {
+        const isDone = completedSteps.has(idx);
+        const stepBtn = document.createElement('button');
+        stepBtn.type = 'button';
+        stepBtn.setAttribute('data-step-index', String(idx));
+        stepBtn.setAttribute('aria-pressed', String(isDone));
+        stepBtn.className = `${isDone ? 'yd-surface-elevated ring-1 ring-emerald-400/50' : 'yd-inset'} w-full text-left rounded-2xl p-4 border flex items-start gap-3.5 cursor-pointer select-none transition`;
+
+        const badge = document.createElement('span');
+        badge.className = `${isDone ? 'yd-btn-primary' : 'yd-btn-secondary border'} w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 pointer-events-none`;
+        badge.textContent = isDone ? '✓' : String(idx + 1);
+
+        const bodyWrap = document.createElement('div');
+        bodyWrap.className = 'flex-1 min-w-0 pointer-events-none';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = `yd-text-primary text-sm font-extrabold ${isDone ? 'line-through opacity-75' : ''}`;
+        titleEl.textContent = step.title[currentLang];
+
+        const descEl = document.createElement('p');
+        descEl.className = 'yd-text-muted text-xs mt-1 leading-relaxed';
+        descEl.textContent = step.desc[currentLang];
+
+        bodyWrap.appendChild(titleEl);
+        bodyWrap.appendChild(descEl);
+        stepBtn.appendChild(badge);
+        stepBtn.appendChild(bodyWrap);
+
+        stepBtn.addEventListener('click', (event) => {
+          event.preventDefault();
+          toggleRoadmapStep(idx);
+        });
+
+        stepsContainer.appendChild(stepBtn);
+      });
+
+      const pct = Math.round((completedSteps.size / data.steps.length) * 100);
+      const stepWord = currentLang === 'uz' ? 'qadam' : currentLang === 'ru' ? 'шагов' : 'steps';
+      document.getElementById('roadmap-progress-pct').textContent = `${pct}%`;
+      document.getElementById('roadmap-progress-count').textContent = `${completedSteps.size} / ${data.steps.length} ${stepWord}`;
+      document.getElementById('roadmap-progress-bar').style.width = `${pct}%`;
+
+      updateCompletionResultBar(completedSteps.size === data.steps.length, completedSteps.size, data.steps.length);
+
+      document.getElementById('official-portals-container').innerHTML = data.portals.map(p => `
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="yd-inset flex items-center justify-between p-3.5 rounded-2xl border hover:opacity-90 transition group">
+          <div>
+            <div class="yd-accent-emerald text-sm font-extrabold">${p.name}</div>
+            <div class="yd-text-muted text-xs">${p.desc[currentLang]}</div>
+          </div>
+          <span class="yd-text-muted font-bold">↗</span>
+        </a>
+      `).join('');
+
+      document.getElementById('docs-counter-badge').textContent = `${completedDocs.size} / ${data.docs.length}`;
+      const docsContainer = document.getElementById('docs-checklist-container');
+      docsContainer.innerHTML = '';
+
+      data.docs.forEach((doc, idx) => {
+        const checked = completedDocs.has(idx);
+        const label = document.createElement('label');
+        label.className = `${checked ? 'yd-surface-elevated ring-1 ring-amber-400/50' : 'yd-inset'} rounded-2xl p-3.5 border flex items-center gap-3 cursor-pointer select-none transition`;
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = checked;
+        checkbox.className = 'w-4 h-4 rounded cursor-pointer shrink-0';
+        checkbox.addEventListener('change', () => {
+          toggleDocCheck(idx);
+        });
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'yd-text-primary text-xs sm:text-sm font-bold leading-snug';
+        textSpan.textContent = doc[currentLang];
+
+        label.appendChild(checkbox);
+        label.appendChild(textSpan);
+        docsContainer.appendChild(label);
+      });
+    }
+
+    function toggleRoadmapStep(idx) {
+      const stepIndex = Number(idx);
+      const data = roadmaps[selectedOccupation];
+      if (!data || !Array.isArray(data.steps) || stepIndex < 0 || stepIndex >= data.steps.length) return;
+
+      const nextSet = new Set(completedSteps);
+      if (nextSet.has(stepIndex)) {
+        nextSet.delete(stepIndex);
+      } else {
+        nextSet.add(stepIndex);
+      }
+      completedSteps = nextSet;
+      renderRoadmapAndDocs();
+    }
+
+    function updateCompletionResultBar(isAllDone, doneCount, totalCount) {
+      const bar = document.getElementById('completion-result-bar');
+      const icon = document.getElementById('completion-status-icon');
+      const titleEl = document.getElementById('completion-status-title');
+      const subEl = document.getElementById('completion-status-sub');
+      const btn = document.getElementById('view-completion-result-btn');
+      const dict = i18n[currentLang];
+
+      if (!bar || !icon || !titleEl || !subEl || !btn) return;
+
+      if (isAllDone) {
+        bar.className = "yd-surface-elevated mt-5 rounded-2xl border ring-1 ring-emerald-400/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all";
+        icon.className = "yd-btn-primary w-9 h-9 rounded-xl flex items-center justify-center text-base font-extrabold shrink-0";
+        icon.textContent = "✓";
+        titleEl.textContent = dict.resultBarReadyTitle;
+        subEl.textContent = dict.resultBarReadySub;
+        btn.disabled = false;
+        btn.setAttribute('aria-disabled', 'false');
+        btn.className = "yd-btn-primary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition shrink-0 shadow-sm cursor-pointer";
+      } else {
+        bar.className = "yd-inset mt-5 rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all";
+        icon.className = "yd-btn-secondary w-9 h-9 rounded-xl border flex items-center justify-center text-base font-extrabold shrink-0";
+        icon.textContent = "🎯";
+        titleEl.textContent = dict.resultBarLockedTitle;
+        subEl.textContent = `${dict.resultBarLockedSub} (${doneCount}/${totalCount})`;
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+        btn.className = "yd-btn-secondary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition shrink-0 opacity-50 cursor-not-allowed";
+      }
+    }
+
+    function getNextActionsForCurrentLang() {
+      if (currentLang === 'ru') {
+        return [
+          "Подайте заявку на выбранном официальном портале через OneID и сохраните номер обращения.",
+          "Завершите оставшиеся пункты в чек-листе документов или задайте уточнение в ИИ-Советнике.",
+          "Проверьте расчёт дохода и налогов в калькуляторе и поделитесь опытом на площадке Вопрос-Ответ."
+        ];
+      }
+      if (currentLang === 'en') {
+        return [
+          "Submit your application on the official portal via OneID and save your tracking number.",
+          "Complete any remaining items in your document checklist or ask follow-ups in the AI Advisor.",
+          "Verify your income and tax numbers in the calculator and share real outcomes in the Q&A board."
+        ];
+      }
+      return [
+        "OneID orqali tavsiya etilgan rasmiy portalga ariza topshiring va murojaat raqamini saqlang.",
+        "Hujjatlar ro'yxatidagi qolgan bandlarni tayyorlang yoki aniq savollarni AI Maslahatchida aniqlashtiring.",
+        "Kalkulyatorda daromad/soliqni tekshiring va amaliy tajribangizni Savol-Javob maydonida ulashing."
+      ];
+    }
+
+    function openCompletionModal() {
+      const data = roadmaps[selectedOccupation];
+      if (completedSteps.size < data.steps.length) return;
+
+      const occ = occupations.find(o => o.id === selectedOccupation);
+      const reg = allRegions.find(r => r.id === selectedRegion);
+      const goal = data.goals[selectedGoalIdx] || data.goals[0];
+
+      document.getElementById('res-path-val').textContent = occ.title[currentLang];
+      document.getElementById('res-region-val').textContent = reg.label[currentLang];
+      document.getElementById('res-docs-val').textContent = `${completedDocs.size} / ${data.docs.length}`;
+      document.getElementById('res-goal-val').textContent = goal[currentLang];
+
+      const nextSteps = getNextActionsForCurrentLang();
+      document.getElementById('res-next-steps-list').innerHTML = nextSteps.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+
+      document.getElementById('res-portals-list').innerHTML = data.portals.map(p => `
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="yd-inset flex items-center justify-between p-3 rounded-xl border hover:opacity-90 transition">
+          <div>
+            <div class="yd-accent-emerald text-xs sm:text-sm font-extrabold">${p.name}</div>
+            <div class="yd-text-muted text-[11px]">${p.desc[currentLang]}</div>
+          </div>
+          <span class="yd-text-muted font-bold">↗</span>
+        </a>
+      `).join('');
+
+      const feedback = document.getElementById('res-copy-feedback');
+      feedback.classList.add('hidden');
+      feedback.textContent = '';
+
+      document.getElementById('completion-modal').classList.remove('hidden');
+    }
+
+    function closeCompletionModal() {
+      const modal = document.getElementById('completion-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyCompletionSummary() {
+      const occ = occupations.find(o => o.id === selectedOccupation);
+      const reg = allRegions.find(r => r.id === selectedRegion);
+      const data = roadmaps[selectedOccupation];
+      const goal = data.goals[selectedGoalIdx] || data.goals[0];
+      const nextSteps = getNextActionsForCurrentLang();
+
+      const summaryText = [
+        `Yo'ldosh — ${occ.title[currentLang]} (${reg.label[currentLang]})`,
+        `${i18n[currentLang].resultGoalLabel} ${goal[currentLang]}`,
+        `${i18n[currentLang].resultSummaryDocs}: ${completedDocs.size}/${data.docs.length}`,
+        `${i18n[currentLang].resultNextStepsTitle}`,
+        ...nextSteps.map((s, i) => `${i + 1}. ${s}`),
+        `${i18n[currentLang].officialPortalsLabel} ${data.portals.map(p => p.name).join(', ')}`
+      ].join('\n');
+
+      let copied = false;
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = summaryText;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+      } catch (err) {
+        copied = false;
+      }
+
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryText).catch(() => {});
+      }
+
+      const feedback = document.getElementById('res-copy-feedback');
+      feedback.textContent = i18n[currentLang].copiedSuccess;
+      feedback.classList.remove('hidden');
+    }
+
+    function toggleDocCheck(idx) {
+      if (completedDocs.has(idx)) completedDocs.delete(idx);
+      else completedDocs.add(idx);
+      renderRoadmapAndDocs();
+    }
+
+    // AI Advisor Functions
+    function resetAiChat() {
+      const greeting = currentLang === 'ru'
+        ? "Здравствуйте! Задайте вопрос по выбранному направлению, госуслугам, документам, налогам или следующим шагам."
+        : currentLang === 'en'
+          ? "Hello! Ask a question about your selected path, public services, documents, taxes, or next steps."
+          : "Assalomu alaykum! Tanlagan yo'nalishingiz, davlat xizmatlari, hujjatlar, soliq yoki keyingi qadamlar bo'yicha savol bering.";
+
+      aiMessages = [{ role: 'assistant', text: greeting }];
+      renderAiMessages();
+      renderQuickPrompts();
+    }
+
+    function renderQuickPrompts() {
+      const container = document.getElementById('ai-quick-prompts');
+      if (!container) return;
+      container.innerHTML = quickPrompts[currentLang].map(prompt => `
+        <button
+          type="button"
+          onclick="askQuickPrompt('${escapeJsSingleQuote(prompt)}')"
+          class="yd-btn-secondary px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition text-left cursor-pointer"
+        >
+          ${escapeHtml(prompt)}
+        </button>
+      `).join('');
+    }
+
+    function askQuickPrompt(text) {
+      submitAiQuestion(text);
+    }
+
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      submitAiQuestion(text);
+    }
+
+    function submitAiQuestion(text) {
+      aiMessages.push({ role: 'user', text });
+      const reply = generateLocalAiAnswer(text);
+      aiMessages.push({ role: 'assistant', text: reply });
+      renderAiMessages();
+    }
+
+    function renderAiMessages() {
+      const container = document.getElementById('ai-chat-messages');
+      if (!container) return;
+      container.innerHTML = aiMessages.map(m => {
+        const isUser = m.role === 'user';
+        return `
+          <div class="${isUser ? 'yd-surface-elevated ml-6 ring-1 ring-emerald-400/40' : 'yd-inset mr-4'} rounded-2xl border p-3.5 text-xs sm:text-sm leading-relaxed">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1 ${isUser ? 'yd-accent-emerald' : 'yd-accent-amber'}">
+              ${isUser ? (currentLang === 'ru' ? 'Вы' : currentLang === 'en' ? 'You' : 'Siz') : "Yo'ldosh AI"}
+            </div>
+            <div class="yd-text-primary">${escapeHtml(m.text)}</div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // 2026 Net Salary & Tax Calculator
+    function calculateTaxAndNet() {
+      const grossInput = document.getElementById('calc-gross-input');
+      const regimeSelect = document.getElementById('calc-regime-select');
+      if (!grossInput || !regimeSelect) return;
+
+      const grossRaw = parseFloat(grossInput.value) || 0;
+      const gross = Math.max(0, grossRaw);
+      const regime = regimeSelect.value;
+
+      let tax = 0;
+      let inps = 0;
+
+      if (regime === 'standard12') {
+        tax = Math.round(gross * 0.12);
+        inps = Math.round(gross * 0.001);
+      } else if (regime === 'itpark75') {
+        tax = Math.round(gross * 0.075);
+        inps = Math.round(gross * 0.001);
+      } else if (regime === 'self0') {
+        tax = 0;
+        inps = 0;
+      } else if (regime === 'yatt4') {
+        tax = Math.round(gross * 0.04);
+        inps = 0;
+      }
+
+      const net = Math.max(0, gross - tax);
+      const currencyWord = currentLang === 'ru' ? 'сум' : currentLang === 'en' ? 'UZS' : "so'm";
+      const inpsSuffix = currentLang === 'ru' ? 'в т.ч. 0.1% ИНПС' : currentLang === 'en' ? 'incl. 0.1% INPS' : '0.1% INPS';
+
+      document.getElementById('calc-tax-out').textContent = `${formatNumber(tax)} ${currencyWord}`;
+      document.getElementById('calc-inps-out').textContent = `${formatNumber(inps)} ${currencyWord} (${inpsSuffix})`;
+      document.getElementById('calc-net-out').textContent = `${formatNumber(net)} ${currencyWord}`;
+    }
+
+    function formatNumber(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    // Real-Users-Only Community Q&A Storage & Rendering (Starts Empty, Zero Fake People or Dummy Posts)
+    function loadQaPosts() {
+      try {
+        const raw = localStorage.getItem('yoldosh_real_qa_posts_v2');
+        qaPosts = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(qaPosts)) qaPosts = [];
+      } catch (err) {
+        qaPosts = [];
+      }
+    }
+
+    function saveQaPosts() {
+      try {
+        localStorage.setItem('yoldosh_real_qa_posts_v2', JSON.stringify(qaPosts));
+      } catch (err) {
+        // Ignore storage quota errors safely
+      }
+    }
+
+    function handleQaPostSubmit(e) {
+      e.preventDefault();
+      const authorInput = document.getElementById('qa-author-input');
+      const typeSelect = document.getElementById('qa-type-select');
+      const bodyInput = document.getElementById('qa-body-input');
+
+      const body = bodyInput.value.trim();
+      if (!body) return;
+
+      const defaultAnon = currentLang === 'ru' ? 'Участник' : currentLang === 'en' ? 'Visitor' : 'Ishtirokchi';
+      const author = authorInput.value.trim() || defaultAnon;
+      const entryType = typeSelect.value === 'answer' ? 'answer' : 'question';
+
+      const newPost = {
+        id: 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        author,
+        entryType,
+        body,
+        createdAt: new Date().toISOString(),
+        replies: []
+      };
+
+      qaPosts.unshift(newPost);
+      saveQaPosts();
+      bodyInput.value = '';
+      renderQaPosts();
+    }
+
+    function renderQaPosts() {
+      const container = document.getElementById('qa-posts-list');
+      if (!container) return;
+
+      if (!qaPosts.length) {
+        const emptyHint = currentLang === 'ru'
+          ? 'Пока записей нет. Напишите первый вопрос или ответ выше.'
+          : currentLang === 'en'
+            ? 'No entries yet. Write the first question or answer above.'
+            : "Hozircha yozuvlar yo'q. Birinchi savol yoki javobni yuqorida yozing.";
+        container.innerHTML = `
+          <div class="yd-inset yd-text-muted rounded-2xl border border-dashed p-6 text-center text-xs sm:text-sm">
+            ${escapeHtml(emptyHint)}
+          </div>
+        `;
+        return;
+      }
+
+      const qBadge = currentLang === 'ru' ? 'Вопрос' : currentLang === 'en' ? 'Question' : 'Savol';
+      const aBadge = currentLang === 'ru' ? 'Ответ / Опыт' : currentLang === 'en' ? 'Answer / Experience' : 'Javob / Tajriba';
+      const replyBtnText = currentLang === 'ru' ? 'Ответить' : currentLang === 'en' ? 'Reply' : 'Javob yozish';
+
+      container.innerHTML = qaPosts.map(post => {
+        const isAnswer = post.entryType === 'answer';
+        const repliesHtml = (post.replies || []).map(rep => `
+          <div class="yd-surface mt-2.5 ml-4 sm:ml-6 rounded-xl border p-3 text-xs">
+            <div class="yd-accent-emerald font-extrabold mb-1">${escapeHtml(rep.author)}</div>
+            <p class="yd-text-secondary leading-relaxed whitespace-pre-line">${escapeHtml(rep.body)}</p>
+          </div>
+        `).join('');
+
+        return `
+          <article class="yd-inset rounded-2xl border p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="yd-text-primary text-xs sm:text-sm font-extrabold">${escapeHtml(post.author)}</span>
+                <span class="yd-btn-secondary px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border">
+                  ${isAnswer ? aBadge : qBadge}
+                </span>
+              </div>
+              <button
+                type="button"
+                onclick="openReplyModal('${post.id}')"
+                class="yd-btn-secondary px-3 py-1 rounded-xl border text-[11px] font-bold transition cursor-pointer"
+              >
+                ${replyBtnText} (${(post.replies || []).length})
+              </button>
+            </div>
+            <p class="yd-text-secondary text-xs sm:text-sm leading-relaxed whitespace-pre-line">${escapeHtml(post.body)}</p>
+            ${repliesHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openReplyModal(postId) {
+      const target = qaPosts.find(p => p.id === postId);
+      if (!target) return;
+      activeReplyPostId = postId;
+      document.getElementById('reply-target-preview').textContent = `${target.author}: ${target.body}`;
+      document.getElementById('reply-body-input').value = '';
+      document.getElementById('reply-modal').classList.remove('hidden');
+    }
+
+    function closeReplyModal() {
+      activeReplyPostId = null;
+      document.getElementById('reply-modal').classList.add('hidden');
+    }
+
+    function handleReplySubmit(e) {
+      e.preventDefault();
+      if (!activeReplyPostId) return;
+      const post = qaPosts.find(p => p.id === activeReplyPostId);
+      if (!post) return;
+
+      const authorInput = document.getElementById('reply-author-input');
+      const bodyInput = document.getElementById('reply-body-input');
+      const body = bodyInput.value.trim();
+      if (!body) return;
+
+      const defaultAnon = currentLang === 'ru' ? 'Участник' : currentLang === 'en' ? 'Visitor' : 'Ishtirokchi';
+      const author = authorInput.value.trim() || defaultAnon;
+
+      post.replies = post.replies || [];
+      post.replies.push({
+        id: 'rep_' + Date.now(),
+        author,
+        body,
+        createdAt: new Date().toISOString()
+      });
+
+      saveQaPosts();
+      closeReplyModal();
+      renderQaPosts();
+    }
+
+    // 3D Luminous Dandelion-to-Iris Scroll Canvas
+    function setup3dDandelionHero() {
+      const heroSection = document.getElementById('top');
+      const canvas = document.getElementById('dandelion-canvas');
+      const stickyFrame = document.getElementById('dandelion-sticky-frame');
+      if (!heroSection || !canvas || !stickyFrame) return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        const rect = stickyFrame.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(resizeCanvas);
+        ro.observe(stickyFrame);
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      const seeds = Array.from({ length: 84 }, (_, i) => {
+        const angle = (i / 84) * Math.PI * 2;
+        const ring = 0.22 + ((i * 19) % 78) / 100;
+        return {
+          angle,
+          ring,
+          speed: 0.35 + ((i * 13) % 60) / 100,
+          driftX: (((i * 29) % 100) - 50) * 4.0,
+          driftY: -50 - ((i * 17) % 160),
+          size: 1.8 + (i % 3) * 0.8
+        };
+      });
+
+      function onScroll() {
+        const rect = heroSection.getBoundingClientRect();
+        const scrollable = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+        const raw = (-rect.top) / scrollable;
+        scrollProgress = Math.max(0, Math.min(1, raw));
+        updateHeroCopyByScroll(scrollProgress);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      function renderFrame(timeMs) {
+        const t = timeMs * 0.001;
+        const p = scrollProgress;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const bgGrad = ctx.createRadialGradient(
+          width * 0.55,
+          height * 0.45,
+          24,
+          width * 0.55,
+          height * 0.45,
+          Math.max(width, height) * 0.78
+        );
+        bgGrad.addColorStop(0, p > 0.5 ? 'rgba(16, 185, 129, 0.18)' : 'rgba(245, 158, 11, 0.18)');
+        bgGrad.addColorStop(0.55, 'rgba(12, 16, 24, 0.78)');
+        bgGrad.addColorStop(1, 'rgba(7, 9, 14, 1)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        const cx = width * (0.56 + Math.sin(p * Math.PI) * 0.05);
+        const cy = height * 0.46;
+        const sway = Math.sin(t * 1.3 + p * 3.5) * 14 * (1 - p * 0.35);
+        const baseRadius = Math.min(width, height) * 0.23;
+
+        // Luminous keyhole entry
+        const keyholeScale = Math.max(0, 1 - p * 2.1);
+        if (keyholeScale > 0.02) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(251, 191, 36, ${0.52 * keyholeScale})`;
+          ctx.lineWidth = 2.2;
+          const khR = Math.min(width, height) * 0.28 * (1 + (1 - keyholeScale) * 0.8);
+          ctx.beginPath();
+          ctx.arc(cx, cy - khR * 0.24, khR * 0.48, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Stem
+        ctx.save();
+        ctx.strokeStyle = 'rgba(110, 231, 183, 0.5)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(width * 0.53, height);
+        ctx.quadraticCurveTo(cx + sway * 0.5, (cy + height) * 0.55, cx + sway, cy);
+        ctx.stroke();
+        ctx.restore();
+
+        // Drifting seeds & light rays
+        const release = Math.max(0, Math.min(1, (p - 0.15) / 0.7));
+        seeds.forEach(seed => {
+          const r = baseRadius * seed.ring;
+          const ox = cx + sway + Math.cos(seed.angle + t * 0.24 * seed.speed) * r;
+          const oy = cy + Math.sin(seed.angle + t * 0.24 * seed.speed) * r;
+
+          const fly = Math.max(0, release * seed.speed);
+          const sx = ox + seed.driftX * fly + Math.sin(t * 1.9 + seed.angle) * 12 * fly;
+          const sy = oy + seed.driftY * fly;
+          const alpha = Math.max(0.12, 0.9 * (1 - fly * 0.65));
+
+          ctx.save();
+          ctx.strokeStyle = `rgba(253, 230, 138, ${alpha * 0.45})`;
+          ctx.lineWidth = 1.05;
+          ctx.beginPath();
+          ctx.moveTo(cx + sway, cy);
+          ctx.lineTo(sx, sy);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(253, 224, 71, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, seed.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Opening iris/flower petals
+        const rawBloom = Math.max(0, Math.min(1, (p - 0.28) / 0.68));
+        const bloom = rawBloom * rawBloom * (3 - 2 * rawBloom);
+        if (bloom > 0.005) {
+          const petalCount = 10;
+          const petalLen = baseRadius * (0.52 + bloom * 1.15);
+          const petalWidth = baseRadius * 0.35 * bloom;
+
+          for (let i = 0; i < petalCount; i++) {
+            const a = (i / petalCount) * Math.PI * 2 + t * 0.14;
+            ctx.save();
+            ctx.translate(cx + sway, cy);
+            ctx.rotate(a);
+
+            const grad = ctx.createLinearGradient(0, 0, petalLen, 0);
+            grad.addColorStop(0, `rgba(52, 211, 153, ${0.2 + bloom * 0.48})`);
+            grad.addColorStop(0.65, `rgba(16, 185, 129, ${0.15 + bloom * 0.34})`);
+            grad.addColorStop(1, `rgba(251, 191, 36, ${0.14 + bloom * 0.4})`);
+
+            ctx.fillStyle = grad;
+            ctx.strokeStyle = `rgba(167, 243, 208, ${0.4 * bloom})`;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(petalLen * 0.55, -petalWidth, petalLen, 0);
+            ctx.quadraticCurveTo(petalLen * 0.55, petalWidth, 0, 0);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Luminous core
+        const coreRadius = 30 + bloom * 20;
+        const coreGrad = ctx.createRadialGradient(cx + sway, cy, 2, cx + sway, cy, coreRadius);
+        coreGrad.addColorStop(0, 'rgba(255, 251, 235, 0.96)');
+        coreGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.58)');
+        coreGrad.addColorStop(1, 'rgba(52, 211, 153, 0)');
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.arc(cx + sway, cy, coreRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    function updateHeroCopyByScroll(p) {
+      const screens = heroScreens[currentLang] || heroScreens.uz;
+      const idx = Math.min(screens.length - 1, Math.max(0, Math.floor(p * screens.length)));
+      const item = screens[idx];
+
+      const indicator = document.getElementById('hero-stage-indicator');
+      const bloomPctEl = document.getElementById('hero-bloom-pct');
+      const kicker = document.getElementById('hero-kicker');
+      const headline = document.getElementById('hero-headline');
+      const subcopy = document.getElementById('hero-subcopy');
+      const detailLabel = document.getElementById('hero-detail-label');
+      const detailPortals = document.getElementById('hero-detail-portals');
+      const detailText = document.getElementById('hero-detail-text');
+      const dotsWrap = document.getElementById('hero-dots');
+
+      if (indicator) indicator.textContent = `0${idx + 1} / 0${screens.length}`;
+      if (bloomPctEl) bloomPctEl.textContent = `${Math.round(p * 100)}%`;
+      if (kicker) kicker.textContent = item.kicker;
+      if (headline) headline.textContent = item.headline;
+      if (subcopy) subcopy.textContent = item.sub;
+      if (detailLabel) detailLabel.textContent = item.detailLabel;
+      if (detailPortals) detailPortals.textContent = item.detailPortals;
+      if (detailText) detailText.textContent = item.detail;
+
+      if (dotsWrap) {
+        dotsWrap.innerHTML = screens.map((_, i) => `
+          <span class="h-1.5 rounded-full transition-all ${
+            i === idx ? 'w-6 bg-amber-300' : 'w-2 bg-white/25'
+          }"></span>
+        `).join('');
+      }
+    }
+
+    // Safe escaping helpers
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = String(str ?? '');
+      return div.innerHTML;
+    }
+
+    function escapeJsSingleQuote(str) {
+      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+    
+  </script>
+  <script src="workshop.js"></script>
+</body>
+</html>
