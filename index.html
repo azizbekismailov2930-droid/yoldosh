@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Yo'ldosh — O'zbekiston Fuqarolari Yo'l-Yo'riq va Davlat Xizmatlari Platformasi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,67 +31,76 @@
   </script>
   <style>
     :root {
-      --bg-page: #07090e;
-      --bg-surface: #0c1018;
-      --bg-surface-elevated: #121824;
-      --bg-card-inset: #07090e;
-      --border-subtle: rgba(255, 255, 255, 0.11);
+      --bg-page: #060911;
+      --bg-surface: #0f1624;
+      --bg-surface-elevated: #172236;
+      --bg-card-inset: #0a0f1a;
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --border-strong: rgba(52, 211, 153, 0.34);
+      --surface-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.65), 0 1px 0 0 rgba(255, 255, 255, 0.06) inset;
+      --inset-shadow: 0 2px 10px rgba(0, 0, 0, 0.32) inset;
       --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --text-secondary: #e2e8f0;
+      --text-muted: #a8b8cd;
       --accent-primary: #34d399;
-      --accent-secondary: #fcd34d;
+      --accent-secondary: #fbbf24;
       --btn-primary-bg: #34d399;
-      --btn-primary-text: #07090e;
+      --btn-primary-text: #061018;
       --btn-primary-hover: #6ee7b7;
-      --btn-secondary-bg: rgba(255, 255, 255, 0.06);
-      --btn-secondary-text: #f8fafc;
-      --btn-secondary-border: rgba(255, 255, 255, 0.14);
-      --header-bg: rgba(7, 9, 14, 0.9);
+      --btn-secondary-bg: rgba(30, 41, 59, 0.85);
+      --btn-secondary-text: #f1f5f9;
+      --btn-secondary-border: rgba(148, 163, 184, 0.28);
+      --header-bg: rgba(6, 9, 17, 0.92);
       --selection-bg: rgba(52, 211, 153, 0.28);
       --selection-text: #d1fae5;
     }
 
     html[data-theme="white"] {
-      --bg-page: #f8fafc;
+      --bg-page: #eef2f6;
       --bg-surface: #ffffff;
-      --bg-surface-elevated: #f1f5f9;
-      --bg-card-inset: #f8fafc;
-      --border-subtle: rgba(15, 23, 42, 0.14);
+      --bg-surface-elevated: #e8f3ef;
+      --bg-card-inset: #f6f8fb;
+      --border-subtle: rgba(15, 23, 42, 0.16);
+      --border-strong: rgba(4, 120, 87, 0.32);
+      --surface-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      --inset-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) inset;
       --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
+      --text-secondary: #1e293b;
+      --text-muted: #475569;
       --accent-primary: #047857;
       --accent-secondary: #b45309;
       --btn-primary-bg: #0f172a;
       --btn-primary-text: #ffffff;
       --btn-primary-hover: #1e293b;
-      --btn-secondary-bg: #f1f5f9;
+      --btn-secondary-bg: #eef2f6;
       --btn-secondary-text: #0f172a;
-      --btn-secondary-border: rgba(15, 23, 42, 0.16);
-      --header-bg: rgba(255, 255, 255, 0.92);
+      --btn-secondary-border: rgba(15, 23, 42, 0.2);
+      --header-bg: rgba(255, 255, 255, 0.94);
       --selection-bg: rgba(4, 120, 87, 0.18);
       --selection-text: #064e3b;
     }
 
     html[data-theme="choco"] {
-      --bg-page: #fbf6ef;
+      --bg-page: #f3eadf;
       --bg-surface: #fffdf9;
-      --bg-surface-elevated: #f4ebe0;
-      --bg-card-inset: #f9f2e9;
-      --border-subtle: rgba(92, 58, 33, 0.17);
-      --text-primary: #2c1810;
-      --text-secondary: #533425;
-      --text-muted: #7c5845;
-      --accent-primary: #6b3e26;
-      --accent-secondary: #b4692b;
+      --bg-surface-elevated: #efe2d1;
+      --bg-card-inset: #f8f0e6;
+      --border-subtle: rgba(92, 58, 33, 0.22);
+      --border-strong: rgba(180, 105, 43, 0.36);
+      --surface-shadow: 0 18px 36px -14px rgba(66, 36, 20, 0.14), 0 2px 6px -1px rgba(66, 36, 20, 0.06);
+      --inset-shadow: 0 1px 4px rgba(66, 36, 20, 0.05) inset;
+      --text-primary: #26130c;
+      --text-secondary: #43281b;
+      --text-muted: #6b4937;
+      --accent-primary: #5c341e;
+      --accent-secondary: #a85b1c;
       --btn-primary-bg: #5c341e;
       --btn-primary-text: #fffaf3;
       --btn-primary-hover: #422414;
-      --btn-secondary-bg: #f2e6d8;
-      --btn-secondary-text: #3b2012;
-      --btn-secondary-border: rgba(92, 52, 30, 0.22);
-      --header-bg: rgba(251, 246, 239, 0.93);
+      --btn-secondary-bg: #efe2d3;
+      --btn-secondary-text: #2c1810;
+      --btn-secondary-border: rgba(92, 52, 30, 0.26);
+      --header-bg: rgba(251, 246, 239, 0.94);
       --selection-bg: rgba(180, 105, 43, 0.22);
       --selection-text: #2c1810;
     }
@@ -130,18 +139,76 @@
       background-color: var(--bg-surface);
       border-color: var(--border-subtle);
       color: var(--text-primary);
+      box-shadow: var(--surface-shadow);
     }
 
     .yd-surface-elevated {
       background-color: var(--bg-surface-elevated);
-      border-color: var(--border-subtle);
+      border-color: var(--border-strong);
       color: var(--text-primary);
+      box-shadow: var(--surface-shadow);
     }
 
     .yd-inset {
       background-color: var(--bg-card-inset);
       border-color: var(--border-subtle);
       color: var(--text-primary);
+      box-shadow: var(--inset-shadow);
+    }
+
+    /* Distinct Block Identity & High-Clarity Visual Separation (Zero Eye-Strain) */
+    #block-1-selector {
+      border-top: 3px solid var(--accent-primary);
+      background-image: radial-gradient(circle at top right, rgba(52, 211, 153, 0.09), transparent 42%);
+    }
+
+    #occupation-cards-grid > button.yd-inset {
+      border-width: 1.5px;
+      border-color: var(--border-subtle);
+      background-color: var(--bg-card-inset);
+    }
+
+    #occupation-cards-grid > button.yd-inset:hover {
+      border-color: var(--accent-primary);
+      background-color: var(--bg-surface-elevated);
+    }
+
+    #occupation-cards-grid > button.path-card-3d-active {
+      border-width: 2px;
+      border-color: var(--accent-primary);
+      background-image: linear-gradient(155deg, rgba(52, 211, 153, 0.14), rgba(251, 191, 36, 0.06) 65%, transparent);
+    }
+
+    #work-details-section {
+      border-left: 4px solid var(--accent-secondary);
+      background-image: linear-gradient(135deg, rgba(251, 191, 36, 0.07), transparent 45%);
+    }
+
+    #work-details-section .yd-inset {
+      border-top: 2px solid var(--border-strong);
+    }
+
+    #clearpath-navigator-section {
+      border-top: 3px solid #38bdf8;
+      background-image: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 45%);
+    }
+
+    #career-guide-section {
+      border-left: 4px solid var(--accent-primary);
+      background-image: linear-gradient(135deg, rgba(52, 211, 153, 0.07), transparent 45%);
+    }
+
+    #roadmap-section {
+      border-top: 3px solid var(--accent-primary);
+    }
+
+    #ai-advisor-section {
+      border-top: 3px solid #818cf8;
+      background-image: radial-gradient(circle at top right, rgba(129, 140, 248, 0.09), transparent 48%);
+    }
+
+    #community-qa-section {
+      border-top: 3px solid var(--accent-secondary);
     }
 
     .yd-text-primary {
@@ -290,6 +357,162 @@
       background: rgba(128, 128, 128, 0.32);
       border-radius: 9999px;
     }
+
+    /* ClearPath Plain-Language Jargon Term Pill */
+    .cp-jargon-term {
+      border-bottom: 1.5px dashed var(--accent-secondary);
+      color: var(--accent-secondary);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+    }
+
+    .cp-jargon-term:hover {
+      background-color: rgba(251, 191, 36, 0.14);
+    }
+    /* ===== Responsive fit for all screens (phones, tablets, laptops, ultra-wide) ===== */
+    :root {
+      --yd-header-h: 4rem; /* real header height, kept in sync by syncHeaderHeight() */
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    img, svg, video, canvas {
+      max-width: 100%;
+    }
+
+    /* Grid / flex children may shrink instead of pushing the page wider than the screen */
+    main .grid > *,
+    main .flex > * {
+      min-width: 0;
+    }
+
+    main p, main h1, main h2, main h3, main h4, main li, main label, main span, main button, main a {
+      overflow-wrap: break-word;
+    }
+
+    /* Notch / rounded-corner safe areas */
+    header.yd-header {
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    main {
+      padding-left: max(1rem, env(safe-area-inset-left, 0px));
+      padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    }
+    @media (min-width: 640px) {
+      main {
+        padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+      }
+    }
+
+    /* Hero frame follows the real (wrapped) header height and the mobile browser toolbar */
+    #dandelion-sticky-frame {
+      top: var(--yd-header-h);
+      height: calc(100vh - var(--yd-header-h));
+      height: calc(100svh - var(--yd-header-h));
+    }
+
+    /* Anchor / hash jumps never hide under the sticky header */
+    #path-workspace,
+    #block-1-selector,
+    #workspace-stage-2,
+    [id$="-section"] {
+      scroll-margin-top: calc(var(--yd-header-h) + 0.75rem);
+    }
+
+    /* Modals: fit the visible viewport on mobile browsers */
+    #completion-modal > div,
+    #reply-modal > div {
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    /* Wide screens: scale the whole interface proportionally */
+    @media (min-width: 1920px) {
+      html { font-size: 112.5%; }
+    }
+    @media (min-width: 2560px) {
+      html { font-size: 125%; }
+    }
+
+    /* Tablets and phones in portrait: flower sits on top, copy sits at the bottom */
+    @media (max-aspect-ratio: 20/21) {
+      #dandelion-sticky-frame .my-auto {
+        margin-top: auto;
+        margin-bottom: 0.25rem;
+      }
+    }
+
+    /* Phones */
+    @media (max-width: 639px) {
+      input, select, textarea {
+        font-size: 16px !important; /* stops iOS Safari from zooming into fields */
+      }
+      #hero-headline {
+        font-size: clamp(1.75rem, 8.2vw, 2.5rem);
+      }
+      #hero-subcopy {
+        font-size: 0.8125rem;
+        margin-top: 0.6rem;
+      }
+      #dandelion-sticky-frame .my-auto > div {
+        margin-top: 0.75rem;
+        padding: 0.6rem 0.75rem;
+      }
+      header.yd-header > div {
+        padding-top: 0.4rem;
+        padding-bottom: 0.4rem;
+      }
+    }
+
+    /* Small phones: shorter hero copy so nothing is covered */
+    @media (max-width: 639px) and (max-height: 760px) {
+      #hero-subcopy { display: none; }
+    }
+    @media (max-width: 380px) {
+      header.yd-header button { padding-left: 0.5rem; padding-right: 0.5rem; }
+      #hero-kicker { font-size: 0.6875rem; letter-spacing: 0.08em; }
+    }
+
+    /* Landscape phones / very short windows */
+    @media (max-height: 560px) {
+      #dandelion-sticky-frame > div.absolute {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+      }
+      #hero-headline { font-size: clamp(1.5rem, 5.2vw, 2.4rem); }
+      #hero-subcopy,
+      #dandelion-sticky-frame .my-auto > div {
+        display: none;
+      }
+      #hero-kicker { margin-bottom: 0.35rem; }
+    }
+
+    /* Touch screens: no sticky hover-tilt on the 3D path cards, comfortable tap targets */
+    @media (hover: none) {
+      .path-card-3d:hover {
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+        box-shadow: none;
+      }
+      .path-card-3d-active:hover {
+        transform: translate3d(0, -6px, 22px) rotateX(2.5deg) rotateY(-2deg);
+      }
+    }
+    @media (pointer: coarse) {
+      header.yd-header button,
+      #path-workspace button {
+        min-height: 2.25rem;
+      }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -315,6 +538,7 @@
         <a href="#path-workspace" class="hover:opacity-80 transition" data-i18n="navPath">1. Yo'nalish</a>
         <a href="#career-guide-section" onclick="unlockStageTwo(false)" class="hover:opacity-80 transition" data-i18n="navCareer">Kasb tanlash</a>
         <a href="#roadmap-section" onclick="unlockStageTwo(false)" class="hover:opacity-80 transition" data-i18n="navRoadmap">2. Yo'l xaritasi</a>
+        <a href="#clearpath-navigator-section" onclick="unlockStageTwo(false)" class="yd-accent-emerald hover:opacity-80 transition" data-i18n="navClearPath">ClearPath · Hujjatlar</a>
         <a href="#ai-advisor-section" onclick="unlockStageTwo(false)" class="hover:opacity-80 transition" data-i18n="navAi">3. AI Maslahatchi</a>
         <a href="#community-qa-section" onclick="unlockStageTwo(false)" class="hover:opacity-80 transition" data-i18n="navQa">4. Savol-Javob</a>
       </nav>
@@ -585,92 +809,6 @@
         </div>
       </section>
 
-      <!-- Plus Section: "Ish va Kasb Tanlash Yo'li" (Career & Job Selection Guide) -->
-      <section id="career-guide-section" class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <span class="yd-accent-emerald inline-block text-[11px] font-extrabold uppercase tracking-widest mb-1" data-i18n="careerTag">
-              QO'SHIMCHA YO'RIQNOMA · ISH VA KASB TANLASH YO'LI
-            </span>
-            <h2 class="yd-text-primary text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="careerTitle">
-              Ish va Kasb Tanlash Yo'li
-            </h2>
-            <p class="yd-text-muted text-xs sm:text-sm mt-1 max-w-2xl" data-i18n="careerDesc">
-              Qaysi kasb, daromad modeli yoki faoliyat yo'lini tanlashni bilmayotgan fuqarolar uchun amaliy yo'riqnoma va tezkor moslash vositasi.
-            </p>
-          </div>
-
-          <!-- Priority Filter Tabs -->
-          <div id="career-priority-tabs" class="flex flex-wrap gap-2">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Left (7 cols): Work Style & Practical Career Selection Steps -->
-          <div class="lg:col-span-7 space-y-4">
-            <div id="career-track-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <!-- Populated via JS -->
-            </div>
-          </div>
-
-          <!-- Right (5 cols): Quick 3-Question Self-Check -->
-          <div class="yd-inset lg:col-span-5 rounded-2xl border p-4 sm:p-5 space-y-4">
-            <div>
-              <span class="yd-accent-amber text-[10px] font-extrabold uppercase tracking-wider" data-i18n="selfCheckTag">
-                3 SAVOLLIK TEZKOR YO'RIQ
-              </span>
-              <h3 class="yd-text-primary text-base sm:text-lg font-extrabold mt-0.5" data-i18n="selfCheckTitle">
-                Qaysi yo'nalish sizga yaqinroq?
-              </h3>
-            </div>
-
-            <div>
-              <label for="check-interest-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkInterestLabel">
-                1. Asosiy qiziqishingiz:
-              </label>
-              <select id="check-interest-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
-                <option value="people" data-i18n="optInterestPeople">Odamlar bilan ishlash, xizmat va davlat/mahalla ishlari</option>
-                <option value="tech" data-i18n="optInterestTech">Kompyuter, raqamli ko'nikmalar va onlayn loyihalar</option>
-                <option value="hands" data-i18n="optInterestHands">Amaliy mehnat, hunar, yer/tomorqa yoki ishlab chiqarish</option>
-                <option value="study" data-i18n="optInterestStudy">O'qish, grant/stipendiya va yangi kasb o'rganish</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="check-format-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkFormatLabel">
-                2. Qulay ish formati:
-              </label>
-              <select id="check-format-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
-                <option value="contract" data-i18n="optFormatContract">Rasmiy ish o'rni yoki tashkilotda ishlash</option>
-                <option value="remote" data-i18n="optFormatRemote">Masofaviy / moslashuvchan grafik yoki frilans</option>
-                <option value="own" data-i18n="optFormatOwn">O'z ishini, ustaxonasini yoki biznesini boshlash</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="check-horizon-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkHorizonLabel">
-                3. Maqsad muddati:
-              </label>
-              <select id="check-horizon-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
-                <option value="fast" data-i18n="optHorizonFast">Tezroq (1–2 oy ichida daromad yoki ish)</option>
-                <option value="medium" data-i18n="optHorizonMedium">O'rta muddat (3–6 oy: kasb, hujjat, start)</option>
-                <option value="long" data-i18n="optHorizonLong">Uzoq muddat (6–12+ oy: biznes, o'qish yoki dastur)</option>
-              </select>
-            </div>
-
-            <button type="button" onclick="applyCareerRecommendation()" class="yd-btn-primary w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition shadow-sm cursor-pointer" data-i18n="recommendBtn">
-              Menga mos yo'nalishni ko'rsat
-            </button>
-
-            <div id="career-recommendation-box" class="hidden rounded-xl border yd-divider p-3.5 text-xs leading-relaxed space-y-1.5">
-              <div class="yd-accent-emerald font-extrabold" id="career-rec-title"></div>
-              <p class="yd-text-secondary" id="career-rec-reason"></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- Main Workspace Grid: Left ("2. Yo'l xaritasi" + Documents + Hotlines) | Right ("3. AI Maslahatchi" + Salary Calculator) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
@@ -918,6 +1056,182 @@
         </div>
       </div>
 
+      <!-- CONNECTED MODULE: ClearPath Plain-Language Civic & Bureaucracy Navigator -->
+      <section id="clearpath-navigator-section" class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full yd-inset border mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="yd-accent-emerald text-[10px] font-extrabold uppercase tracking-widest" data-i18n="cpTag">
+                CLEARPATH · SODDA TILDAGI HUJJATLAR VA BYUROKRATIYA NAVIGATORI
+              </span>
+            </div>
+            <h2 class="yd-text-primary text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="cpTitle">
+              Rasmiylashtirish va Hujjatlar Yo'riqnomasi
+            </h2>
+            <p class="yd-text-muted text-xs sm:text-sm mt-1 max-w-2xl" data-i18n="cpSubtitle">
+              Murakkab rasmiy atamalarni oddiy tilda tushuning, vaziyatingizga mos qadamlarni filtrlang va xatolar tufayli rad javobi olishning oldini oling.
+            </p>
+          </div>
+
+          <!-- Connected Guide Selector Pills -->
+          <div id="cp-guide-tabs" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- 4 At-a-Glance Summary Cards -->
+        <div id="cp-summary-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Situation Toggles (Customizes instructions so users don't read irrelevant rules) -->
+        <div id="cp-situation-toggles" class="yd-inset rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Preventable Error Guard Banner (Top 3 Rejection Traps) -->
+        <div class="yd-surface-elevated rounded-2xl border ring-1 ring-amber-400/40 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🛡️</span>
+              <span class="yd-accent-amber text-xs font-extrabold uppercase tracking-wider" data-i18n="cpGuardTitle">
+                Xatolarning Oldini Olish (Rad Javobi Sabablari)
+              </span>
+            </div>
+            <span class="yd-text-muted text-[11px] font-bold" data-i18n="cpGuardHint">Ariza topshirishdan oldin tekshiring</span>
+          </div>
+          <div id="cp-guard-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Plain-Language Action Timeline + Interactive Jargon Decoder Drawer -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="yd-text-primary text-sm sm:text-base font-extrabold" data-i18n="cpTimelineHeading">
+                Bosqichma-bosqich oddiy tildagi harakatlar rejasi
+              </h3>
+              <span class="yd-text-muted text-[11px]" data-i18n="cpJargonTip">Sariq chiziqli so'zlarni bosing →</span>
+            </div>
+            <div id="cp-timeline-steps" class="space-y-3">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Right Side: Jargon Decoder & "What If?" FAQ -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="yd-inset rounded-2xl border p-4 space-y-2.5">
+              <div class="yd-accent-amber text-[11px] font-extrabold uppercase tracking-wider" data-i18n="cpDecoderTitle">
+                📖 Rasmiy Atamalar Tarjimoni
+              </div>
+              <div id="cp-jargon-box" class="yd-surface rounded-xl border p-3 text-xs leading-relaxed yd-text-secondary">
+                <!-- Populated via JS -->
+              </div>
+              <div id="cp-jargon-pills" class="flex flex-wrap gap-1.5 pt-1">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <div class="yd-inset rounded-2xl border p-4 space-y-2.5">
+              <div class="yd-accent-emerald text-[11px] font-extrabold uppercase tracking-wider" data-i18n="cpFaqTitle">
+                ❓ "Agar shunday bo'lsa-chi?" (Yechimlar)
+              </div>
+              <div id="cp-faq-list" class="space-y-2">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plus Section: "Ish va Kasb Tanlash Yo'li" (Career & Job Selection Guide) -->
+      <section id="career-guide-section" class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="yd-accent-emerald inline-block text-[11px] font-extrabold uppercase tracking-widest mb-1" data-i18n="careerTag">
+              QO'SHIMCHA YO'RIQNOMA · ISH VA KASB TANLASH YO'LI
+            </span>
+            <h2 class="yd-text-primary text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="careerTitle">
+              Ish va Kasb Tanlash Yo'li
+            </h2>
+            <p class="yd-text-muted text-xs sm:text-sm mt-1 max-w-2xl" data-i18n="careerDesc">
+              Qaysi kasb, daromad modeli yoki faoliyat yo'lini tanlashni bilmayotgan fuqarolar uchun amaliy yo'riqnoma va tezkor moslash vositasi.
+            </p>
+          </div>
+
+          <!-- Priority Filter Tabs -->
+          <div id="career-priority-tabs" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left (7 cols): Work Style & Practical Career Selection Steps -->
+          <div class="lg:col-span-7 space-y-4">
+            <div id="career-track-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Right (5 cols): Quick 3-Question Self-Check -->
+          <div class="yd-inset lg:col-span-5 rounded-2xl border p-4 sm:p-5 space-y-4">
+            <div>
+              <span class="yd-accent-amber text-[10px] font-extrabold uppercase tracking-wider" data-i18n="selfCheckTag">
+                3 SAVOLLIK TEZKOR YO'RIQ
+              </span>
+              <h3 class="yd-text-primary text-base sm:text-lg font-extrabold mt-0.5" data-i18n="selfCheckTitle">
+                Qaysi yo'nalish sizga yaqinroq?
+              </h3>
+            </div>
+
+            <div>
+              <label for="check-interest-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkInterestLabel">
+                1. Asosiy qiziqishingiz:
+              </label>
+              <select id="check-interest-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
+                <option value="people" data-i18n="optInterestPeople">Odamlar bilan ishlash, xizmat va davlat/mahalla ishlari</option>
+                <option value="tech" data-i18n="optInterestTech">Kompyuter, raqamli ko'nikmalar va onlayn loyihalar</option>
+                <option value="hands" data-i18n="optInterestHands">Amaliy mehnat, hunar, yer/tomorqa yoki ishlab chiqarish</option>
+                <option value="study" data-i18n="optInterestStudy">O'qish, grant/stipendiya va yangi kasb o'rganish</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="check-format-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkFormatLabel">
+                2. Qulay ish formati:
+              </label>
+              <select id="check-format-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
+                <option value="contract" data-i18n="optFormatContract">Rasmiy ish o'rni yoki tashkilotda ishlash</option>
+                <option value="remote" data-i18n="optFormatRemote">Masofaviy / moslashuvchan grafik yoki frilans</option>
+                <option value="own" data-i18n="optFormatOwn">O'z ishini, ustaxonasini yoki biznesini boshlash</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="check-horizon-select" class="yd-text-secondary block text-xs font-bold mb-1" data-i18n="checkHorizonLabel">
+                3. Maqsad muddati:
+              </label>
+              <select id="check-horizon-select" class="yd-input w-full rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold outline-none">
+                <option value="fast" data-i18n="optHorizonFast">Tezroq (1–2 oy ichida daromad yoki ish)</option>
+                <option value="medium" data-i18n="optHorizonMedium">O'rta muddat (3–6 oy: kasb, hujjat, start)</option>
+                <option value="long" data-i18n="optHorizonLong">Uzoq muddat (6–12+ oy: biznes, o'qish yoki dastur)</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="applyCareerRecommendation()" class="yd-btn-primary w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition shadow-sm cursor-pointer" data-i18n="recommendBtn">
+              Menga mos yo'nalishni ko'rsat
+            </button>
+
+            <div id="career-recommendation-box" class="hidden rounded-xl border yd-divider p-3.5 text-xs leading-relaxed space-y-1.5">
+              <div class="yd-accent-emerald font-extrabold" id="career-rec-title"></div>
+              <p class="yd-text-secondary" id="career-rec-reason"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 4. Savol-Javob: Real-Users-Only Community Q&A Board (Starts Empty, Zero Fake People or Dummy Posts) -->
       <section id="community-qa-section" class="yd-surface border rounded-3xl p-5 sm:p-7 shadow-xl space-y-6">
         <div>
@@ -1109,12 +1423,382 @@
     let selectedGoalIdx = 0;
     let selectedCareerPriority = 'fast';
     let isStageTwoUnlocked = false;
+    // Per-occupation progress maps: { occupationId: Set(indexes) } so progress survives path switching
+    let completedStepsByOcc = {};
+    let completedDocsByOcc = {};
+    // Active-occupation views (always kept in sync with the maps above)
     let completedSteps = new Set();
     let completedDocs = new Set();
+
+    // Point completedSteps / completedDocs at the saved Sets of the given occupation (creating them on first use)
+    function syncProgressWithOccupation(occId) {
+      if (!completedStepsByOcc[occId]) completedStepsByOcc[occId] = new Set();
+      if (!completedDocsByOcc[occId]) completedDocsByOcc[occId] = new Set();
+      completedSteps = completedStepsByOcc[occId];
+      completedDocs = completedDocsByOcc[occId];
+    }
     let aiMessages = [];
     let qaPosts = [];
     let activeReplyPostId = null;
     let scrollProgress = 0;
+
+    // ClearPath Connected Civic & Bureaucracy Navigator State
+    let cpSelectedGuide = 'self_employed';
+    let cpChannel = 'online';
+    let cpHasOneId = 'yes';
+    let cpSelectedJargon = 'PINFL';
+
+    const clearPathJargonDict = {
+      PINFL: {
+        uz: "JShShIR (PINFL) — ID-karta yoki biometrik pasportingizdagi 14 xonali yagona shaxsiy identifikatsiya raqami.",
+        ru: "ПИНФЛ — уникальный 14-значный персональный идентификационный номер в вашей ID-карте или паспорте.",
+        en: "PINFL — Your unique 14-digit Personal Identification Number printed on your ID card or biometric passport."
+      },
+      OneID: {
+        uz: "OneID — my.gov.uz, soliq.uz va barcha davlat xizmatlariga bitta login-parol bilan kirish imkonini beruvchi yagona kalit.",
+        ru: "OneID — единый аккаунт для входа на my.gov.uz, soliq.uz и все государственные порталы.",
+        en: "OneID — Your single digital identity login used across my.gov.uz, soliq.uz, and all public service portals."
+      },
+      ERI: {
+        uz: "ERI (Elektron Raqamli Imzo) — kompyuter yoki USB-fleshkadagi rasmiy imzo kaliti; qog'oz imzo bilan teng kuchga ega.",
+        ru: "ЭЦП (Электронная цифровая подпись) — цифровой ключ подписи, имеющий полную юридическую силу бумажной подписи.",
+        en: "EDS / ERI (Electronic Digital Signature) — A cryptographic signature key carrying the same legal weight as a handwritten signature."
+      },
+      BHM: {
+        uz: "BHM (Bazaviy Hisoblash Miqdori) — davlat bojlari, jarimalar va ijtimoiy soliq to'lovlarini hisoblash uchun asosiy birlik.",
+        ru: "БРВ (Базовая расчётная величина) — единица расчёта госпошлин, сборов и социальных платежей.",
+        en: "BCV / BHM (Base Calculation Value) — The official benchmark unit used to calculate state fees and social tax contributions."
+      },
+      "E-ijara": {
+        uz: "E-ijara — ijara.soliq.uz saytidagi ko'chmas mulk ijara shartnomalarini bepul onlayn ro'yxatdan o'tkazish tizimi.",
+        ru: "E-ijara — бесплатная система онлайн-регистрации договоров аренды недвижимости на ijara.soliq.uz.",
+        en: "E-ijara — The free online system at ijara.soliq.uz for registering property lease contracts."
+      },
+      "my.mehnat.uz": {
+        uz: "my.mehnat.uz — Yagona milliy mehnat tizimi; elektron mehnat daftarchangiz va rasmiy shartnomangiz shu yerda ko'rinadi.",
+        ru: "my.mehnat.uz — Единая национальная система труда, где фиксируется ваш электронный трудовой договор и стаж.",
+        en: "my.mehnat.uz — The Unified National Labor System where your digital labor contract and work history are recorded."
+      }
+    };
+
+    const clearPathGuides = {
+      self_employed: {
+        linkedOccupations: ['it', 'craftsman'],
+        tabLabel: {
+          uz: "O'zini o'zi band qilish",
+          ru: "Самозанятость",
+          en: "Self-Employed"
+        },
+        summary: {
+          time: { uz: "10–15 daqiqa", ru: "10–15 минут", en: "10–15 mins" },
+          cost: { uz: "Bepul (0 so'm)", ru: "Бесплатно (0 сум)", en: "Free (0 UZS)" },
+          eligibility: { uz: "16+ yosh (14+ rozilik bilan)", ru: "16+ лет (14+ с согласия)", en: "Age 16+ (14+ with consent)" },
+          output: { uz: "QR-kodli PDF guvohnoma", ru: "PDF-справка с QR-кодом", en: "QR-Coded PDF Certificate" }
+        },
+        guards: [
+          {
+            title: { uz: "SIM-karta o'z nomingizda bo'lsin", ru: "SIM-карта на ваше имя", en: "SIM Card in Your Own Name" },
+            desc: { uz: "Telefon raqami ota-onangiz yoki boshqa kishi nomida bo'lsa, OneID SMS-kodi kelmaydi.", ru: "Если номер оформлен на другого человека, SMS-код OneID не придёт.", en: "If your phone number is registered under someone else, OneID SMS verification fails." }
+          },
+          {
+            title: { uz: "Yollanma ishchi olish mumkin emas", ru: "Нельзя нанимать сотрудников", en: "No Hired Employees Allowed" },
+            desc: { uz: "O'zini o'zi band qilgan shaxs faqat yakka tartibda ishlaydi; jamoa bo'lsa YaTT oching.", ru: "Самозанятый работает только лично; для найма сотрудников откройте ИП.", en: "Self-employed individuals must work solo; register a Sole Proprietorship to hire staff." }
+          },
+          {
+            title: { uz: "Staj uchun yiliga 1 BHM to'lang", ru: "1 БРВ в год для стажа", en: "Pay 1 BCV/Year for Pension" },
+            desc: { uz: "Daromad solig'i 0%, lekin pensiya staji yozilishi uchun yiliga kamida 1 BHM ijtimoiy soliq to'lanadi.", ru: "Налог на доход 0%, но для трудового стажа нужно уплатить минимум 1 БРВ в год.", en: "Income tax is 0%, but paying at least 1 BCV annually credits a full year of pension service." }
+          }
+        ],
+        steps: [
+          {
+            title: {
+              uz: "Raqamli shaxsni tasdiqlash (OneID / Soliq ilovasi)",
+              ru: "Подтверждение личности (OneID / приложение Soliq)",
+              en: "Verify Digital Identity (OneID / Soliq App)"
+            },
+            plain: {
+              uz: "OneID yoki Soliq mobil ilovasiga PINFL va o'z nomingizdagi telefon raqami orqali kiring.",
+              ru: "Войдите в OneID или мобильное приложение Soliq по ПИНФЛ и личному номеру телефона.",
+              en: "Sign in to OneID or the Soliq mobile app using your PINFL and personal phone number."
+            },
+            jargon: ["PINFL", "OneID"]
+          },
+          {
+            title: {
+              uz: "100+ ruxsat etilgan faoliyat turidan birini tanlash",
+              ru: "Выбор вида деятельности из 100+ разрешённых",
+              en: "Select From 100+ Approved Activity Categories"
+            },
+            plain: {
+              uz: "IT, dizayn, repetitorlik, tikuvchilik yoki usta xizmatini belgilang — bir nechta tur tanlash mumkin.",
+              ru: "Отметьте IT, дизайн, репетиторство, пошив или ремонт — можно выбрать сразу несколько видов.",
+              en: "Pick IT, design, tutoring, tailoring, or repair trades — multiple activities can be combined."
+            },
+            jargon: ["BHM"]
+          },
+          {
+            title: {
+              uz: "Hududni tasdiqlash va QR-kodli guvohnomani yuklab olish",
+              ru: "Подтверждение региона и скачивание справки с QR-кодом",
+              en: "Confirm Region & Download QR Certificate"
+            },
+            plain: {
+              uz: "Tizim 1 daqiqada rasmiy PDF guvohnoma beradi; uni bankka yoki mijozga ko'rsatishingiz mumkin.",
+              ru: "Система за 1 минуту формирует PDF-справку с QR-кодом для банка или заказчиков.",
+              en: "The system generates an official QR-coded PDF certificate in 1 minute for banks or clients."
+            },
+            jargon: ["OneID"]
+          }
+        ],
+        faqs: [
+          {
+            q: { uz: "Asosiy ishim bo'lsa ham o'zini o'zi band qilsam bo'ladimi?", ru: "Можно ли совмещать с основной работой?", en: "Can I register while keeping a regular day job?" },
+            a: { uz: "Ha, asosiy ish joyingizdan tashqari vaqtda qo'shimcha daromad uchun to'liq ruxsat etilgan.", ru: "Да, разрешено совмещать основную работу по трудовому договору с самозанятостью.", en: "Yes, you are legally allowed to combine a salaried day job with self-employed side income." }
+          },
+          {
+            q: { uz: "Faoliyatni keyin vaqtincha to'xtatish mumkinmi?", ru: "Можно ли приостановить статус позже?", en: "Can I pause or close this status later?" },
+            a: { uz: "Ha, Soliq ilovasida bir tugma bilan faoliyatni to'xtatish yoki qayta tiklash mumkin.", ru: "Да, в приложении Soliq можно приостановить или возобновить статус в один клик.", en: "Yes, you can pause or reactivate your self-employed status anytime in the Soliq app." }
+          }
+        ]
+      },
+      business_yatt: {
+        linkedOccupations: ['entrepreneur', 'agriculture'],
+        tabLabel: {
+          uz: "YaTT / MChJ ochish",
+          ru: "Открытие ИП / ООО",
+          en: "Open YaTT / LLC"
+        },
+        summary: {
+          time: { uz: "30 daqiqa (Onlayn)", ru: "30 минут (Онлайн)", en: "30 mins (Online)" },
+          cost: { uz: "0.5–1 BHM davlat boji", ru: "0.5–1 БРВ госпошлина", en: "0.5–1 BCV State Fee" },
+          eligibility: { uz: "18+ yosh (to'liq muomala layoqati)", ru: "18+ лет", en: "Age 18+" },
+          output: { uz: "Guvohnoma + Bank hisobi", ru: "Свидетельство + Счёт в банке", en: "Certificate + Bank Account" }
+        },
+        guards: [
+          {
+            title: { uz: "Ijara shartnomasini E-ijara'da ro'yxatdan o'tkazing", ru: "Зарегистрируйте аренду в E-ijara", en: "Register Lease in E-ijara" },
+            desc: { uz: "Do'kon yoki ofis ijaraga olinsa, E-ijara tasdig'isiz soliq imtiyozlari va kassa ulanmaydi.", ru: "Без регистрации договора в E-ijara возможны штрафы и блокировка подключения онлайн-ККМ.", en: "Without E-ijara registration for rented premises, online cash registers and tax credits can be blocked." }
+          },
+          {
+            title: { uz: "Soliq rejimini boshida to'g'ri tanlang", ru: "Выберите налоговый режим на старте", en: "Pick Tax Regime Upfront" },
+            desc: { uz: "Yillik aylanma 1 mlrd so'mgacha bo'lsa, 4% aylanmadan soliq rejimi eng sodda hisoblanadi.", ru: "При обороте до 1 млрд сум налог с оборота 4% является самым простым режимом.", en: "For annual turnover under 1B UZS, the 4% turnover tax regime is the simplest option." }
+          },
+          {
+            title: { uz: "ERI elektron kalitini oldindan oling", ru: "Получите ключ ЭЦП заранее", en: "Obtain EDS Key First" },
+            desc: { uz: "MChJ ochish va bank hisobini masofadan tasdiqlash uchun ERI kaliti talab qilinadi.", ru: "Для регистрации ООО и дистанционного открытия счёта в банке нужен ключ ЭЦП.", en: "Opening an LLC and activating a corporate bank account online requires an active EDS key." }
+          }
+        ],
+        steps: [
+          {
+            title: {
+              uz: "fo.birdarcha.uz orqali ariza va firma nomini band qilish",
+              ru: "Подача заявки и резерв названия через fo.birdarcha.uz",
+              en: "Reserve Name & Submit via fo.birdarcha.uz"
+            },
+            plain: {
+              uz: "OneID va ERI bilan kiring, YaTT yoki MChJ shaklini va faoliyat yo'nalishini belgilang.",
+              ru: "Войдите через OneID и ЭЦП, выберите форму ИП или ООО и основной вид деятельности.",
+              en: "Log in with OneID and EDS, select YaTT or LLC structure, and choose your activity code."
+            },
+            jargon: ["OneID", "ERI", "BHM"]
+          },
+          {
+            title: {
+              uz: "Bank hisob raqami va Onlayn-NKM (kassa) ulash",
+              ru: "Открытие расчётного счёта и онлайн-ККМ",
+              en: "Open Bank Account & Connect Online Cash Register"
+            },
+            plain: {
+              uz: "Guvohnoma chiqqach, bank ilovasida hisob oching va savdo nuqtasi uchun E-ijara shartnomasini tasdiqlang.",
+              ru: "После получения свидетельства откройте счёт в банке и подтвердите договор аренды в E-ijara.",
+              en: "Once registered, open a bank account and confirm your premises lease inside E-ijara."
+            },
+            jargon: ["E-ijara"]
+          },
+          {
+            title: {
+              uz: "my.soliq.uz kabinetida oylik hisobot sanasini belgilash",
+              ru: "Настройка календаря отчётности в my.soliq.uz",
+              en: "Set Monthly Filing Reminders in my.soliq.uz"
+            },
+            plain: {
+              uz: "Har oyning 15-sanasigacha aylanmadan soliq hisobotini tekshirib yuboring — kechikish jarimasidan saqlanasiz.",
+              ru: "Проверяйте и отправляйте отчёт по налогу с оборота до 15-го числа каждого месяца.",
+              en: "Review and submit turnover tax filings before the 15th of each month to avoid late penalties."
+            },
+            jargon: ["ERI"]
+          }
+        ],
+        faqs: [
+          {
+            q: { uz: "YaTT va MChJ o'rtasidagi asosiy farq nimada?", ru: "В чём главная разница между ИП и ООО?", en: "What is the main difference between YaTT and LLC?" },
+            a: { uz: "YaTT bir kishi nomiga ochiladi (5 nafargacha xodim); MChJ esa bir necha ta'sischi va cheklanmagan xodimlar uchun.", ru: "ИП оформляется на одного человека (до 5 работников); ООО подходит для партнёров и любого штата.", en: "YaTT is for one individual (up to 5 staff); an LLC supports multiple founders and unlimited staff." }
+          },
+          {
+            q: { uz: "Subsidiya yoki imtiyozli kredit qayerdan olinadi?", ru: "Где подать заявку на субсидию или льготный кредит?", en: "Where do I apply for equipment subsidies or loans?" },
+            a: { uz: "Mahalladagi hokim yordamchisi tavsiyasi asosida oilaviy tadbirkorlik dasturi portali orqali topshiriladi.", ru: "Через портал программ семейного предпринимательства по рекомендации помощника хокима в махалле.", en: "Through the family entrepreneurship portal with a recommendation from your mahalla coordinator." }
+          }
+        ]
+      },
+      youth_subsidy: {
+        linkedOccupations: ['student', 'mahalla'],
+        tabLabel: {
+          uz: "Sertifikat va Yoshlar Subsidiyasi",
+          ru: "Сертификаты и Субсидии Молодёжи",
+          en: "Youth Exam & Startup Subsidy"
+        },
+        summary: {
+          time: { uz: "15 ish kuni (Ko'rib chiqish)", ru: "15 рабочих дней", en: "15 Working Days" },
+          cost: { uz: "Bepul (100% kompensatsiya)", ru: "Бесплатно (компенсация до 100%)", en: "Free (Up to 100% Refund)" },
+          eligibility: { uz: "14–30 yosh O'zbekiston fuqarolari", ru: "Граждане 14–30 лет", en: "Citizens Aged 14–30" },
+          output: { uz: "Bank kartaga mablag' o'tkazish", ru: "Выплата на банковскую карту", en: "Direct Bank Card Payout" }
+        },
+        guards: [
+          {
+            title: { uz: "Sertifikat sanasidan 180 kun o'tmasin", ru: "Не позднее 180 дней со дня сертификата", en: "Apply Within 180 Days of Exam" },
+            desc: { uz: "Xalqaro IT yoki til sertifikati (IELTS, TOEFL, IT) olingan kundan 6 oy ichida ariza berish shart.", ru: "Заявку на возврат стоимости IELTS/IT-сертификата нужно подать в течение 180 дней.", en: "Reimbursement for IELTS, TOEFL, or IT certificates must be requested within 180 days of issue." }
+          },
+          {
+            title: { uz: "To'lov cheki (kvitansiya) saqlanishi shart", ru: "Сохраните чек об оплате экзамена", en: "Keep Official Payment Receipt" },
+            desc: { uz: "Imtihon uchun to'langan summa kvitansiyasi va sertifikat PDF nusxasi birga yuklanadi.", ru: "К заявке обязательно прикрепляются чек об оплате и PDF-копия самого сертификата.", en: "You must upload both the exam payment receipt and the verified certificate PDF." }
+          },
+          {
+            title: { uz: "16 yoshgacha bo'lsa ota-ona OneID'si kerak", ru: "До 16 лет нужен OneID родителя", en: "Under 16 Needs Parent's OneID" },
+            desc: { uz: "14–15 yoshli o'quvchilar nomidan arizani ota-onasi yoki qonuniy vakili o'z OneID profili orqali yuboradi.", ru: "За учащихся 14–15 лет заявку подаёт один из родителей через свой профиль OneID.", en: "Applicants aged 14–15 must have a parent or guardian submit the request via their own OneID." }
+          }
+        ],
+        steps: [
+          {
+            title: {
+              uz: "Sertifikat va to'lov kvitansiyasini PDF formatda tayyorlash",
+              ru: "Подготовка PDF сертификата и чека об оплате",
+              en: "Prepare Certificate & Payment Receipt PDFs"
+            },
+            plain: {
+              uz: "Sertifikat raqami (TRN / Verification ID) va to'lov cheki aniq o'qiladigan PDF holatda bo'lsin.",
+              ru: "Убедитесь, что номер верификации сертификата и квитанция об оплате чётко читаются.",
+              en: "Make sure your certificate verification ID and exam payment receipt are clearly readable PDFs."
+            },
+            jargon: ["PINFL"]
+          },
+          {
+            title: {
+              uz: "my.gov.uz da «Xalqaro imtihon xarajatlari» xizmatini ochish",
+              ru: "Подача заявки на my.gov.uz на компенсацию экзамена",
+              en: "Open Exam Reimbursement Service on my.gov.uz"
+            },
+            plain: {
+              uz: "OneID orqali kiring, sertifikat turini tanlang va pul tushishi kerak bo'lgan plastik karta raqamini kiriting.",
+              ru: "Войдите через OneID, выберите тип сертификата и укажите номер пластиковой карты для зачисления.",
+              en: "Log in via OneID, select your certificate type, and enter your personal bank card number."
+            },
+            jargon: ["OneID"]
+          },
+          {
+            title: {
+              uz: "Yoshlar ishlari agentligi tekshiruvini kuzatish",
+              ru: "Отслеживание проверки Агентством по делам молодёжи",
+              en: "Track Youth Affairs Agency Verification"
+            },
+            plain: {
+              uz: "15 ish kuni ichida sertifikat haqiqiyligi tekshiriladi va mablag' ko'rsatilgan kartaga o'tkaziladi.",
+              ru: "В течение 15 рабочих дней подтверждается подлинность сертификата и средства поступают на карту.",
+              en: "Within 15 working days, certificate authenticity is verified and funds transfer to your card."
+            },
+            jargon: ["BHM"]
+          }
+        ],
+        faqs: [
+          {
+            q: { uz: "Qaysi balldan boshlab imtihon puli qaytariladi?", ru: "С какого балла возвращают стоимость экзамена?", en: "What minimum score qualifies for reimbursement?" },
+            a: { uz: "Masalan, IELTS bo'yicha 5.5 va undan yuqori ball olgan 14–30 yoshli yoshlarga to'liq qaytariladi.", ru: "Например, по IELTS компенсация предоставляется при результате 5.5 и выше для молодёжи 14–30 лет.", en: "For example, IELTS scores of 5.5 and above qualify for full fee reimbursement for youth aged 14–30." }
+          },
+          {
+            q: { uz: "Kompyuter yoki asbob-uskuna uchun subsidiya bormi?", ru: "Есть ли субсидия на компьютер или оборудование?", en: "Are there subsidies for laptops or work tools?" },
+            a: { uz: "Ha, mahalladagi yoshlar yetakchisi tavsiyasi bilan IT-sertifikatli yoshlarga kompyuter xaridi uchun ko'mak beriladi.", ru: "Да, по рекомендации молодёжного лидера махалли выпускникам IT-курсов выделяется субсидия на компьютер.", en: "Yes, with a mahalla youth leader recommendation, IT-certified youth can apply for laptop grants." }
+          }
+        ]
+      },
+      labor_contract: {
+        linkedOccupations: ['jobseeker', 'govservice', 'healthcare'],
+        tabLabel: {
+          uz: "Rasmiy Ish va Elektron Shartnoma",
+          ru: "Официальный Трудовой Договор",
+          en: "Digital Labor Contract"
+        },
+        summary: {
+          time: { uz: "1 kun (Ishga kirish kuni)", ru: "1 день (в день приёма)", en: "1 Day (On Hire Date)" },
+          cost: { uz: "Bepul (Ish beruvchi kiritadi)", ru: "Бесплатно (оформляет работодатель)", en: "Free (Employer Files)" },
+          eligibility: { uz: "16+ yosh (15+ yosh ota-ona roziligi bilan)", ru: "16+ лет (15+ с согласия)", en: "Age 16+ (15+ with consent)" },
+          output: { uz: "my.mehnat.uz elektron staj", ru: "Электронный стаж в my.mehnat.uz", en: "Verified my.mehnat.uz Record" }
+        },
+        guards: [
+          {
+            title: { uz: "Shartnomani birinchi kundan my.mehnat.uz da tekshiring", ru: "Проверьте договор в my.mehnat.uz с 1-го дня", en: "Verify Contract in my.mehnat.uz on Day 1" },
+            desc: { uz: "Agar ish beruvchi shartnomani elektron tizimga kiritmasa, pensiya staji va ta'til puli yozilmaydi.", ru: "Если работодатель не внёс договор в систему, стаж и отпускные не начисляются.", en: "If an employer fails to log your contract digitally, pension service and paid leave do not accrue." }
+          },
+          {
+            title: { uz: "Sinov muddati 3 oydan oshmasligi kerak", ru: "Испытательный срок не более 3 месяцев", en: "Probation Cannot Exceed 3 Months" },
+            desc: { uz: "O'zbekiston Mehnat kodeksiga ko'ra oddiy xodimlar uchun sinov muddati ko'pi bilan 3 oy bo'ladi.", ru: "По Трудовому кодексу РУз испытательный срок для большинства должностей не превышает 3 месяцев.", en: "Under Uzbekistan's Labor Code, standard probation periods are capped at 3 months." }
+          },
+          {
+            title: { uz: "Ishga joylashish uchun hech kimga pul bermang", ru: "Не платите посредникам за трудоустройство", en: "Never Pay Job Placement Brokers" },
+            desc: { uz: "Davlat xizmatiga kirish vacancy.argos.uz orqali, xususiy sektor esa to'g'ridan-to'g'ri bepul amalga oshiriladi.", ru: "Поступление на госслужбу проходит через vacancy.argos.uz, а в частный сектор — напрямую и бесплатно.", en: "Civil service hiring runs transparently via vacancy.argos.uz, and private hiring is always free." }
+          }
+        ],
+        steps: [
+          {
+            title: {
+              uz: "PINFL va diplom/sertifikat ma'lumotlarini ish beruvchiga taqdim etish",
+              ru: "Передача ПИНФЛ и диплома работодателю",
+              en: "Provide PINFL & Credentials to Employer"
+            },
+            plain: {
+              uz: "Qog'oz mehnat daftarchasi talab qilinmaydi — kadrlar bo'limi PINFL orqali my.mehnat.uz da ochadi.",
+              ru: "Бумажная трудовая книжка не нужна — отдел кадров оформляет запись по ПИНФЛ в my.mehnat.uz.",
+              en: "Paper labor books are no longer required — HR registers your record via PINFL in my.mehnat.uz."
+            },
+            jargon: ["PINFL", "my.mehnat.uz"]
+          },
+          {
+            title: {
+              uz: "my.gov.uz orqali mehnat daftarchasidan ko'chirmani tekshirish",
+              ru: "Проверка выписки из трудовой на my.gov.uz",
+              en: "Verify Labor Record Extract on my.gov.uz"
+            },
+            plain: {
+              uz: "OneID bilan kiring va «Elektron mehnat daftarchasidan ko'chirma» xizmatida lavozim va sanani ko'ring.",
+              ru: "Войдите через OneID и проверьте должность и дату приёма в выписке из электронной трудовой.",
+              en: "Sign in with OneID and confirm your job title and start date in the Digital Labor Extract."
+            },
+            jargon: ["OneID", "my.mehnat.uz"]
+          },
+          {
+            title: {
+              uz: "Har oylik INPS (0.1%) jamg'arma tushumlarini kuzatish",
+              ru: "Контроль ежемесячных отчислений ИНПС (0.1%)",
+              en: "Monitor Monthly Pension Accruals (INPS)"
+            },
+            plain: {
+              uz: "Xalq banki yoki my.gov.uz orqali oylik maoshdan pensiya jamg'armasiga pul o'tayotganini tekshiring.",
+              ru: "Проверяйте через my.gov.uz или Народный банк, что работодатель перечисляет взносы с зарплаты.",
+              en: "Check via my.gov.uz or Xalq Banki that payroll pension contributions are deposited monthly."
+            },
+            jargon: ["OneID"]
+          }
+        ],
+        faqs: [
+          {
+            q: { uz: "Ish beruvchi shartnoma tuzishdan bosh tortsa qayerga murojaat qilinadi?", ru: "Куда обратиться, если работодатель не оформляет договор?", en: "Where do I report an employer refusing a contract?" },
+            a: { uz: "Mehnat inspeksiyasining 1176 ishonch telefoniga yoki my.gov.uz orqali murojaat yuborishingiz mumkin.", ru: "Обратитесь на горячую линию Трудовой инспекции 1176 или подайте обращение через my.gov.uz.", en: "Call the Labor Inspectorate hotline at 1176 or file a report online via my.gov.uz." }
+          },
+          {
+            q: { uz: "Talaba kunduzgi ta'limda o'qib rasmiy ishlay oladimi?", ru: "Может ли студент очного отделения работать официально?", en: "Can full-time university students work formally?" },
+            a: { uz: "Ha, darsdan bo'sh vaqtda 0.5 stavka (haftasiga 20 soatgacha) rasmiy mehnat shartnomasi bilan ishlash mumkin.", ru: "Да, в свободное от учёбы время разрешено работать официально на 0.5 ставки (до 20 часов в неделю).", en: "Yes, full-time students can legally work part-time (up to 20 hours/week) under a formal contract." }
+          }
+        ]
+      }
+    };
 
     // All 14 Regions of Uzbekistan
     const allRegions = [
@@ -1433,7 +2117,7 @@
           },
           income: {
             uz: "Tibbiyot xodimlari uchun malaka toifasi ustamalari; ehtiyojmand oilalar uchun bolalar nafaqasi va moddiy yordam.",
-            ru: "Надбавки за квалификационную категорию для медиков; детские пособия и матпомощь для нуждающихся семей.",
+            ru: "Надбавки за квалификационную категорию для медиков; детские пособия и матпощь для нуждающихся семей.",
             en: "Qualification grade bonuses for health workers; child allowances and targeted aid for eligible families."
           },
           roles: {
@@ -1877,8 +2561,18 @@
         navPath: "1. Yo'nalish",
         navCareer: "Kasb tanlash",
         navRoadmap: "2. Yo'l xaritasi",
+        navClearPath: "ClearPath · Hujjatlar",
         navAi: "3. AI Maslahatchi",
         navQa: "4. Savol-Javob",
+        cpTag: "CLEARPATH · SODDA TILDAGI HUJJATLAR VA BYUROKRATIYA NAVIGATORI",
+        cpTitle: "Rasmiylashtirish va Hujjatlar Yo'riqnomasi",
+        cpSubtitle: "Murakkab rasmiy atamalarni oddiy tilda tushuning, vaziyatingizga mos qadamlarni filtrlang va xatolar tufayli rad javobi olishning oldini oling.",
+        cpGuardTitle: "Xatolarning Oldini Olish (Rad Javobi Sabablari)",
+        cpGuardHint: "Ariza topshirishdan oldin tekshiring",
+        cpTimelineHeading: "Bosqichma-bosqich oddiy tildagi harakatlar rejasi",
+        cpJargonTip: "Sariq chiziqli so'zlarni bosing →",
+        cpDecoderTitle: "📖 Rasmiy Atamalar Tarjimoni",
+        cpFaqTitle: "❓ \"Agar shunday bo'lsa-chi?\" (Yechimlar)",
         heroJumpBtn: "Ish maydoniga o'tish",
         stepperBlock1Title: "1-Bosqich: Yo'nalish va hududni tanlang",
         stepperBlock1Sub: "Avval faoliyat turini belgilang, so'ngra 2-bosqich ochiladi",
@@ -1983,8 +2677,18 @@
         navPath: "1. Направление",
         navCareer: "Выбор дела",
         navRoadmap: "2. Дорожная карта",
+        navClearPath: "ClearPath · Документы",
         navAi: "3. ИИ-Советник",
         navQa: "4. Вопрос-Ответ",
+        cpTag: "CLEARPATH · НАВИГАТОР ДОКУМЕНТОВ И ПРОЦЕДУР ПРОСТЫМ ЯЗЫКОМ",
+        cpTitle: "Оформление и Инструкции по Документам",
+        cpSubtitle: "Перевод официальных терминов на простой язык, фильтрация шагов под вашу ситуацию и защита от частых причин отказа.",
+        cpGuardTitle: "Профилактика Ошибок (Частые Причины Отказа)",
+        cpGuardHint: "Проверьте перед подачей заявки",
+        cpTimelineHeading: "Пошаговый план действий простым языком",
+        cpJargonTip: "Нажмите на подчёркнутые термины →",
+        cpDecoderTitle: "📖 Переводчик Официальных Терминов",
+        cpFaqTitle: "❓ «А что если?..» (Решения)",
         heroJumpBtn: "К рабочему разделу",
         stepperBlock1Title: "Этап 1: Выберите направление и регион",
         stepperBlock1Sub: "Сначала выберите сферу деятельности, затем откроется 2-й этап",
@@ -2089,8 +2793,18 @@
         navPath: "1. Path",
         navCareer: "Career Guide",
         navRoadmap: "2. Roadmap",
+        navClearPath: "ClearPath · Civic Guide",
         navAi: "3. AI Advisor",
         navQa: "4. Q&A Board",
+        cpTag: "CLEARPATH · PLAIN-LANGUAGE CIVIC & BUREAUCRACY NAVIGATOR",
+        cpTitle: "Documents & Official Procedures Navigator",
+        cpSubtitle: "Decode official jargon into everyday language, filter steps for your exact situation, and prevent common rejection mistakes.",
+        cpGuardTitle: "Preventable Error Guard (Top Rejection Traps)",
+        cpGuardHint: "Verify before submitting",
+        cpTimelineHeading: "Step-by-step plain-language action timeline",
+        cpJargonTip: "Click underlined terms →",
+        cpDecoderTitle: "📖 Plain-Language Jargon Decoder",
+        cpFaqTitle: "❓ \"What If?\" Troubleshooting",
         heroJumpBtn: "Jump to workspace",
         stepperBlock1Title: "Stage 1: Choose Path & Region",
         stepperBlock1Sub: "Select your activity first to reveal Stage 2",
@@ -2523,8 +3237,227 @@
       if (cautionEl) cautionEl.textContent = info.caution[currentLang];
     }
 
+    // ClearPath Connected Navigator Functions
+    function syncClearPathWithOccupation(occId) {
+      const entries = Object.entries(clearPathGuides);
+      const match = entries.find(([, cfg]) => Array.isArray(cfg.linkedOccupations) && cfg.linkedOccupations.includes(occId));
+      if (match) {
+        cpSelectedGuide = match[0];
+      }
+      renderClearPathSection();
+    }
+
+    function selectClearPathGuide(guideKey) {
+      if (!clearPathGuides[guideKey]) return;
+      cpSelectedGuide = guideKey;
+      renderClearPathSection();
+    }
+
+    function setClearPathChannel(channel) {
+      cpChannel = channel;
+      renderClearPathSection();
+    }
+
+    function setClearPathOneId(val) {
+      cpHasOneId = val;
+      renderClearPathSection();
+    }
+
+    function selectClearPathJargon(term) {
+      if (!clearPathJargonDict[term]) return;
+      cpSelectedJargon = term;
+      renderClearPathJargonBox();
+    }
+
+    function renderClearPathJargonBox() {
+      const box = document.getElementById('cp-jargon-box');
+      const pillsWrap = document.getElementById('cp-jargon-pills');
+      if (!box || !pillsWrap) return;
+
+      const def = clearPathJargonDict[cpSelectedJargon];
+      box.innerHTML = `<strong class="yd-accent-amber">${escapeHtml(cpSelectedJargon)}:</strong> ${escapeHtml(def ? def[currentLang] : '')}`;
+
+      pillsWrap.innerHTML = Object.keys(clearPathJargonDict).map(term => {
+        const active = term === cpSelectedJargon;
+        return `
+          <button
+            type="button"
+            onclick="selectClearPathJargon('${escapeJsSingleQuote(term)}')"
+            class="${active ? 'yd-btn-primary' : 'yd-btn-secondary'} px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition cursor-pointer"
+          >
+            ${escapeHtml(term)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderClearPathSection() {
+      const guide = clearPathGuides[cpSelectedGuide] || clearPathGuides.self_employed;
+      const tabsWrap = document.getElementById('cp-guide-tabs');
+      const summaryWrap = document.getElementById('cp-summary-grid');
+      const togglesWrap = document.getElementById('cp-situation-toggles');
+      const guardWrap = document.getElementById('cp-guard-grid');
+      const stepsWrap = document.getElementById('cp-timeline-steps');
+      const faqWrap = document.getElementById('cp-faq-list');
+
+      if (!tabsWrap || !summaryWrap || !togglesWrap || !guardWrap || !stepsWrap || !faqWrap) return;
+
+      tabsWrap.innerHTML = Object.entries(clearPathGuides).map(([key, item]) => {
+        const active = key === cpSelectedGuide;
+        return `
+          <button
+            type="button"
+            onclick="selectClearPathGuide('${key}')"
+            class="${active ? 'yd-btn-primary' : 'yd-btn-secondary'} px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer"
+          >
+            ${escapeHtml(item.tabLabel[currentLang])}
+          </button>
+        `;
+      }).join('');
+
+      const labels = currentLang === 'ru'
+        ? { time: 'Срок', cost: 'Стоимость', elig: 'Кто может', out: 'Результат' }
+        : currentLang === 'en'
+          ? { time: 'Total Time', cost: 'Official Cost', elig: 'Eligibility', out: 'Final Output' }
+          : { time: 'Ketadigan vaqt', cost: 'Rasmiy to\'lov', elig: 'Kimlar uchun', out: 'Yakuniy natija' };
+
+      const cardsData = [
+        { k: labels.time, v: guide.summary.time[currentLang], accent: 'yd-accent-emerald' },
+        { k: labels.cost, v: guide.summary.cost[currentLang], accent: 'yd-accent-amber' },
+        { k: labels.elig, v: guide.summary.eligibility[currentLang], accent: 'yd-text-primary' },
+        { k: labels.out, v: guide.summary.output[currentLang], accent: 'yd-accent-emerald' }
+      ];
+
+      summaryWrap.innerHTML = cardsData.map(c => `
+        <div class="yd-inset rounded-2xl border p-3.5">
+          <div class="yd-text-muted text-[10px] font-bold uppercase tracking-wider">${escapeHtml(c.k)}</div>
+          <div class="${c.accent} text-xs sm:text-sm font-extrabold mt-1">${escapeHtml(c.v)}</div>
+        </div>
+      `).join('');
+
+      const tCopy = currentLang === 'ru'
+        ? {
+            modeLabel: 'Способ подачи:',
+            online: 'Онлайн (my.gov.uz / приложение)',
+            offline: 'Центр госуслуг (ЦГУ)',
+            idLabel: 'Есть ли OneID?',
+            yes: 'Да, есть OneID',
+            no: 'Нужно создать OneID'
+          }
+        : currentLang === 'en'
+          ? {
+              modeLabel: 'Application channel:',
+              online: 'Online (my.gov.uz / App)',
+              offline: 'Public Services Center (DXM)',
+              idLabel: 'Do you have OneID?',
+              yes: 'Yes, I have OneID',
+              no: 'Need to register OneID'
+            }
+          : {
+              modeLabel: 'Topshirish usuli:',
+              online: 'Onlayn (my.gov.uz / ilova)',
+              offline: 'Davlat xizmatlari markazi (DXM)',
+              idLabel: 'OneID bormi?',
+              yes: 'Ha, OneID bor',
+              no: 'OneID ochish kerak'
+            };
+
+      togglesWrap.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="yd-text-secondary text-xs font-extrabold">${escapeHtml(tCopy.modeLabel)}</span>
+          <button type="button" onclick="setClearPathChannel('online')" class="${cpChannel === 'online' ? 'yd-btn-primary' : 'yd-btn-secondary'} px-3 py-1 rounded-xl text-xs font-bold border cursor-pointer">${escapeHtml(tCopy.online)}</button>
+          <button type="button" onclick="setClearPathChannel('offline')" class="${cpChannel === 'offline' ? 'yd-btn-primary' : 'yd-btn-secondary'} px-3 py-1 rounded-xl text-xs font-bold border cursor-pointer">${escapeHtml(tCopy.offline)}</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="yd-text-secondary text-xs font-extrabold">${escapeHtml(tCopy.idLabel)}</span>
+          <button type="button" onclick="setClearPathOneId('yes')" class="${cpHasOneId === 'yes' ? 'yd-btn-primary' : 'yd-btn-secondary'} px-3 py-1 rounded-xl text-xs font-bold border cursor-pointer">${escapeHtml(tCopy.yes)}</button>
+          <button type="button" onclick="setClearPathOneId('no')" class="${cpHasOneId === 'no' ? 'yd-btn-primary' : 'yd-btn-secondary'} px-3 py-1 rounded-xl text-xs font-bold border cursor-pointer">${escapeHtml(tCopy.no)}</button>
+        </div>
+      `;
+
+      guardWrap.innerHTML = guide.guards.map((g, i) => `
+        <div class="yd-inset rounded-xl border p-3 space-y-1">
+          <div class="yd-accent-amber text-xs font-extrabold">${i + 1}. ${escapeHtml(g.title[currentLang])}</div>
+          <p class="yd-text-secondary text-[11px] leading-relaxed">${escapeHtml(g.desc[currentLang])}</p>
+        </div>
+      `).join('');
+
+      const dynamicSteps = [];
+      if (cpHasOneId === 'no') {
+        dynamicSteps.push({
+          title: currentLang === 'ru'
+            ? 'Предварительный шаг: Бесплатная регистрация на id.egov.uz (OneID)'
+            : currentLang === 'en'
+              ? 'Pre-Step: Register Free on id.egov.uz (OneID)'
+              : 'Oldindan qadam: id.egov.uz saytida bepul OneID ochish',
+          plain: currentLang === 'ru'
+            ? 'Укажите ПИНФЛ, серию паспорта/ID-карты и личный номер телефона — аккаунт OneID активируется за 2 минуты.'
+            : currentLang === 'en'
+              ? 'Enter your PINFL, ID card/passport number, and personal phone number — your OneID activates in 2 minutes.'
+              : 'PINFL, ID-karta/pasport seriyasi va o\'z nomingizdagi telefon raqamini kiriting — OneID 2 daqiqada ochiladi.',
+          jargon: ['PINFL', 'OneID']
+        });
+      }
+
+      guide.steps.forEach(s => {
+        let plainText = s.plain[currentLang];
+        if (cpChannel === 'offline') {
+          const dxmNote = currentLang === 'ru'
+            ? ' (При обращении в ЦГУ возьмите оригинал ID-карты/паспорта — оператор заполнит анкету за вас).'
+            : currentLang === 'en'
+              ? ' (If visiting a Public Services Center in person, bring your physical ID card/passport — an operator fills the form for you).'
+              : ' (DXM markaziga borsangiz, asl ID-karta/pasportni oling — operator arizani siz uchun to\'ldirib beradi).';
+          plainText += dxmNote;
+        }
+        dynamicSteps.push({
+          title: s.title[currentLang],
+          plain: plainText,
+          jargon: s.jargon || []
+        });
+      });
+
+      stepsWrap.innerHTML = dynamicSteps.map((step, idx) => {
+        const jargonButtons = step.jargon.map(term => `
+          <button type="button" onclick="selectClearPathJargon('${escapeJsSingleQuote(term)}')" class="cp-jargon-term text-[11px]">
+            ${escapeHtml(term)}
+          </button>
+        `).join(' ');
+
+        return `
+          <div class="yd-inset rounded-2xl border p-4 flex items-start gap-3.5">
+            <span class="yd-btn-primary w-7 h-7 rounded-xl text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="space-y-1 flex-1">
+              <div class="yd-text-primary text-xs sm:text-sm font-extrabold">${escapeHtml(step.title)}</div>
+              <p class="yd-text-secondary text-xs leading-relaxed">${escapeHtml(step.plain)}</p>
+              ${jargonButtons ? `<div class="pt-1 flex flex-wrap items-center gap-2"><span class="yd-text-muted text-[10px] font-bold uppercase">Atamalar:</span>${jargonButtons}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      faqWrap.innerHTML = guide.faqs.map(item => `
+        <details class="yd-surface rounded-xl border p-3 text-xs">
+          <summary class="yd-text-primary font-extrabold cursor-pointer">${escapeHtml(item.q[currentLang])}</summary>
+          <p class="yd-text-secondary mt-2 leading-relaxed">${escapeHtml(item.a[currentLang])}</p>
+        </details>
+      `).join('');
+
+      renderClearPathJargonBox();
+    }
+
+    // Keep the CSS variable --yd-header-h equal to the real sticky header height (it wraps on narrow screens)
+    function syncHeaderHeight() {
+      const header = document.querySelector('header.yd-header');
+      if (!header) return;
+      const h = Math.ceil(header.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--yd-header-h', `${h}px`);
+    }
+
     // Initialize Application Safely
     function initApp() {
+      syncHeaderHeight();
+      window.addEventListener('resize', syncHeaderHeight);
+      window.addEventListener('orientationchange', syncHeaderHeight);
       try {
         const savedTheme = localStorage.getItem('yoldosh_theme_mode_v1');
         if (savedTheme && ['white', 'dark', 'choco'].includes(savedTheme)) {
@@ -2534,6 +3467,7 @@
         currentTheme = 'dark';
       }
 
+      syncProgressWithOccupation(selectedOccupation);
       setThemeMode(currentTheme);
       populateRegionSelect();
       renderOccupationCards();
@@ -2541,6 +3475,7 @@
       renderCareerPriorityTabs();
       renderCareerTrackCards();
       renderRoadmapAndDocs();
+      syncClearPathWithOccupation(selectedOccupation);
       updateStageSummaryBanners();
       resetAiChat();
       calculateTaxAndNet();
@@ -2548,6 +3483,27 @@
       renderQaPosts();
       setup3dDandelionHero();
       updateHeroCopyByScroll(0);
+      handleHashNavigation();
+    }
+
+    // Direct URL hash navigation into Stage 2 (#roadmap-section, #clearpath-navigator-section, etc.)
+    function handleHashNavigation() {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (!hash) return;
+
+      let targetId = hash;
+      try { targetId = decodeURIComponent(hash); } catch (err) { /* keep raw hash */ }
+
+      const stage2 = document.getElementById('workspace-stage-2');
+      const target = document.getElementById(targetId);
+      if (!stage2 || !target) return;
+      if (target !== stage2 && !stage2.contains(target)) return;
+
+      unlockStageTwo(false);
+      // Small delay so the unlocked layout (max-height: none) is painted before measuring the scroll position
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 140);
     }
 
     // Switch Language (O'Z / RU / EN)
@@ -2586,6 +3542,7 @@
       renderCareerPriorityTabs();
       renderCareerTrackCards();
       renderRoadmapAndDocs();
+      renderClearPathSection();
       updateStageSummaryBanners();
       renderQuickPrompts();
       calculateTaxAndNet();
@@ -2601,6 +3558,7 @@
       if (recBox && !recBox.classList.contains('hidden')) {
         applyCareerRecommendation(false);
       }
+      syncHeaderHeight();
 
       const completionModal = document.getElementById('completion-modal');
       if (completionModal && !completionModal.classList.contains('hidden')) {
@@ -2661,11 +3619,11 @@
       if (!roadmaps[occId]) return;
       selectedOccupation = occId;
       selectedGoalIdx = 0;
-      completedSteps = new Set();
-      completedDocs = new Set();
+      syncProgressWithOccupation(occId);
       renderOccupationCards();
       renderGoalPills();
       renderRoadmapAndDocs();
+      syncClearPathWithOccupation(occId);
       updateStageSummaryBanners();
 
       if (revealAndScroll) {
@@ -2781,13 +3739,23 @@
       const reasonEl = document.getElementById('career-rec-reason');
 
       if (occ && box && titleEl && reasonEl) {
-        titleEl.textContent = occ.title[currentLang];
+        const regimeText = occ.workInfo && occ.workInfo.regime ? occ.workInfo.regime[currentLang] : '';
+        titleEl.textContent = regimeText ? `${occ.title[currentLang]} · ${regimeText}` : occ.title[currentLang];
         reasonEl.textContent = currentLang === 'ru'
           ? `Выбранное направление «${occ.title.ru}» активировано в дорожной карте ниже.`
           : currentLang === 'en'
             ? `"${occ.title.en}" has been selected in your roadmap below.`
             : `"${occ.title.uz}" yo'nalishi tanlandi va pastdagi yo'l xaritasi yangilandi.`;
         box.classList.remove('hidden');
+      }
+
+      // Only when triggered by the button (shouldSelect === true): make sure Stage 2 is open and go straight to the roadmap
+      if (shouldSelect) {
+        unlockStageTwo(false);
+        setTimeout(() => {
+          const roadmapEl = document.getElementById('roadmap-section');
+          if (roadmapEl) roadmapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
       }
     }
 
@@ -2892,13 +3860,15 @@
       const data = roadmaps[selectedOccupation];
       if (!data || !Array.isArray(data.steps) || stepIndex < 0 || stepIndex >= data.steps.length) return;
 
-      const nextSet = new Set(completedSteps);
+      syncProgressWithOccupation(selectedOccupation);
+      const nextSet = new Set(completedStepsByOcc[selectedOccupation]);
       if (nextSet.has(stepIndex)) {
         nextSet.delete(stepIndex);
       } else {
         nextSet.add(stepIndex);
       }
-      completedSteps = nextSet;
+      completedStepsByOcc[selectedOccupation] = nextSet;
+      syncProgressWithOccupation(selectedOccupation);
       renderRoadmapAndDocs();
     }
 
@@ -3000,155 +3970,176 @@
       const goal = data.goals[selectedGoalIdx] || data.goals[0];
       const nextSteps = getNextActionsForCurrentLang();
 
-      const summaryText = [
+      const summaryLines = [
         `Yo'ldosh — ${occ.title[currentLang]} (${reg.label[currentLang]})`,
         `${i18n[currentLang].resultGoalLabel} ${goal[currentLang]}`,
         `${i18n[currentLang].resultSummaryDocs}: ${completedDocs.size}/${data.docs.length}`,
+        `4 / 4:`,
+        ...data.steps.map((s, idx) => `  ${idx + 1}. ${s.title[currentLang]}`),
         `${i18n[currentLang].resultNextStepsTitle}`,
-        ...nextSteps.map((s, i) => `${i + 1}. ${s}`),
-        `${i18n[currentLang].officialPortalsLabel} ${data.portals.map(p => p.name).join(', ')}`
+        ...nextSteps.map((n, idx) => `  - ${n}`)
       ].join('\n');
 
-      let copied = false;
-      try {
-        const tempArea = document.createElement('textarea');
-        tempArea.value = summaryText;
-        tempArea.setAttribute('readonly', '');
-        tempArea.style.position = 'fixed';
-        tempArea.style.opacity = '0';
-        document.body.appendChild(tempArea);
-        tempArea.select();
-        copied = document.execCommand('copy');
-        document.body.removeChild(tempArea);
-      } catch (err) {
-        copied = false;
-      }
-
-      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summaryText).catch(() => {});
-      }
-
       const feedback = document.getElementById('res-copy-feedback');
-      feedback.textContent = i18n[currentLang].copiedSuccess;
-      feedback.classList.remove('hidden');
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(summaryLines).then(() => {
+          feedback.textContent = i18n[currentLang].copiedSuccess;
+          feedback.classList.remove('hidden');
+        }).catch(() => {
+          feedback.textContent = summaryLines;
+          feedback.classList.remove('hidden');
+        });
+      } else {
+        feedback.textContent = summaryLines;
+        feedback.classList.remove('hidden');
+      }
     }
 
     function toggleDocCheck(idx) {
-      if (completedDocs.has(idx)) completedDocs.delete(idx);
-      else completedDocs.add(idx);
+      const docIndex = Number(idx);
+      const data = roadmaps[selectedOccupation];
+      if (!data || !Array.isArray(data.docs) || docIndex < 0 || docIndex >= data.docs.length) return;
+
+      syncProgressWithOccupation(selectedOccupation);
+      const nextDocs = new Set(completedDocsByOcc[selectedOccupation]);
+      if (nextDocs.has(docIndex)) {
+        nextDocs.delete(docIndex);
+      } else {
+        nextDocs.add(docIndex);
+      }
+      completedDocsByOcc[selectedOccupation] = nextDocs;
+      syncProgressWithOccupation(selectedOccupation);
       renderRoadmapAndDocs();
     }
 
-    // AI Advisor Functions
+    // AI Advisor Chat Functions
     function resetAiChat() {
-      const greeting = currentLang === 'ru'
-        ? "Здравствуйте! Задайте вопрос по выбранному направлению, госуслугам, документам, налогам или следующим шагам."
-        : currentLang === 'en'
-          ? "Hello! Ask a question about your selected path, public services, documents, taxes, or next steps."
-          : "Assalomu alaykum! Tanlagan yo'nalishingiz, davlat xizmatlari, hujjatlar, soliq yoki keyingi qadamlar bo'yicha savol bering.";
-
-      aiMessages = [{ role: 'assistant', text: greeting }];
-      renderAiMessages();
+      const intro = {
+        uz: "Assalomu alaykum! Men Yo'ldosh AI Maslahatchiman. Tanlangan yo'nalish, hujjatlar, rasmiy portallar yoki soliq kalkulyatori bo'yicha savol bering.",
+        ru: "Здравствуйте! Я ИИ-Советник Yo'ldosh. Спросите о выбранном пути, документах, официальных порталах или расчёте налогов.",
+        en: "Hello! I am Yo'ldosh AI Advisor. Ask about your chosen path, documents, official portals, or tax calculations."
+      };
+      aiMessages = [{ role: 'ai', text: intro[currentLang] }];
+      renderAiChat();
       renderQuickPrompts();
     }
 
     function renderQuickPrompts() {
-      const container = document.getElementById('ai-quick-prompts');
-      if (!container) return;
-      container.innerHTML = quickPrompts[currentLang].map(prompt => `
+      const box = document.getElementById('ai-quick-prompts');
+      if (!box) return;
+      box.innerHTML = quickPrompts[currentLang].map(prompt => `
         <button
           type="button"
-          onclick="askQuickPrompt('${escapeJsSingleQuote(prompt)}')"
-          class="yd-btn-secondary px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition text-left cursor-pointer"
+          onclick="sendQuickPrompt('${escapeJsSingleQuote(prompt)}')"
+          class="yd-btn-secondary text-left text-[11px] font-semibold px-2.5 py-1.5 rounded-xl border transition cursor-pointer"
         >
           ${escapeHtml(prompt)}
         </button>
       `).join('');
     }
 
-    function askQuickPrompt(text) {
-      submitAiQuestion(text);
+    function sendQuickPrompt(text) {
+      aiMessages.push({ role: 'user', text });
+      aiMessages.push({ role: 'ai', text: generateLocalAiAnswer(text) });
+      renderAiChat();
     }
 
-    function handleAiSubmit(e) {
-      e.preventDefault();
+    function handleAiSubmit(event) {
+      event.preventDefault();
       const input = document.getElementById('ai-chat-input');
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
-      submitAiQuestion(text);
+      sendQuickPrompt(text);
     }
 
-    function submitAiQuestion(text) {
-      aiMessages.push({ role: 'user', text });
-      const reply = generateLocalAiAnswer(text);
-      aiMessages.push({ role: 'assistant', text: reply });
-      renderAiMessages();
-    }
-
-    function renderAiMessages() {
+    function renderAiChat() {
       const container = document.getElementById('ai-chat-messages');
       if (!container) return;
-      container.innerHTML = aiMessages.map(m => {
-        const isUser = m.role === 'user';
-        return `
-          <div class="${isUser ? 'yd-surface-elevated ml-6 ring-1 ring-emerald-400/40' : 'yd-inset mr-4'} rounded-2xl border p-3.5 text-xs sm:text-sm leading-relaxed">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1 ${isUser ? 'yd-accent-emerald' : 'yd-accent-amber'}">
-              ${isUser ? (currentLang === 'ru' ? 'Вы' : currentLang === 'en' ? 'You' : 'Siz') : "Yo'ldosh AI"}
+      container.innerHTML = aiMessages.map(msg => {
+        if (msg.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="yd-btn-primary max-w-[85%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs sm:text-sm font-bold leading-relaxed shadow-xs">
+                ${escapeHtml(msg.text)}
+              </div>
             </div>
-            <div class="yd-text-primary">${escapeHtml(m.text)}</div>
+          `;
+        }
+        return `
+          <div class="flex justify-start">
+            <div class="yd-inset yd-text-secondary max-w-[90%] rounded-2xl rounded-tl-sm border px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">
+              ${escapeHtml(msg.text)}
+            </div>
           </div>
         `;
       }).join('');
       container.scrollTop = container.scrollHeight;
     }
 
-    // 2026 Net Salary & Tax Calculator
+    // 2026 Salary & Tax Calculator
     function calculateTaxAndNet() {
       const grossInput = document.getElementById('calc-gross-input');
       const regimeSelect = document.getElementById('calc-regime-select');
       if (!grossInput || !regimeSelect) return;
 
-      const grossRaw = parseFloat(grossInput.value) || 0;
-      const gross = Math.max(0, grossRaw);
+      const gross = Math.max(0, Number(grossInput.value) || 0);
       const regime = regimeSelect.value;
 
       let tax = 0;
       let inps = 0;
+      let inpsNote = '';
+      const currencyUnit = currentLang === 'ru' ? 'сум' : currentLang === 'en' ? 'UZS' : "so'm";
 
       if (regime === 'standard12') {
         tax = Math.round(gross * 0.12);
         inps = Math.round(gross * 0.001);
+        inpsNote = `${formatNum(inps)} ${currencyUnit} (0.1% INPS)`;
       } else if (regime === 'itpark75') {
         tax = Math.round(gross * 0.075);
         inps = Math.round(gross * 0.001);
+        inpsNote = `${formatNum(inps)} ${currencyUnit} (0.1% INPS)`;
       } else if (regime === 'self0') {
         tax = 0;
         inps = 0;
+        inpsNote = currentLang === 'ru'
+          ? `0 ${currencyUnit} (минимум 1 БРВ в год для стажа)`
+          : currentLang === 'en'
+            ? `0 ${currencyUnit} (min 1 BCV/year for pension record)`
+            : `0 ${currencyUnit} (staj uchun yiliga min. 1 BHM)`;
       } else if (regime === 'yatt4') {
         tax = Math.round(gross * 0.04);
         inps = 0;
+        inpsNote = currentLang === 'ru'
+          ? 'Отдельно соцналог ИП'
+          : currentLang === 'en'
+            ? 'Separate YaTT social tax'
+            : "Alohida YaTT ijtimoiy solig'i";
       }
 
       const net = Math.max(0, gross - tax);
-      const currencyWord = currentLang === 'ru' ? 'сум' : currentLang === 'en' ? 'UZS' : "so'm";
-      const inpsSuffix = currentLang === 'ru' ? 'в т.ч. 0.1% ИНПС' : currentLang === 'en' ? 'incl. 0.1% INPS' : '0.1% INPS';
 
-      document.getElementById('calc-tax-out').textContent = `${formatNumber(tax)} ${currencyWord}`;
-      document.getElementById('calc-inps-out').textContent = `${formatNumber(inps)} ${currencyWord} (${inpsSuffix})`;
-      document.getElementById('calc-net-out').textContent = `${formatNumber(net)} ${currencyWord}`;
+      document.getElementById('calc-tax-out').textContent = `${formatNum(tax)} ${currencyUnit}`;
+      document.getElementById('calc-inps-out').textContent = inpsNote;
+      document.getElementById('calc-net-out').textContent = `${formatNum(net)} ${currencyUnit}`;
     }
 
-    function formatNumber(num) {
+    function formatNum(num) {
       return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
 
-    // Real-Users-Only Community Q&A Storage & Rendering (Starts Empty, Zero Fake People or Dummy Posts)
+    // Real-Users-Only Community Q&A Board (Starts Empty, Zero Pre-Seeded Posts or Fake Names)
+    const QA_STORAGE_KEY = 'yoldosh_real_users_qa_v1';
+
     function loadQaPosts() {
       try {
-        const raw = localStorage.getItem('yoldosh_real_qa_posts_v2');
-        qaPosts = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(qaPosts)) qaPosts = [];
+        const raw = localStorage.getItem(QA_STORAGE_KEY);
+        if (!raw) {
+          qaPosts = [];
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        qaPosts = Array.isArray(parsed) ? parsed : [];
       } catch (err) {
         qaPosts = [];
       }
@@ -3156,14 +4147,14 @@
 
     function saveQaPosts() {
       try {
-        localStorage.setItem('yoldosh_real_qa_posts_v2', JSON.stringify(qaPosts));
+        localStorage.setItem(QA_STORAGE_KEY, JSON.stringify(qaPosts));
       } catch (err) {
-        // Ignore storage quota errors safely
+        // Ignore storage errors safely
       }
     }
 
-    function handleQaPostSubmit(e) {
-      e.preventDefault();
+    function handleQaPostSubmit(event) {
+      event.preventDefault();
       const authorInput = document.getElementById('qa-author-input');
       const typeSelect = document.getElementById('qa-type-select');
       const bodyInput = document.getElementById('qa-body-input');
@@ -3171,16 +4162,16 @@
       const body = bodyInput.value.trim();
       if (!body) return;
 
-      const defaultAnon = currentLang === 'ru' ? 'Участник' : currentLang === 'en' ? 'Visitor' : 'Ishtirokchi';
-      const author = authorInput.value.trim() || defaultAnon;
-      const entryType = typeSelect.value === 'answer' ? 'answer' : 'question';
+      const defaultAuthor = currentLang === 'ru' ? 'Участник' : currentLang === 'en' ? 'Member' : 'Ishtirokchi';
+      const author = authorInput.value.trim() || defaultAuthor;
+      const type = typeSelect.value === 'answer' ? 'answer' : 'question';
 
       const newPost = {
         id: 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
         author,
-        entryType,
+        type,
         body,
-        createdAt: new Date().toISOString(),
+        createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         replies: []
       };
 
@@ -3190,66 +4181,11 @@
       renderQaPosts();
     }
 
-    function renderQaPosts() {
-      const container = document.getElementById('qa-posts-list');
-      if (!container) return;
-
-      if (!qaPosts.length) {
-        const emptyHint = currentLang === 'ru'
-          ? 'Пока записей нет. Напишите первый вопрос или ответ выше.'
-          : currentLang === 'en'
-            ? 'No entries yet. Write the first question or answer above.'
-            : "Hozircha yozuvlar yo'q. Birinchi savol yoki javobni yuqorida yozing.";
-        container.innerHTML = `
-          <div class="yd-inset yd-text-muted rounded-2xl border border-dashed p-6 text-center text-xs sm:text-sm">
-            ${escapeHtml(emptyHint)}
-          </div>
-        `;
-        return;
-      }
-
-      const qBadge = currentLang === 'ru' ? 'Вопрос' : currentLang === 'en' ? 'Question' : 'Savol';
-      const aBadge = currentLang === 'ru' ? 'Ответ / Опыт' : currentLang === 'en' ? 'Answer / Experience' : 'Javob / Tajriba';
-      const replyBtnText = currentLang === 'ru' ? 'Ответить' : currentLang === 'en' ? 'Reply' : 'Javob yozish';
-
-      container.innerHTML = qaPosts.map(post => {
-        const isAnswer = post.entryType === 'answer';
-        const repliesHtml = (post.replies || []).map(rep => `
-          <div class="yd-surface mt-2.5 ml-4 sm:ml-6 rounded-xl border p-3 text-xs">
-            <div class="yd-accent-emerald font-extrabold mb-1">${escapeHtml(rep.author)}</div>
-            <p class="yd-text-secondary leading-relaxed whitespace-pre-line">${escapeHtml(rep.body)}</p>
-          </div>
-        `).join('');
-
-        return `
-          <article class="yd-inset rounded-2xl border p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="yd-text-primary text-xs sm:text-sm font-extrabold">${escapeHtml(post.author)}</span>
-                <span class="yd-btn-secondary px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border">
-                  ${isAnswer ? aBadge : qBadge}
-                </span>
-              </div>
-              <button
-                type="button"
-                onclick="openReplyModal('${post.id}')"
-                class="yd-btn-secondary px-3 py-1 rounded-xl border text-[11px] font-bold transition cursor-pointer"
-              >
-                ${replyBtnText} (${(post.replies || []).length})
-              </button>
-            </div>
-            <p class="yd-text-secondary text-xs sm:text-sm leading-relaxed whitespace-pre-line">${escapeHtml(post.body)}</p>
-            ${repliesHtml}
-          </article>
-        `;
-      }).join('');
-    }
-
     function openReplyModal(postId) {
-      const target = qaPosts.find(p => p.id === postId);
-      if (!target) return;
+      const post = qaPosts.find(p => p.id === postId);
+      if (!post) return;
       activeReplyPostId = postId;
-      document.getElementById('reply-target-preview').textContent = `${target.author}: ${target.body}`;
+      document.getElementById('reply-target-preview').textContent = `${post.author}: ${post.body}`;
       document.getElementById('reply-body-input').value = '';
       document.getElementById('reply-modal').classList.remove('hidden');
     }
@@ -3259,26 +4195,25 @@
       document.getElementById('reply-modal').classList.add('hidden');
     }
 
-    function handleReplySubmit(e) {
-      e.preventDefault();
+    function handleReplySubmit(event) {
+      event.preventDefault();
       if (!activeReplyPostId) return;
       const post = qaPosts.find(p => p.id === activeReplyPostId);
       if (!post) return;
 
-      const authorInput = document.getElementById('reply-author-input');
-      const bodyInput = document.getElementById('reply-body-input');
-      const body = bodyInput.value.trim();
-      if (!body) return;
+      const replyAuthorInput = document.getElementById('reply-author-input');
+      const replyBodyInput = document.getElementById('reply-body-input');
+      const replyBody = replyBodyInput.value.trim();
+      if (!replyBody) return;
 
-      const defaultAnon = currentLang === 'ru' ? 'Участник' : currentLang === 'en' ? 'Visitor' : 'Ishtirokchi';
-      const author = authorInput.value.trim() || defaultAnon;
+      const defaultAuthor = currentLang === 'ru' ? 'Участник' : currentLang === 'en' ? 'Member' : 'Ishtirokchi';
+      const replyAuthor = replyAuthorInput.value.trim() || defaultAuthor;
 
-      post.replies = post.replies || [];
       post.replies.push({
         id: 'rep_' + Date.now(),
-        author,
-        body,
-        createdAt: new Date().toISOString()
+        author: replyAuthor,
+        body: replyBody,
+        createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
 
       saveQaPosts();
@@ -3286,178 +4221,399 @@
       renderQaPosts();
     }
 
-    // 3D Luminous Dandelion-to-Iris Scroll Canvas
+    function deleteQaPost(postId) {
+      qaPosts = qaPosts.filter(p => p.id !== postId);
+      saveQaPosts();
+      renderQaPosts();
+    }
+
+    function renderQaPosts() {
+      const container = document.getElementById('qa-posts-list');
+      if (!container) return;
+
+      if (qaPosts.length === 0) {
+        const emptyText = currentLang === 'ru'
+          ? "Savol yoki savolga javobni shu yerga yozing — здесь пока нет записей. Будьте первым реальным участником."
+          : currentLang === 'en'
+            ? "Savol yoki savolga javobni shu yerga yozing — no entries yet. Be the first real user to post."
+            : "Savol yoki savolga javobni shu yerga yozing — hozircha yozuvlar yo'q. Birinchi bo'lib haqiqiy savol yoki javob qoldiring.";
+
+        container.innerHTML = `
+          <div class="yd-inset yd-text-muted rounded-2xl border border-dashed p-6 text-center text-xs sm:text-sm">
+            ${escapeHtml(emptyText)}
+          </div>
+        `;
+        return;
+      }
+
+      const replyBtnLabel = currentLang === 'ru' ? 'Ответить' : currentLang === 'en' ? 'Reply' : 'Javob yozish';
+      const deleteBtnLabel = currentLang === 'ru' ? 'Удалить' : currentLang === 'en' ? 'Delete' : "O'chirish";
+
+      container.innerHTML = qaPosts.map(post => {
+        const typeBadge = post.type === 'answer'
+          ? (currentLang === 'ru' ? 'Ответ / Опыт' : currentLang === 'en' ? 'Answer / Experience' : 'Javob / Tajriba')
+          : (currentLang === 'ru' ? 'Вопрос' : currentLang === 'en' ? 'Question' : 'Savol');
+
+        const repliesHtml = (post.replies || []).map(rep => `
+          <div class="yd-surface mt-2.5 ml-4 rounded-xl border p-3 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="yd-accent-emerald font-extrabold">${escapeHtml(rep.author)}</span>
+              <span class="yd-text-muted text-[10px]">${escapeHtml(rep.createdAt || '')}</span>
+            </div>
+            <p class="yd-text-secondary leading-relaxed">${escapeHtml(rep.body)}</p>
+          </div>
+        `).join('');
+
+        return `
+          <article class="yd-inset rounded-2xl border p-4 sm:p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="yd-text-primary text-xs sm:text-sm font-extrabold">${escapeHtml(post.author)}</span>
+                <span class="yd-btn-secondary px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border">
+                  ${escapeHtml(typeBadge)}
+                </span>
+              </div>
+              <span class="yd-text-muted text-[11px]">${escapeHtml(post.createdAt || '')}</span>
+            </div>
+
+            <p class="yd-text-primary text-xs sm:text-sm leading-relaxed whitespace-pre-line">${escapeHtml(post.body)}</p>
+
+            <div class="flex items-center gap-3 pt-1">
+              <button type="button" onclick="openReplyModal('${post.id}')" class="yd-accent-emerald hover:opacity-80 text-xs font-extrabold cursor-pointer">
+                ${escapeHtml(replyBtnLabel)}
+              </button>
+              <button type="button" onclick="deleteQaPost('${post.id}')" class="yd-text-muted hover:text-rose-400 text-xs font-bold cursor-pointer">
+                ${escapeHtml(deleteBtnLabel)}
+              </button>
+            </div>
+
+            ${repliesHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 3D Scroll-Driven Luminous Dandelion-to-Iris Hero Engine (Premium Botanical Shader Look, Exact Scroll Format)
     function setup3dDandelionHero() {
       const heroSection = document.getElementById('top');
       const canvas = document.getElementById('dandelion-canvas');
-      const stickyFrame = document.getElementById('dandelion-sticky-frame');
-      if (!heroSection || !canvas || !stickyFrame) return;
-
+      if (!heroSection || !canvas) return;
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
 
       let width = 0;
       let height = 0;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let dpr = 1;
 
       function resizeCanvas() {
-        const rect = stickyFrame.getBoundingClientRect();
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = Math.max(1, rect.width);
         height = Math.max(1, rect.height);
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
       resizeCanvas();
-      if (typeof ResizeObserver !== 'undefined') {
-        const ro = new ResizeObserver(resizeCanvas);
-        ro.observe(stickyFrame);
-      }
       window.addEventListener('resize', resizeCanvas);
 
-      const seeds = Array.from({ length: 84 }, (_, i) => {
-        const angle = (i / 84) * Math.PI * 2;
-        const ring = 0.22 + ((i * 19) % 78) / 100;
-        return {
-          angle,
-          ring,
-          speed: 0.35 + ((i * 13) % 60) / 100,
-          driftX: (((i * 29) % 100) - 50) * 4.0,
-          driftY: -50 - ((i * 17) % 160),
-          size: 1.8 + (i % 3) * 0.8
-        };
-      });
+      const seeds = [];
+      const seedCount = 132;
+      for (let i = 0; i < seedCount; i++) {
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / seedCount);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        seeds.push({
+          nx: Math.sin(phi) * Math.cos(theta),
+          ny: Math.sin(phi) * Math.sin(theta),
+          nz: Math.cos(phi),
+          driftAngle: (i * 0.6180339) * Math.PI * 2,
+          driftSpeed: 0.65 + (i % 7) * 0.13,
+          size: 1.5 + (i % 4) * 0.45,
+          filamentCount: 5 + (i % 3)
+        });
+      }
+
+      const ambientMotes = [];
+      for (let m = 0; m < 44; m++) {
+        ambientMotes.push({
+          xRatio: ((m * 0.371) % 1),
+          yRatio: ((m * 0.719) % 1),
+          radius: 0.8 + (m % 3) * 0.65,
+          speed: 0.18 + (m % 5) * 0.06,
+          phase: m * 1.17
+        });
+      }
 
       function onScroll() {
         const rect = heroSection.getBoundingClientRect();
-        const scrollable = Math.max(1, heroSection.offsetHeight - window.innerHeight);
-        const raw = (-rect.top) / scrollable;
-        scrollProgress = Math.max(0, Math.min(1, raw));
-        updateHeroCopyByScroll(scrollProgress);
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        const raw = -rect.top / scrollable;
+        const clamped = Math.max(0, Math.min(1, raw));
+        if (Math.abs(clamped - scrollProgress) > 0.001) {
+          scrollProgress = clamped;
+          updateHeroCopyByScroll(scrollProgress);
+        }
       }
 
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      function renderFrame(timeMs) {
-        const t = timeMs * 0.001;
+      function renderFrame(nowMs) {
+        const t = nowMs * 0.001;
         const p = scrollProgress;
 
-        ctx.clearRect(0, 0, width, height);
-
-        const bgGrad = ctx.createRadialGradient(
-          width * 0.55,
-          height * 0.45,
-          24,
-          width * 0.55,
-          height * 0.45,
-          Math.max(width, height) * 0.78
-        );
-        bgGrad.addColorStop(0, p > 0.5 ? 'rgba(16, 185, 129, 0.18)' : 'rgba(245, 158, 11, 0.18)');
-        bgGrad.addColorStop(0.55, 'rgba(12, 16, 24, 0.78)');
-        bgGrad.addColorStop(1, 'rgba(7, 9, 14, 1)');
+        // Deep Obsidian Luxury Backdrop Gradient
+        const bgGrad = ctx.createRadialGradient(width * 0.58, height * 0.5, 20, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+        bgGrad.addColorStop(0, '#0d1424');
+        bgGrad.addColorStop(0.55, '#080c15');
+        bgGrad.addColorStop(1, '#04060b');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
 
-        const cx = width * (0.56 + Math.sin(p * Math.PI) * 0.05);
-        const cy = height * 0.46;
-        const sway = Math.sin(t * 1.3 + p * 3.5) * 14 * (1 - p * 0.35);
-        const baseRadius = Math.min(width, height) * 0.23;
+        // Portrait (phones / tablets): centred flower in the upper part, copy sits underneath.
+        // Landscape / desktop: original layout (flower on the right).
+        const isPortrait = height > width * 1.05;
+        const cx = isPortrait ? width * 0.5 : width * 0.58;
+        const cy = isPortrait ? height * 0.3 : height * 0.51;
+        const baseRadius = isPortrait
+          ? Math.min(width * 0.27, height * 0.22)
+          : Math.min(width, height) * 0.25;
 
-        // Luminous keyhole entry
-        const keyholeScale = Math.max(0, 1 - p * 2.1);
-        if (keyholeScale > 0.02) {
-          ctx.save();
-          ctx.strokeStyle = `rgba(251, 191, 36, ${0.52 * keyholeScale})`;
-          ctx.lineWidth = 2.2;
-          const khR = Math.min(width, height) * 0.28 * (1 + (1 - keyholeScale) * 0.8);
+        // Phase 1 (p 0.04 -> 0.40): the sticks (seeds) lift off into the air.
+        // Phase 2 (p 0.40 -> 0.90): once they are gone, the flower (iris) blooms.
+        const releaseFactor = Math.min(1, Math.max(0, (p - 0.04) / 0.36));
+        const bloomFactor = Math.min(1, Math.max(0, (p - 0.40) / 0.50));
+
+        // Ambient floating gold & emerald light dust
+        for (let m = 0; m < ambientMotes.length; m++) {
+          const mote = ambientMotes[m];
+          const mx = ((mote.xRatio * width + Math.sin(t * mote.speed + mote.phase) * 28) + width) % width;
+          const my = ((mote.yRatio * height - t * 14 * mote.speed) % height + height) % height;
+          const mAlpha = 0.14 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.4 + mote.phase));
+          ctx.fillStyle = m % 2 === 0 ? `rgba(253, 224, 71, ${mAlpha})` : `rgba(52, 211, 153, ${mAlpha})`;
           ctx.beginPath();
-          ctx.arc(cx, cy - khR * 0.24, khR * 0.48, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
+          ctx.arc(mx, my, mote.radius, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        // Stem
-        ctx.save();
-        ctx.strokeStyle = 'rgba(110, 231, 183, 0.5)';
-        ctx.lineWidth = 2.4;
+        // Multi-layered Volumetric Botanical Aura
+        const auraGrad = ctx.createRadialGradient(cx, cy, baseRadius * 0.05, cx, cy, baseRadius * (2.1 + bloomFactor * 0.75));
+        auraGrad.addColorStop(0, `rgba(253, 224, 71, ${0.32 + bloomFactor * 0.18})`);
+        auraGrad.addColorStop(0.35, `rgba(52, 211, 153, ${0.18 + bloomFactor * 0.15})`);
+        auraGrad.addColorStop(0.7, `rgba(99, 102, 241, ${0.08 + bloomFactor * 0.1})`);
+        auraGrad.addColorStop(1, 'rgba(4, 6, 11, 0)');
+        ctx.fillStyle = auraGrad;
         ctx.beginPath();
-        ctx.moveTo(width * 0.53, height);
-        ctx.quadraticCurveTo(cx + sway * 0.5, (cy + height) * 0.55, cx + sway, cy);
+        ctx.arc(cx, cy, baseRadius * 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle Sacred-Geometry Halo Rings around the Blossom
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = `rgba(251, 191, 36, ${0.12 + bloomFactor * 0.14})`;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 8]);
+        ctx.rotate(t * 0.08 + p * 0.8);
+        ctx.beginPath();
+        ctx.arc(0, 0, baseRadius * (1.28 + bloomFactor * 0.35), 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(52, 211, 153, ${0.1 + bloomFactor * 0.14})`;
+        ctx.rotate(-t * 0.14 - p * 1.1);
+        ctx.beginPath();
+        ctx.arc(0, 0, baseRadius * (1.58 + bloomFactor * 0.42), 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
 
-        // Drifting seeds & light rays
-        const release = Math.max(0, Math.min(1, (p - 0.15) / 0.7));
-        seeds.forEach(seed => {
-          const r = baseRadius * seed.ring;
-          const ox = cx + sway + Math.cos(seed.angle + t * 0.24 * seed.speed) * r;
-          const oy = cy + Math.sin(seed.angle + t * 0.24 * seed.speed) * r;
+        // Sculpted Luminous Stem & Basal Botanical Leaves
+        const swayX = Math.sin(t * 1.1 + p * 3.8) * 18;
+        const stemGrad = ctx.createLinearGradient(cx, height, cx, cy);
+        stemGrad.addColorStop(0, 'rgba(6, 78, 59, 0.25)');
+        stemGrad.addColorStop(0.55, 'rgba(16, 185, 129, 0.55)');
+        stemGrad.addColorStop(1, 'rgba(253, 224, 71, 0.75)');
+        ctx.strokeStyle = stemGrad;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - 12, height);
+        ctx.quadraticCurveTo(cx + swayX * 0.55, cy + baseRadius * 1.15, cx, cy);
+        ctx.stroke();
 
-          const fly = Math.max(0, release * seed.speed);
-          const sx = ox + seed.driftX * fly + Math.sin(t * 1.9 + seed.angle) * 12 * fly;
-          const sy = oy + seed.driftY * fly;
-          const alpha = Math.max(0.12, 0.9 * (1 - fly * 0.65));
-
+        // Delicate Calyx Sepals at the Blossom Base
+        for (let sIdx = -1; sIdx <= 1; sIdx += 2) {
           ctx.save();
-          ctx.strokeStyle = `rgba(253, 230, 138, ${alpha * 0.45})`;
-          ctx.lineWidth = 1.05;
+          ctx.translate(cx, cy + baseRadius * 0.12);
+          ctx.rotate(sIdx * (0.52 + bloomFactor * 0.28));
+          const sepalGrad = ctx.createLinearGradient(0, 0, sIdx * baseRadius * 0.42, baseRadius * 0.32);
+          sepalGrad.addColorStop(0, 'rgba(52, 211, 153, 0.55)');
+          sepalGrad.addColorStop(1, 'rgba(16, 185, 129, 0.05)');
+          ctx.fillStyle = sepalGrad;
           ctx.beginPath();
-          ctx.moveTo(cx + sway, cy);
-          ctx.lineTo(sx, sy);
-          ctx.stroke();
-
-          ctx.fillStyle = `rgba(253, 224, 71, ${alpha})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, seed.size, 0, Math.PI * 2);
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(sIdx * baseRadius * 0.28, baseRadius * 0.04, sIdx * baseRadius * 0.44, baseRadius * 0.34);
+          ctx.quadraticCurveTo(sIdx * baseRadius * 0.16, baseRadius * 0.24, 0, 0);
           ctx.fill();
           ctx.restore();
-        });
+        }
 
-        // Opening iris/flower petals
-        const rawBloom = Math.max(0, Math.min(1, (p - 0.28) / 0.68));
-        const bloom = rawBloom * rawBloom * (3 - 2 * rawBloom);
-        if (bloom > 0.005) {
-          const petalCount = 10;
-          const petalLen = baseRadius * (0.52 + bloom * 1.15);
-          const petalWidth = baseRadius * 0.35 * bloom;
+        // Layered Silk Iris Petals (Outer Standards + Inner Luminous Falls + Midrib Veins)
+        if (bloomFactor > 0.01) {
+          const outerCount = 6;
+          for (let k = 0; k < outerCount; k++) {
+            const angle = (k / outerCount) * Math.PI * 2 + t * 0.16 + p * 1.25;
+            const petalLen = baseRadius * (0.55 + bloomFactor * 1.12);
+            const petalWidth = baseRadius * (0.26 + bloomFactor * 0.3);
 
-          for (let i = 0; i < petalCount; i++) {
-            const a = (i / petalCount) * Math.PI * 2 + t * 0.14;
             ctx.save();
-            ctx.translate(cx + sway, cy);
-            ctx.rotate(a);
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
 
-            const grad = ctx.createLinearGradient(0, 0, petalLen, 0);
-            grad.addColorStop(0, `rgba(52, 211, 153, ${0.2 + bloom * 0.48})`);
-            grad.addColorStop(0.65, `rgba(16, 185, 129, ${0.15 + bloom * 0.34})`);
-            grad.addColorStop(1, `rgba(251, 191, 36, ${0.14 + bloom * 0.4})`);
+            const pGrad = ctx.createLinearGradient(0, 0, petalLen, 0);
+            pGrad.addColorStop(0, `rgba(253, 224, 71, ${0.72 * bloomFactor})`);
+            pGrad.addColorStop(0.38, `rgba(52, 211, 153, ${0.46 * bloomFactor})`);
+            pGrad.addColorStop(0.75, `rgba(99, 102, 241, ${0.38 * bloomFactor})`);
+            pGrad.addColorStop(1, `rgba(167, 243, 208, ${0.12 * bloomFactor})`);
 
-            ctx.fillStyle = grad;
-            ctx.strokeStyle = `rgba(167, 243, 208, ${0.4 * bloom})`;
-            ctx.lineWidth = 1.3;
+            ctx.fillStyle = pGrad;
             ctx.beginPath();
             ctx.moveTo(0, 0);
-            ctx.quadraticCurveTo(petalLen * 0.55, -petalWidth, petalLen, 0);
-            ctx.quadraticCurveTo(petalLen * 0.55, petalWidth, 0, 0);
+            ctx.bezierCurveTo(petalLen * 0.32, -petalWidth * 1.15, petalLen * 0.78, -petalWidth * 0.72, petalLen, 0);
+            ctx.bezierCurveTo(petalLen * 0.78, petalWidth * 0.72, petalLen * 0.32, petalWidth * 1.15, 0, 0);
             ctx.fill();
+
+            // Rim shimmer & golden central midrib vein
+            ctx.strokeStyle = `rgba(254, 240, 138, ${0.42 * bloomFactor})`;
+            ctx.lineWidth = 1.1;
             ctx.stroke();
+
+            ctx.strokeStyle = `rgba(253, 224, 71, ${0.55 * bloomFactor})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(petalLen * 0.86, 0);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Inner Crown Petals (Offset 30 deg for 3D Depth)
+          const innerCount = 6;
+          for (let k = 0; k < innerCount; k++) {
+            const angle = (k / innerCount) * Math.PI * 2 + Math.PI / innerCount - t * 0.12 + p * 1.4;
+            const innerLen = baseRadius * (0.34 + bloomFactor * 0.68);
+            const innerWidth = baseRadius * (0.16 + bloomFactor * 0.2);
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+
+            const iGrad = ctx.createLinearGradient(0, 0, innerLen, 0);
+            iGrad.addColorStop(0, `rgba(254, 249, 195, ${0.85 * bloomFactor})`);
+            iGrad.addColorStop(0.55, `rgba(251, 191, 36, ${0.52 * bloomFactor})`);
+            iGrad.addColorStop(1, `rgba(52, 211, 153, ${0.2 * bloomFactor})`);
+
+            ctx.fillStyle = iGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(innerLen * 0.52, -innerWidth, innerLen, 0);
+            ctx.quadraticCurveTo(innerLen * 0.52, innerWidth, 0, 0);
+            ctx.fill();
             ctx.restore();
           }
         }
 
-        // Luminous core
-        const coreRadius = 30 + bloom * 20;
-        const coreGrad = ctx.createRadialGradient(cx + sway, cy, 2, cx + sway, cy, coreRadius);
-        coreGrad.addColorStop(0, 'rgba(255, 251, 235, 0.96)');
-        coreGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.58)');
-        coreGrad.addColorStop(1, 'rgba(52, 211, 153, 0)');
-        ctx.fillStyle = coreGrad;
+        // 3D Fibonacci Dandelion Pappus Sphere with Delicate Crown Filaments
+        const rotY = t * 0.34 + p * 2.45;
+        const rotX = Math.sin(t * 0.45) * 0.24 + p * 0.58;
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+
+        for (let i = 0; i < seeds.length; i++) {
+          const s = seeds[i];
+          const x1 = s.nx * cosY - s.nz * sinY;
+          const z1 = s.nx * sinY + s.nz * cosY;
+          const y2 = s.ny * cosX - z1 * sinX;
+          const z2 = s.ny * sinX + z1 * cosX;
+
+          const perspective = 1 / (1 - z2 * 0.34);
+
+          // Each stick lets go at its own moment, then floats up and away on the wind
+          const stagger = ((i * 0.37) % 1) * 0.5;
+          const seedRelease = Math.min(1, Math.max(0, releaseFactor * 1.5 - stagger));
+          const lift = seedRelease * seedRelease * (3 - 2 * seedRelease);
+          const windX = baseRadius * (0.7 + (i % 5) * 0.42) + Math.sin(t * 0.9 + s.driftAngle) * baseRadius * 0.28;
+          const riseY = height * (0.34 + (i % 6) * 0.1);
+          const driftX = lift * windX + Math.sin(t * 1.3 + s.driftAngle) * 10 * lift;
+          const driftY = -lift * riseY + Math.cos(t * 1.1 + s.driftAngle) * 8 * lift;
+
+          // Sticks fade out high in the air so the flower can take the centre
+          const airFade = 1 - Math.min(1, Math.max(0, (lift - 0.55) / 0.45));
+          if (airFade <= 0.01) continue;
+
+          const sx = cx + x1 * baseRadius * perspective + driftX;
+          const sy = cy + y2 * baseRadius * perspective + driftY;
+
+          // The stalk root travels with the seed once it is pulled off the flower head
+          const rootX = cx + driftX * lift;
+          const rootY = cy + driftY * lift;
+
+          const alpha = Math.max(0.18, Math.min(0.96, 0.48 + z2 * 0.46)) * airFade;
+
+          // Fine golden-emerald stalk
+          ctx.strokeStyle = i % 2 === 0
+            ? `rgba(253, 230, 138, ${alpha * 0.44})`
+            : `rgba(167, 243, 208, ${alpha * 0.36})`;
+          ctx.lineWidth = 0.95;
+          ctx.beginPath();
+          ctx.moveTo(rootX, rootY);
+          ctx.lineTo(sx, sy);
+          ctx.stroke();
+
+          // Delicate Pappus Umbrella Crown Filaments at Seed Tip
+          const dirAngle = Math.atan2(sy - rootY, sx - rootX);
+          const crownR = (4.5 + s.size * 1.6) * perspective;
+          ctx.strokeStyle = `rgba(254, 249, 195, ${alpha * 0.52})`;
+          ctx.lineWidth = 0.7;
+          for (let f = 0; f < s.filamentCount; f++) {
+            const spread = ((f / (s.filamentCount - 1)) - 0.5) * 1.15;
+            const fa = dirAngle + spread;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(sx + Math.cos(fa) * crownR, sy + Math.sin(fa) * crownR);
+            ctx.stroke();
+          }
+
+          // Glowing Seed Star Node
+          ctx.fillStyle = i % 2 === 0
+            ? `rgba(253, 224, 71, ${alpha})`
+            : `rgba(110, 231, 183, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.size * perspective, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Jewel-like Luminous Receptacle Core
+        const coreOuter = ctx.createRadialGradient(cx, cy, 1, cx, cy, baseRadius * 0.3);
+        coreOuter.addColorStop(0, '#ffffff');
+        coreOuter.addColorStop(0.28, '#fef08a');
+        coreOuter.addColorStop(0.62, 'rgba(245, 158, 11, 0.85)');
+        coreOuter.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = coreOuter;
         ctx.beginPath();
-        ctx.arc(cx + sway, cy, coreRadius, 0, Math.PI * 2);
+        ctx.arc(cx, cy, baseRadius * 0.3, 0, Math.PI * 2);
         ctx.fill();
+
+        // Preserved Scroll-Driven Keyhole Aperture Reveal
+        const keyholeRadius = Math.max(width, height) * (0.28 + p * 1.15);
+        if (keyholeRadius < Math.max(width, height) * 1.25) {
+          ctx.save();
+          ctx.fillStyle = `rgba(4, 6, 11, ${Math.max(0, 0.72 * (1 - p * 1.4))})`;
+          ctx.beginPath();
+          ctx.rect(0, 0, width, height);
+          ctx.arc(cx, cy, keyholeRadius, 0, Math.PI * 2, true);
+          ctx.fill();
+          ctx.restore();
+        }
 
         requestAnimationFrame(renderFrame);
       }
@@ -3466,52 +4622,62 @@
     }
 
     function updateHeroCopyByScroll(p) {
-      const screens = heroScreens[currentLang] || heroScreens.uz;
-      const idx = Math.min(screens.length - 1, Math.max(0, Math.floor(p * screens.length)));
-      const item = screens[idx];
+      const idx = Math.min(5, Math.max(0, Math.floor(p * 6)));
+      const screen = heroScreens[currentLang][idx];
+      if (!screen) return;
 
-      const indicator = document.getElementById('hero-stage-indicator');
-      const bloomPctEl = document.getElementById('hero-bloom-pct');
-      const kicker = document.getElementById('hero-kicker');
-      const headline = document.getElementById('hero-headline');
-      const subcopy = document.getElementById('hero-subcopy');
-      const detailLabel = document.getElementById('hero-detail-label');
-      const detailPortals = document.getElementById('hero-detail-portals');
-      const detailText = document.getElementById('hero-detail-text');
-      const dotsWrap = document.getElementById('hero-dots');
+      const kickerEl = document.getElementById('hero-kicker');
+      const headlineEl = document.getElementById('hero-headline');
+      const subcopyEl = document.getElementById('hero-subcopy');
+      const stageEl = document.getElementById('hero-stage-indicator');
+      const pctEl = document.getElementById('hero-bloom-pct');
+      const detailLabelEl = document.getElementById('hero-detail-label');
+      const detailPortalsEl = document.getElementById('hero-detail-portals');
+      const detailTextEl = document.getElementById('hero-detail-text');
+      const dotsEl = document.getElementById('hero-dots');
 
-      if (indicator) indicator.textContent = `0${idx + 1} / 0${screens.length}`;
-      if (bloomPctEl) bloomPctEl.textContent = `${Math.round(p * 100)}%`;
-      if (kicker) kicker.textContent = item.kicker;
-      if (headline) headline.textContent = item.headline;
-      if (subcopy) subcopy.textContent = item.sub;
-      if (detailLabel) detailLabel.textContent = item.detailLabel;
-      if (detailPortals) detailPortals.textContent = item.detailPortals;
-      if (detailText) detailText.textContent = item.detail;
+      if (kickerEl) kickerEl.textContent = screen.kicker;
+      if (headlineEl) headlineEl.textContent = screen.headline;
+      if (subcopyEl) subcopyEl.textContent = screen.sub;
+      if (stageEl) stageEl.textContent = `0${idx + 1} / 06`;
+      if (pctEl) pctEl.textContent = `${Math.round(p * 100)}%`;
+      if (detailLabelEl) detailLabelEl.textContent = screen.detailLabel;
+      if (detailPortalsEl) detailPortalsEl.textContent = screen.detailPortals;
+      if (detailTextEl) detailTextEl.textContent = screen.detail;
 
-      if (dotsWrap) {
-        dotsWrap.innerHTML = screens.map((_, i) => `
-          <span class="h-1.5 rounded-full transition-all ${
-            i === idx ? 'w-6 bg-amber-300' : 'w-2 bg-white/25'
-          }"></span>
+      if (dotsEl) {
+        dotsEl.innerHTML = [0, 1, 2, 3, 4, 5].map(dotIdx => `
+          <span class="h-1.5 ${dotIdx === idx ? 'w-6 bg-amber-300' : 'w-2 bg-white/25'} rounded-full transition-all"></span>
         `).join('');
       }
     }
 
-    // Safe escaping helpers
+    // HTML & JS Escaping Helpers
     function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = String(str ?? '');
-      return div.innerHTML;
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
 
     function escapeJsSingleQuote(str) {
-      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeCompletionModal();
+        closeReplyModal();
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', initApp);
-    
+    window.addEventListener('hashchange', handleHashNavigation);
   </script>
-  <script src="workshop.js"></script>
+
+  <!-- Optional Local Script Hook -->
+  <script src="./workshop.js"></script>
 </body>
 </html>
